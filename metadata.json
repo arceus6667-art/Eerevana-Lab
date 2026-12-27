@@ -1,0 +1,6 @@
+{
+  "name": "Eerevna Labs",
+  "description": "Research Without Boundaries. Innovation Without Limits. A scientific research collaboration platform connecting independent researchers, organizations, publishers, and research interns.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

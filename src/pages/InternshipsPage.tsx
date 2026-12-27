@@ -16,6 +16,7 @@ import {
   StageProgressBar,
 } from '../components/ui/Primitives.tsx';
 import { useRouter } from '../context/RouterContext.tsx';
+import { safeFetchJson } from '../lib/utils.ts';
 import {
   INTERNSHIP_ACTIVITIES,
   type InternshipCohortConfig,
@@ -27,7 +28,7 @@ const ENROLLMENT_STEPS = [
     step: '01',
     title: 'Select Project or Propose Idea',
     detail:
-      'Choose an open Eerevna Labs research project or submit your own structured research idea with a 3-month or 6-month commitment.',
+      'Choose an open Eerevna Labs research project or pitch your own structured research idea with a 3-month or 6-month commitment.',
   },
   {
     step: '02',
@@ -58,15 +59,18 @@ export function InternshipsPage() {
   useEffect(() => {
     let active = true;
     Promise.all([
-      fetch('/api/projects').then((r) => (r.ok ? r.json() : { projects: [] })),
-      fetch('/api/cohorts').then((r) => (r.ok ? r.json() : { cohorts: [] })),
+      safeFetchJson<{ projects?: ResearchProject[] }>('/api/projects', {
+        projects: [],
+      }),
+      safeFetchJson<{ cohorts?: InternshipCohortConfig[] }>('/api/cohorts', {
+        cohorts: [],
+      }),
     ])
       .then(([projData, cohortData]) => {
         if (!active) return;
         setProjects(projData.projects ?? []);
         setCohorts(cohortData.cohorts ?? []);
       })
-      .catch((err) => console.error('Failed to load internships:', err))
       .finally(() => {
         if (active) setLoading(false);
       });
@@ -80,45 +84,49 @@ export function InternshipsPage() {
 
   return (
     <PublicLayout>
-      <section className="border-b border-[#E2DFD7] bg-[#0C1427] py-16 text-[#FAF9F6] pattern-grid-dark">
-        <div className="mx-auto max-w-[1280px] px-6">
-          <p className="font-mono text-xs text-[#38BDF8]">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#070B19] py-16 text-[#F8FAFC]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 right-1/3 h-72 w-72 rounded-full bg-cyan-400/15 blur-3xl"
+        />
+        <div className="relative mx-auto max-w-[1280px] px-6">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8]">
             Structured Remote Research Programmes
           </p>
-          <h1 className="mt-2 font-editorial text-3xl font-medium tracking-tight md:text-5xl [text-wrap:balance]">
+          <h1 className="mt-3 font-editorial text-3xl font-semibold tracking-tight md:text-5xl [text-wrap:balance]">
             Research Internships
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#CBD5E1] md:text-base">
             Rigorous 3-month or 6-month remote research cohorts anchored by live
             mentored sessions every Friday and Sunday from 7:00 PM to 9:00 PM
-            (Asia/Kolkata). Join an ongoing research project or propose your own
-            research idea.
+            (Asia/Kolkata). Join an open research track when announced or pitch
+            your own original research idea.
           </p>
 
-          <div className="mt-8 grid gap-4 border-t border-[#1F2E52] pt-6 sm:grid-cols-2 lg:grid-cols-4 font-mono text-xs">
-            <div>
+          <div className="mt-8 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-2 lg:grid-cols-4 font-mono text-xs">
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
               <span className="block text-[#94A3B8]">Programme Duration</span>
-              <span className="mt-1 block text-sm text-[#FAF9F6]">
+              <span className="mt-1 block text-sm text-[#F8FAFC]">
                 3 Months or 6 Months
               </span>
             </div>
-            <div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
               <span className="block text-[#94A3B8]">Participation Mode</span>
-              <span className="mt-1 flex items-center gap-1.5 text-sm text-[#FAF9F6]">
+              <span className="mt-1 flex items-center gap-1.5 text-sm text-[#F8FAFC]">
                 <Globe className="h-3.5 w-3.5 text-[#38BDF8]" />
                 Remote
               </span>
             </div>
-            <div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
               <span className="block text-[#94A3B8]">Weekly Live Sessions</span>
-              <span className="mt-1 flex items-center gap-1.5 text-sm text-[#FAF9F6]">
+              <span className="mt-1 flex items-center gap-1.5 text-sm text-[#F8FAFC]">
                 <Calendar className="h-3.5 w-3.5 text-[#38BDF8]" />
                 Every Friday & Sunday
               </span>
             </div>
-            <div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
               <span className="block text-[#94A3B8]">Exact Session Time</span>
-              <span className="mt-1 flex items-center gap-1.5 text-sm text-[#FAF9F6] tabular-nums">
+              <span className="mt-1 flex items-center gap-1.5 text-sm text-[#F8FAFC] tabular-nums">
                 <Clock className="h-3.5 w-3.5 text-[#38BDF8]" />
                 7:00 PM – 9:00 PM Asia/Kolkata
               </span>
@@ -145,7 +153,7 @@ export function InternshipsPage() {
         <SectionHeading
           kicker="Cohort Structure & Activities"
           title="3-Month & 6-Month Programme Tracks"
-          description="Cohort dates, programme fees, and stipend status are governed directly by Eerevna Labs administration. Mentors conduct individual progress reviews during either weekly live session."
+          description="Live cohort dates, fees, and stipends are published here directly by Eerevna Labs administration when an intake window opens."
         />
 
         {loading ? (
@@ -153,22 +161,39 @@ export function InternshipsPage() {
             <Skeleton className="h-48 w-full" />
             <Skeleton className="h-48 w-full" />
           </div>
+        ) : activeCohorts.length === 0 ? (
+          <div className="mt-8">
+            <EmptyState
+              kicker="Live Cohort Schedule"
+              title="No active cohort intakes announced yet"
+              description="We don't list placeholder dates or dummy vacancies. New 3-month and 6-month cohorts appear here the moment administration opens intake—meanwhile, you can pitch your own research idea anytime."
+              action={
+                <Button
+                  variant="primary"
+                  onClick={() => navigate('/apply?mode=own_idea')}
+                >
+                  Pitch Your Own Research Idea
+                  <ArrowUpRight className="h-4 w-4" />
+                </Button>
+              }
+            />
+          </div>
         ) : (
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {activeCohorts.map((cohort) => (
               <article
                 key={cohort.id}
-                className="flex flex-col justify-between border border-[#E2DFD7] bg-white p-6"
+                className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
               >
                 <div>
-                  <p className="font-mono text-xs text-[#5B4B8A]">
+                  <p className="font-mono text-xs text-[#0891B2]">
                     {cohort.durationMonths} Months · {cohort.mode} ·{' '}
                     {cohort.sessionDays}
                   </p>
-                  <h3 className="mt-2 font-editorial text-2xl font-medium text-[#060B18]">
+                  <h3 className="mt-2 font-editorial text-2xl font-semibold text-[#060B18]">
                     {cohort.title}
                   </h3>
-                  <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-[#ECE9E1] pt-4 text-xs">
+                  <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-slate-100 pt-4 text-xs">
                     <div>
                       <dt className="text-[#64748B]">Live Session Window</dt>
                       <dd className="mt-1 font-mono font-medium text-[#060B18]">
@@ -200,7 +225,7 @@ export function InternshipsPage() {
                   </dl>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#ECE9E1]">
+                <div className="mt-6 pt-4 border-t border-slate-100">
                   <Button
                     variant="primary"
                     size="sm"
@@ -311,12 +336,12 @@ export function InternshipsPage() {
                   className="grid gap-6 border border-[#E2DFD7] bg-white p-6 lg:grid-cols-12"
                 >
                   <div className="lg:col-span-7">
-                    <p className="font-mono text-xs text-[#5B4B8A]">
+                    <p className="font-mono text-xs text-[#0891B2]">
                       {track.domain} ·{' '}
                       {track.isFounderProject
-                        ? 'Founder Project Draft'
+                        ? 'Founder Track'
                         : track.isDraft
-                          ? 'Draft Seed Track'
+                          ? 'Open Draft'
                           : 'Verified Cohort'}{' '}
                       · {track.applicationStatus}
                     </p>

@@ -36,9 +36,9 @@ export function ResearchCard({
           <span aria-hidden="true">·</span>
           <span>
             {project.isFounderProject
-              ? 'Founder Project Draft'
+              ? 'Founder Research'
               : project.isDraft
-                ? 'Draft Seed Record'
+                ? 'Draft Proposal'
                 : 'Verified Research'}
           </span>
           <span aria-hidden="true">·</span>

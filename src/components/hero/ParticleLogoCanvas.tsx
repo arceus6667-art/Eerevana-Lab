@@ -2,78 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
 /**
- * Generates deterministic 3D target coordinates forming the Eerevna Labs
- * geometric identity: concentric astronomical orbital rings bridged by a
- * stylized hexagonal research prism & central E-axis lattice.
+ * Interactive 3D WebGL Research Core for Eerevna Labs:
+ * - Faceted crystalline icosahedron core with physical-style metallic sheen
+ * - Outer geodesic wireframe shell
+ * - Three tilted 3D orbital torus rings with orbiting telemetry nodes
+ * - 3D constellation particle cloud
+ * - Pointer-reactive parallax + click-drag 3D spin
  */
-function buildEmblemTargets(count: number): Float32Array {
-  const targets = new Float32Array(count * 3);
-  const outerRingCount = Math.floor(count * 0.34);
-  const innerRingCount = Math.floor(count * 0.24);
-  const hexNodesCount = Math.floor(count * 0.22);
-
-  for (let i = 0; i < count; i++) {
-    let x = 0;
-    let y = 0;
-    let z = 0;
-
-    if (i < outerRingCount) {
-      const t = (i / outerRingCount) * Math.PI * 2;
-      const r = 2.05;
-      x = Math.cos(t) * r;
-      y = Math.sin(t) * r * 0.78;
-      z = Math.sin(t * 2) * 0.35;
-    } else if (i < outerRingCount + innerRingCount) {
-      const k = i - outerRingCount;
-      const t = (k / innerRingCount) * Math.PI * 2;
-      const r = 1.28;
-      x = Math.cos(t) * r;
-      y = Math.sin(t) * r;
-      z = Math.cos(t * 3) * 0.28;
-    } else if (i < outerRingCount + innerRingCount + hexNodesCount) {
-      // Stylized geometric 'E' spine + three precision research bars inside the core
-      const k = i - outerRingCount - innerRingCount;
-      const frac = k / Math.max(1, hexNodesCount - 1);
-      if (frac < 0.36) {
-        const p = frac / 0.36;
-        x = -0.45;
-        y = -0.62 + p * 1.24;
-        z = 0.08;
-      } else if (frac < 0.58) {
-        const p = (frac - 0.36) / 0.22;
-        x = -0.45 + p * 0.92;
-        y = 0.62;
-        z = 0.08;
-      } else if (frac < 0.78) {
-        const p = (frac - 0.58) / 0.2;
-        x = -0.45 + p * 0.74;
-        y = 0.0;
-        z = 0.12;
-      } else {
-        const p = (frac - 0.78) / 0.22;
-        x = -0.45 + p * 0.92;
-        y = -0.62;
-        z = 0.08;
-      }
-    } else {
-      // Inclined meridian research arc
-      const k = i - outerRingCount - innerRingCount - hexNodesCount;
-      const rem = count - (outerRingCount + innerRingCount + hexNodesCount);
-      const t = (k / Math.max(1, rem)) * Math.PI * 2;
-      const r = 1.72;
-      x = Math.cos(t) * r * 0.68 - Math.sin(t) * 0.5;
-      y = Math.sin(t) * r * 0.95;
-      z = Math.cos(t) * 0.65;
-    }
-
-    targets[i * 3] = x;
-    targets[i * 3 + 1] = y;
-    targets[i * 3 + 2] = z;
-  }
-
-  return targets;
-}
-
 export function ParticleLogoCanvas() {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -92,7 +27,6 @@ export function ParticleLogoCanvas() {
     const container = mountRef.current;
     if (!container) return;
 
-    // Detect software WebGL cleanly from GPU renderer string (never UA)
     let isSoftwareGl = false;
     let hasWebgl = true;
     try {
@@ -123,13 +57,12 @@ export function ParticleLogoCanvas() {
     }
 
     const width = container.clientWidth || 520;
-    const height = container.clientHeight || 420;
+    const height = container.clientHeight || 440;
     const isMobile = width < 500;
-    const PARTICLE_COUNT = isMobile ? 96 : 148;
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 0, 6.2);
+    camera.position.set(0, 0.15, 6.4);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: !isSoftwareGl,
@@ -137,6 +70,8 @@ export function ParticleLogoCanvas() {
       powerPreference: 'high-performance',
     });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
     renderer.setPixelRatio(
       isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2),
     );
@@ -144,219 +79,233 @@ export function ParticleLogoCanvas() {
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
 
-    const group = new THREE.Group();
-    scene.add(group);
+    // Three-point + rim studio lighting for crisp 3D depth
+    const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.75);
+    scene.add(ambientLight);
 
-    // Particle start positions (dispersed field) and emblem targets
-    const targets = buildEmblemTargets(PARTICLE_COUNT);
+    const keyLight = new THREE.DirectionalLight(0x22d3ee, 2.6);
+    keyLight.position.set(4.5, 5.5, 5.5);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.PointLight(0x34d399, 14, 18);
+    rimLight.position.set(-4.2, -2.8, 3.2);
+    scene.add(rimLight);
+
+    const accentLight = new THREE.PointLight(0x3b82f6, 12, 18);
+    accentLight.position.set(3.8, -3.5, -2.5);
+    scene.add(accentLight);
+
+    const rootGroup = new THREE.Group();
+    scene.add(rootGroup);
+
+    // 1. Central Faceted 3D Crystal Core
+    const coreGeo = new THREE.IcosahedronGeometry(1.05, 0);
+    const coreMat = new THREE.MeshStandardMaterial({
+      color: 0x0ea5e9,
+      emissive: 0x083344,
+      emissiveIntensity: 0.65,
+      metalness: 0.72,
+      roughness: 0.18,
+      flatShading: true,
+    });
+    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+    rootGroup.add(coreMesh);
+
+    // 2. Inner Glowing Octahedron Heart
+    const heartGeo = new THREE.OctahedronGeometry(0.55, 0);
+    const heartMat = new THREE.MeshBasicMaterial({
+      color: 0x67e8f9,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.85,
+    });
+    const heartMesh = new THREE.Mesh(heartGeo, heartMat);
+    rootGroup.add(heartMesh);
+
+    // 3. Outer Geodesic Wireframe Cage
+    const cageGeo = new THREE.IcosahedronGeometry(1.42, 1);
+    const cageEdges = new THREE.EdgesGeometry(cageGeo);
+    const cageMat = new THREE.LineBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.38,
+    });
+    const cageMesh = new THREE.LineSegments(cageEdges, cageMat);
+    rootGroup.add(cageMesh);
+
+    // 4. Three Tilted 3D Orbital Rings + Orbiting Satellites
+    const orbitConfigs = [
+      { radius: 1.92, tube: 0.018, color: 0x22d3ee, rx: 1.15, ry: 0.35, speed: 0.55, satColor: 0x67e8f9 },
+      { radius: 2.22, tube: 0.014, color: 0x34d399, rx: -0.92, ry: 0.78, speed: -0.42, satColor: 0x6ee7b7 },
+      { radius: 2.52, tube: 0.012, color: 0x3b82f6, rx: 0.45, ry: -1.1, speed: 0.31, satColor: 0x93c5fd },
+    ];
+
+    const orbitPivots: { pivot: THREE.Group; speed: number; radius: number; sat: THREE.Mesh }[] = [];
+    const disposableGeos: THREE.BufferGeometry[] = [coreGeo, heartGeo, cageGeo, cageEdges];
+    const disposableMats: THREE.Material[] = [coreMat, heartMat, cageMat];
+
+    orbitConfigs.forEach((cfg, idx) => {
+      const pivot = new THREE.Group();
+      pivot.rotation.set(cfg.rx, cfg.ry, idx * 0.4);
+
+      const torusGeo = new THREE.TorusGeometry(cfg.radius, cfg.tube, 16, 96);
+      const torusMat = new THREE.MeshStandardMaterial({
+        color: cfg.color,
+        emissive: cfg.color,
+        emissiveIntensity: 0.45,
+        metalness: 0.5,
+        roughness: 0.25,
+        transparent: true,
+        opacity: 0.72,
+      });
+      const torus = new THREE.Mesh(torusGeo, torusMat);
+      pivot.add(torus);
+
+      const satGeo = new THREE.SphereGeometry(0.085, 16, 16);
+      const satMat = new THREE.MeshStandardMaterial({
+        color: cfg.satColor,
+        emissive: cfg.satColor,
+        emissiveIntensity: 0.9,
+        roughness: 0.15,
+      });
+      const sat = new THREE.Mesh(satGeo, satMat);
+      sat.position.set(cfg.radius, 0, 0);
+      pivot.add(sat);
+
+      rootGroup.add(pivot);
+      orbitPivots.push({ pivot, speed: cfg.speed, radius: cfg.radius, sat });
+      disposableGeos.push(torusGeo, satGeo);
+      disposableMats.push(torusMat, satMat);
+    });
+
+    // 5. 3D Constellation Starfield Cloud
+    const PARTICLE_COUNT = isMobile ? 90 : 160;
     const positions = new Float32Array(PARTICLE_COUNT * 3);
-    const starts = new Float32Array(PARTICLE_COUNT * 3);
     const colors = new Float32Array(PARTICLE_COUNT * 3);
-
-    const colorCyan = new THREE.Color('#38BDF8');
-    const colorViolet = new THREE.Color('#9583C7');
-    const colorIvory = new THREE.Color('#F8F7F2');
+    const cCyan = new THREE.Color('#22D3EE');
+    const cMint = new THREE.Color('#34D399');
+    const cWhite = new THREE.Color('#F8FAFC');
 
     for (let i = 0; i < PARTICLE_COUNT; i++) {
-      const angle = (i * 2.39996) % (Math.PI * 2);
-      const spread = 3.2 + (i % 7) * 0.42;
-      const sx = Math.cos(angle) * spread;
-      const sy = Math.sin(angle) * spread * 0.72;
-      const sz = ((i % 9) - 4) * 0.45;
+      // Fibonacci sphere distribution in 3D space
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / PARTICLE_COUNT);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      const r = 2.65 + (i % 5) * 0.28;
+      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      positions[i * 3 + 2] = r * Math.cos(phi);
 
-      starts[i * 3] = sx;
-      starts[i * 3 + 1] = sy;
-      starts[i * 3 + 2] = sz;
-      positions[i * 3] = sx;
-      positions[i * 3 + 1] = sy;
-      positions[i * 3 + 2] = sz;
-
-      const c =
-        i % 5 === 0 ? colorCyan : i % 3 === 0 ? colorViolet : colorIvory;
+      const c = i % 3 === 0 ? cCyan : i % 4 === 0 ? cMint : cWhite;
       colors[i * 3] = c.r;
       colors[i * 3 + 1] = c.g;
       colors[i * 3 + 2] = c.b;
     }
 
-    const pointGeo = new THREE.BufferGeometry();
-    const posAttr = new THREE.BufferAttribute(positions, 3);
-    pointGeo.setAttribute('position', posAttr);
-    pointGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-    const pointMat = new THREE.PointsMaterial({
-      size: isMobile ? 0.095 : 0.085,
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    starGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    const starMat = new THREE.PointsMaterial({
+      size: isMobile ? 0.06 : 0.055,
       vertexColors: true,
       transparent: true,
-      opacity: 0.92,
+      opacity: 0.8,
       sizeAttenuation: true,
     });
-    const pointsMesh = new THREE.Points(pointGeo, pointMat);
-    group.add(pointsMesh);
+    const stars = new THREE.Points(starGeo, starMat);
+    rootGroup.add(stars);
+    disposableGeos.push(starGeo);
+    disposableMats.push(starMat);
 
-    // Build deterministic interconnected research graph edges between neighboring targets
-    const edgeIndices: number[] = [];
-    const maxDistSq = 0.72 * 0.72;
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      let links = 0;
-      for (let j = i + 1; j < PARTICLE_COUNT && links < 3; j++) {
-        const dx = targets[i * 3] - targets[j * 3];
-        const dy = targets[i * 3 + 1] - targets[j * 3 + 1];
-        const dz = targets[i * 3 + 2] - targets[j * 3 + 2];
-        if (dx * dx + dy * dy + dz * dz < maxDistSq) {
-          edgeIndices.push(i, j);
-          links++;
-        }
-      }
-    }
+    // Interactive pointer parallax + drag-to-rotate
+    let targetRotX = 0.12;
+    let targetRotY = 0;
+    let isDragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let dragOffsetX = 0;
+    let dragOffsetY = 0;
 
-    const linePositions = new Float32Array(edgeIndices.length * 3);
-    const lineGeo = new THREE.BufferGeometry();
-    const linePosAttr = new THREE.BufferAttribute(linePositions, 3);
-    lineGeo.setAttribute('position', linePosAttr);
-    const lineMat = new THREE.LineBasicMaterial({
-      color: 0x38bdf8,
-      transparent: true,
-      opacity: 0.22,
-    });
-    const linesMesh = new THREE.LineSegments(lineGeo, lineMat);
-    group.add(linesMesh);
-
-    // Subtle geometric calibration orbit ring
-    const ringGeo = new THREE.RingGeometry(2.26, 2.275, 96);
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x7c6ba8,
-      transparent: true,
-      opacity: 0.35,
-      side: THREE.DoubleSide,
-    });
-    const outerCalibrationRing = new THREE.Mesh(ringGeo, ringMat);
-    group.add(outerCalibrationRing);
-
-    let pointerX = 0;
-    let pointerY = 0;
+    const onPointerDown = (e: PointerEvent) => {
+      isDragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    };
+    const onPointerUp = () => {
+      isDragging = false;
+    };
     const onPointerMove = (e: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
-      pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.35;
-      pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.28;
+      if (isDragging) {
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        dragOffsetY += dx * 0.008;
+        dragOffsetX += dy * 0.008;
+        lastX = e.clientX;
+        lastY = e.clientY;
+      } else {
+        targetRotY = ((e.clientX - rect.left) / rect.width - 0.5) * 0.65;
+        targetRotX = ((e.clientY - rect.top) / rect.height - 0.5) * 0.45;
+      }
     };
+
+    container.addEventListener('pointerdown', onPointerDown, { passive: true });
+    window.addEventListener('pointerup', onPointerUp, { passive: true });
     container.addEventListener('pointermove', onPointerMove, { passive: true });
 
     const onResize = () => {
       if (!container) return;
       const w = container.clientWidth || 520;
-      const h = container.clientHeight || 420;
+      const h = container.clientHeight || 440;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
     window.addEventListener('resize', onResize);
 
+    let rafId = 0;
     const clock = new THREE.Clock();
-    let frameId = 0;
-    let disposed = false;
 
-    function afterDraw(cb: () => void) {
-      const gl = renderer.getContext() as WebGL2RenderingContext;
-      if (typeof gl.fenceSync !== 'function') {
-        frameId = window.setTimeout(cb, 80);
-        return;
-      }
-      const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-      gl.flush();
-      const poll = () => {
-        if (disposed) return;
-        const state = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
-        if (state === gl.UNSIGNALED) {
-          frameId = window.setTimeout(poll, 5);
-        } else {
-          if (sync) gl.deleteSync(sync);
-          frameId = window.setTimeout(cb, 80);
-        }
-      };
-      frameId = window.setTimeout(poll, 5);
-    }
+    const animate = () => {
+      rafId = requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
 
-    function tick() {
-      if (disposed) return;
-      const dt = Math.min(clock.getDelta(), 0.05);
-      const elapsed = clock.getElapsedTime();
+      // Smooth float + rotation
+      rootGroup.position.y = Math.sin(t * 1.1) * 0.12;
+      rootGroup.rotation.y += (targetRotY + dragOffsetY + t * 0.14 - rootGroup.rotation.y) * 0.06;
+      rootGroup.rotation.x += (targetRotX + dragOffsetX - rootGroup.rotation.x) * 0.06;
 
-      // Smooth 2.4-second settle into the Eerevna Labs research emblem
-      const rawProgress = Math.min(elapsed / 2.4, 1);
-      const easeOutCubic = 1 - Math.pow(1 - rawProgress, 3);
+      coreMesh.rotation.y = t * 0.32;
+      coreMesh.rotation.x = t * 0.18;
+      heartMesh.rotation.y = -t * 0.55;
+      cageMesh.rotation.y = -t * 0.16;
+      cageMesh.rotation.z = t * 0.1;
 
-      for (let i = 0; i < PARTICLE_COUNT; i++) {
-        const ix = i * 3;
-        const drift =
-          rawProgress >= 1
-            ? Math.sin(elapsed * 0.7 + i * 0.37) * 0.025
-            : 0;
-        positions[ix] =
-          starts[ix] + (targets[ix] - starts[ix]) * easeOutCubic + drift;
-        positions[ix + 1] =
-          starts[ix + 1] +
-          (targets[ix + 1] - starts[ix + 1]) * easeOutCubic +
-          drift * 0.7;
-        positions[ix + 2] =
-          starts[ix + 2] + (targets[ix + 2] - starts[ix + 2]) * easeOutCubic;
-      }
-      posAttr.needsUpdate = true;
+      orbitPivots.forEach((item, idx) => {
+        const angle = t * item.speed + idx * 2.1;
+        item.sat.position.set(
+          Math.cos(angle) * item.radius,
+          Math.sin(angle) * item.radius,
+          0,
+        );
+        item.pivot.rotation.z += 0.0022 * (idx % 2 === 0 ? 1 : -1);
+      });
 
-      for (let e = 0; e < edgeIndices.length; e += 2) {
-        const a = edgeIndices[e] * 3;
-        const b = edgeIndices[e + 1] * 3;
-        const out = e * 3;
-        linePositions[out] = positions[a];
-        linePositions[out + 1] = positions[a + 1];
-        linePositions[out + 2] = positions[a + 2];
-        linePositions[out + 3] = positions[b];
-        linePositions[out + 4] = positions[b + 1];
-        linePositions[out + 5] = positions[b + 2];
-      }
-      linePosAttr.needsUpdate = true;
-      lineMat.opacity = 0.06 + easeOutCubic * 0.24;
-
-      // Calm damped orbital equilibrium
-      const targetRotY = Math.sin(elapsed * 0.25) * 0.16 + pointerX;
-      const targetRotX = Math.cos(elapsed * 0.2) * 0.08 + pointerY;
-      group.rotation.y = THREE.MathUtils.damp(
-        group.rotation.y,
-        targetRotY,
-        3.2,
-        dt,
-      );
-      group.rotation.x = THREE.MathUtils.damp(
-        group.rotation.x,
-        targetRotX,
-        3.2,
-        dt,
-      );
-      outerCalibrationRing.rotation.z = elapsed * 0.04;
+      stars.rotation.y = t * 0.04;
 
       renderer.render(scene, camera);
+    };
 
-      if (isSoftwareGl) {
-        afterDraw(tick);
-      } else {
-        frameId = requestAnimationFrame(tick);
-      }
-    }
-
-    tick();
+    animate();
 
     return () => {
-      disposed = true;
-      cancelAnimationFrame(frameId);
-      clearTimeout(frameId);
-      window.removeEventListener('resize', onResize);
+      cancelAnimationFrame(rafId);
+      container.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointerup', onPointerUp);
       container.removeEventListener('pointermove', onPointerMove);
-      pointGeo.dispose();
-      pointMat.dispose();
-      lineGeo.dispose();
-      lineMat.dispose();
-      ringGeo.dispose();
-      ringMat.dispose();
+      window.removeEventListener('resize', onResize);
+      disposableGeos.forEach((g) => g.dispose());
+      disposableMats.forEach((m) => m.dispose());
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
@@ -367,83 +316,35 @@ export function ParticleLogoCanvas() {
   if (reducedMotion || webglUnavailable) {
     return (
       <div
-        className="relative flex h-[340px] w-full items-center justify-center md:h-[430px]"
-        aria-label="Eerevna Labs geometric research constellation emblem"
+        aria-label="Eerevna Labs 3D Research Emblem"
+        className="relative flex h-[380px] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#070B19] sm:h-[430px]"
       >
-        <svg
-          viewBox="0 0 360 360"
-          className="h-72 w-72 md:h-88 md:w-88"
-          fill="none"
-          aria-hidden="true"
-        >
-          <circle
-            cx="180"
-            cy="180"
-            r="148"
-            stroke="#7C6BA8"
-            strokeOpacity="0.45"
-            strokeWidth="1"
-          />
-          <ellipse
-            cx="180"
-            cy="180"
-            rx="132"
-            ry="102"
-            stroke="#38BDF8"
-            strokeOpacity="0.55"
-            strokeWidth="1"
-          />
-          <circle
-            cx="180"
-            cy="180"
-            r="84"
-            stroke="#F8F7F2"
-            strokeOpacity="0.3"
-            strokeWidth="1"
-            strokeDasharray="4 6"
-          />
-          <path
-            d="M150 132 H214 M150 180 H202 M150 228 H214 M150 132 V228"
-            stroke="#F8F7F2"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          {[
-            [150, 132],
-            [214, 132],
-            [150, 180],
-            [202, 180],
-            [150, 228],
-            [214, 228],
-            [48, 180],
-            [312, 180],
-            [180, 78],
-            [180, 282],
-          ].map(([cx, cy], idx) => (
-            <circle
-              key={idx}
-              cx={cx}
-              cy={cy}
-              r="3.5"
-              fill={idx % 2 === 0 ? '#38BDF8' : '#F8F7F2'}
-            />
-          ))}
+        <svg viewBox="0 0 260 260" className="h-64 w-64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="eerevna-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#22D3EE" />
+              <stop offset="100%" stopColor="#34D399" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="130" cy="130" rx="108" ry="44" transform="rotate(-24 130 130)" stroke="#22D3EE" strokeOpacity="0.55" strokeWidth="1.5" />
+          <ellipse cx="130" cy="130" rx="108" ry="44" transform="rotate(34 130 130)" stroke="#34D399" strokeOpacity="0.5" strokeWidth="1.5" />
+          <polygon points="130,52 194,90 194,170 130,208 66,170 66,90" stroke="url(#eerevna-grad)" strokeWidth="2" fill="#0EA5E9" fillOpacity="0.14" />
+          <circle cx="130" cy="130" r="28" fill="#22D3EE" fillOpacity="0.25" stroke="#67E8F9" strokeWidth="1.5" />
         </svg>
       </div>
     );
   }
 
   return (
-    <div className="relative h-[340px] w-full md:h-[430px]">
+    <div className="relative h-[380px] w-full select-none overflow-hidden rounded-2xl sm:h-[440px]">
       <div
         ref={mountRef}
-        className="h-full w-full"
-        aria-label="Animated Eerevna Labs interconnected particle research emblem"
+        aria-label="Interactive 3D Eerevna Labs Research Core — drag to rotate"
+        className="h-full w-full cursor-grab active:cursor-grabbing"
       />
-      <div className="pointer-events-none absolute inset-x-0 bottom-3 flex items-center justify-center">
-        <span className="font-mono text-[11px] tracking-widest text-[#94A3B8]">
-          EEREVNA LABS · INTERDISCIPLINARY RESEARCH CONSTELLATION
-        </span>
+      <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-200/70">
+        <span>3D Interactive Core</span>
+        <span>Drag to orbit</span>
       </div>
     </div>
   );

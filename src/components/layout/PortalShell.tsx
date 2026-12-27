@@ -11,6 +11,7 @@ import { useAuth } from '../../context/AuthContext.tsx';
 import { useStaffAuth } from '../../context/StaffAuthContext.tsx';
 import { AppLink, useRouter } from '../../context/RouterContext.tsx';
 import { Button, Skeleton } from '../ui/Primitives.tsx';
+import { GoogleIcon } from '../ui/GoogleIcon.tsx';
 import { ErrorBoundary } from '../ui/ErrorBoundary.tsx';
 import type { UserRole } from '../../types/research.ts';
 import { cn } from '../../lib/utils.ts';
@@ -127,11 +128,13 @@ export function PortalShell({
             <div className="mt-6 flex flex-col gap-3">
               <Button
                 variant="ivory"
-                className="w-full"
+                size="lg"
+                className="w-full gap-2.5 font-semibold shadow-lg shadow-cyan-500/10"
                 onClick={() => {
                   void signIn();
                 }}
               >
+                <GoogleIcon className="h-4 w-4 shrink-0" />
                 Sign In with Google
               </Button>
               <Button

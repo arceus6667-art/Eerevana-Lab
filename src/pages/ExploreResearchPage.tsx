@@ -20,7 +20,7 @@ import {
   RESEARCH_STAGES,
   type ResearchProject,
 } from '../types/research.ts';
-import { cn } from '../lib/utils.ts';
+import { cn, safeFetchJson } from '../lib/utils.ts';
 
 export function ExploreResearchPage() {
   const { searchParams, navigate } = useRouter();
@@ -54,9 +54,10 @@ export function ExploreResearchPage() {
         if (stage !== 'All') params.set('stage', stage);
         if (status !== 'All') params.set('status', status);
 
-        const res = await fetch(`/api/projects?${params.toString()}`);
-        if (!res.ok) throw new Error('Unable to fetch research catalog.');
-        const data = await res.json();
+        const data = await safeFetchJson<{ projects?: ResearchProject[] }>(
+          `/api/projects?${params.toString()}`,
+          { projects: [] },
+        );
         if (active) setProjects(data.projects ?? []);
       } catch (err) {
         if (active) {
@@ -92,19 +93,22 @@ export function ExploreResearchPage() {
 
   return (
     <PublicLayout>
-      <section className="border-b border-[#E2DFD7] bg-[#0C1427] py-14 text-[#FAF9F6] pattern-grid-dark">
-        <div className="mx-auto max-w-[1280px] px-6">
-          <p className="font-mono text-xs text-[#38BDF8]">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#070B19] py-16 text-[#F8FAFC]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-cyan-400/15 blur-3xl"
+        />
+        <div className="relative mx-auto max-w-[1280px] px-6">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8]">
             Research Discovery Catalog
           </p>
-          <h1 className="mt-2 font-editorial text-3xl font-medium tracking-tight md:text-4xl [text-wrap:balance]">
-            Explore Ongoing & Draft Research
+          <h1 className="mt-3 font-editorial text-3xl font-semibold tracking-tight md:text-5xl [text-wrap:balance]">
+            Explore Active Research Tracks
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#CBD5E1]">
-            Search structured projects by discipline, seven-stage progression,
-            internship availability, and eligibility. Seed drafts—including the
-            AFPI founder draft—are transparently marked as Draft and editable in
-            authenticated Researcher and Administrator portals.
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#CBD5E1] md:text-base">
+            Filter verified projects by discipline, seven-stage progression,
+            availability, and eligibility. Only real projects published by
+            verified researchers and administrators appear here—zero dummy listings.
           </p>
         </div>
       </section>
@@ -143,7 +147,7 @@ export function ExploreResearchPage() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search title, abstract, domain, AFPI, or eligibility..."
+              placeholder="Search title, abstract, domain, or eligibility..."
               aria-label="Search research projects"
               className="pl-10"
             />
@@ -212,7 +216,7 @@ export function ExploreResearchPage() {
         {error && (
           <div
             role="alert"
-            className="mt-6 border border-[#FECACA] bg-[#FEF2F2] p-4 text-sm text-[#991B1B]"
+            className="mt-6 rounded-2xl border border-[#FECACA] bg-[#FEF2F2] p-4 text-sm text-[#991B1B]"
           >
             {error}
           </div>
@@ -223,7 +227,7 @@ export function ExploreResearchPage() {
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <div
                 key={n}
-                className="border border-[#E2DFD7] bg-white p-6 space-y-4"
+                className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4"
               >
                 <Skeleton className="h-4 w-36" />
                 <Skeleton className="h-7 w-full" />
@@ -235,13 +239,32 @@ export function ExploreResearchPage() {
         ) : projects.length === 0 ? (
           <div className="mt-8">
             <EmptyState
-              kicker="No Matching Records"
-              title="No research projects matched your current filters"
-              description="Broaden your domain, stage, or keyword query to browse all open research tracks and draft proposals."
+              kicker={hasFilters ? 'No Matching Records' : 'Live Research Catalog'}
+              title={
+                hasFilters
+                  ? 'No research projects matched your filters'
+                  : 'No active research listings right now'
+              }
+              description={
+                hasFilters
+                  ? 'Try broadening your domain, stage, or keyword query to view available research tracks.'
+                  : 'Zero dummy listings here. Verified researchers and admins publish real tracks directly from the portals—or pitch your own original research idea.'
+              }
               action={
-                <Button variant="primary" onClick={resetFilters}>
-                  Show All Research Records
-                </Button>
+                hasFilters ? (
+                  <Button variant="primary" onClick={resetFilters}>
+                    Reset Filters
+                  </Button>
+                ) : (
+                  <div className="flex flex-wrap gap-3">
+                    <Button variant="primary" onClick={() => navigate('/apply?mode=own_idea')}>
+                      Pitch Your Own Research Idea
+                    </Button>
+                    <Button variant="outline" onClick={() => navigate('/auth')}>
+                      Sign In as Researcher
+                    </Button>
+                  </div>
+                )
               }
             />
           </div>

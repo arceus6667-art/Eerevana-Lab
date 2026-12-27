@@ -26,6 +26,8 @@ import { ResearcherRegistrationForm } from '../components/researcher/ResearcherR
 import { PermanentRoleSelector } from '../components/auth/PermanentRoleSelector.tsx';
 import { EDITORIAL_ASSETS } from '../lib/assets.ts';
 import { authFetch } from '../lib/firebase.ts';
+import { safeFetchJson } from '../lib/utils.ts';
+import { GoogleIcon } from '../components/ui/GoogleIcon.tsx';
 import type {
   CredentialRecord,
   InternshipCohortConfig,
@@ -80,12 +82,12 @@ export function AboutPage() {
                   Editorial Honesty
                 </p>
                 <h3 className="mt-1.5 font-editorial text-lg font-medium text-[#060B18]">
-                  Transparent Draft Labeling
+                  Zero Dummy Records
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#475569]">
-                  Seed project outlines and founder research drafts such as AFPI
-                  are always clearly differentiated from verified peer-reviewed
-                  outputs.
+                  Every listed project, cohort, publication, and verified
+                  researcher profile is backed by real administrative review—no
+                  placeholder vacancies or synthetic profiles.
                 </p>
               </div>
               <div className="border border-[#E2DFD7] bg-white p-5">
@@ -638,8 +640,12 @@ export function AuthAndApplyPage({
 
   useEffect(() => {
     Promise.all([
-      fetch('/api/projects').then((r) => (r.ok ? r.json() : { projects: [] })),
-      fetch('/api/cohorts').then((r) => (r.ok ? r.json() : { cohorts: [] })),
+      safeFetchJson<{ projects?: ResearchProject[] }>('/api/projects', {
+        projects: [],
+      }),
+      safeFetchJson<{ cohorts?: InternshipCohortConfig[] }>('/api/cohorts', {
+        cohorts: [],
+      }),
     ])
       .then(([pData, cData]) => {
         setProjects(pData.projects ?? []);
@@ -781,13 +787,15 @@ export function AuthAndApplyPage({
                   <Button
                     type="button"
                     size="lg"
-                    className="w-full"
+                    variant="outline"
+                    className="w-full gap-2.5 border-slate-300 bg-white text-[#060B18] font-semibold shadow-sm hover:bg-slate-50 hover:border-slate-400 hover:-translate-y-0.5 transition-all"
                     onClick={() => {
                       void signIn();
                     }}
                   >
+                    <GoogleIcon className="h-4 w-4 shrink-0" />
                     Continue with Google
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="ml-auto h-4 w-4 text-slate-400" />
                   </Button>
                 </div>
               ) : (

@@ -4,28 +4,28 @@ import { cn } from '../../lib/utils.ts';
 import { RESEARCH_STAGES, type ResearchStage } from '../../types/research.ts';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0891B2] disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-xl text-sm font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] disabled:pointer-events-none disabled:opacity-50 cursor-pointer active:scale-[0.98]',
   {
     variants: {
       variant: {
         primary:
-          'bg-[#0C1427] text-[#FAF9F6] hover:bg-[#14203B] border border-[#0C1427]',
+          'bg-[#070B19] text-[#F8FAFC] hover:bg-[#111A36] hover:-translate-y-0.5 border border-[#070B19] shadow-[0_6px_18px_-6px_rgba(7,11,25,0.45)]',
         ivory:
-          'bg-[#FAF9F6] text-[#060B18] hover:bg-[#F3F0E8] border border-[#FAF9F6]',
+          'bg-[#F8FAFC] text-[#050816] hover:bg-white hover:-translate-y-0.5 border border-white/80 shadow-[0_8px_24px_-8px_rgba(34,211,238,0.45)]',
         outline:
-          'bg-transparent text-[#0F172A] border border-[#D4CFC3] hover:bg-[#F3F0E8]',
+          'bg-white text-[#090D1A] border border-slate-300 hover:border-slate-900 hover:bg-slate-50 hover:-translate-y-0.5 shadow-xs',
         outlineDark:
-          'bg-transparent text-[#FAF9F6] border border-[#2B3B60] hover:bg-[#14203B]',
+          'bg-white/[0.04] text-[#F8FAFC] border border-white/20 hover:bg-white/10 hover:border-cyan-300/60 hover:-translate-y-0.5 backdrop-blur-sm',
         subtle:
-          'bg-[#F3F0E8] text-[#0F172A] hover:bg-[#E6E2D8] border border-transparent',
-        ghost: 'bg-transparent text-[#475569] hover:text-[#0F172A] hover:bg-[#F3F0E8]',
+          'bg-slate-100 text-[#090D1A] hover:bg-slate-200 border border-transparent',
+        ghost: 'bg-transparent text-slate-600 hover:text-[#090D1A] hover:bg-slate-100',
         danger:
-          'bg-[#B91C1C] text-white hover:bg-[#991B1B] border border-[#B91C1C]',
+          'bg-[#DC2626] text-white hover:bg-[#B91C1C] border border-[#DC2626] shadow-sm',
       },
       size: {
-        sm: 'h-9 px-3.5 text-xs',
+        sm: 'h-9 px-4 text-xs',
         md: 'h-10 px-5 text-sm',
-        lg: 'h-11 px-6 text-sm',
+        lg: 'h-12 px-6 text-sm',
       },
     },
     defaultVariants: {
@@ -55,7 +55,7 @@ export function Input({
   return (
     <input
       className={cn(
-        'h-10 w-full border border-[#D4CFC3] bg-white px-3.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] transition-colors focus:border-[#0891B2] focus:outline-none disabled:bg-[#F3F0E8] disabled:text-[#64748B]',
+        'h-10 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-[#090D1A] placeholder:text-slate-400 transition-all focus:border-[#06B6D4] focus:ring-2 focus:ring-[#06B6D4]/20 focus:outline-none disabled:bg-slate-100 disabled:text-slate-500',
         className,
       )}
       {...props}
@@ -70,7 +70,7 @@ export function Textarea({
   return (
     <textarea
       className={cn(
-        'min-h-[96px] w-full border border-[#D4CFC3] bg-white p-3.5 text-sm leading-relaxed text-[#0F172A] placeholder:text-[#94A3B8] transition-colors focus:border-[#0891B2] focus:outline-none',
+        'min-h-[96px] w-full rounded-xl border border-slate-300 bg-white p-3.5 text-sm leading-relaxed text-[#090D1A] placeholder:text-slate-400 transition-all focus:border-[#06B6D4] focus:ring-2 focus:ring-[#06B6D4]/20 focus:outline-none',
         className,
       )}
       {...props}
@@ -85,7 +85,7 @@ export function Select({
   return (
     <select
       className={cn(
-        'h-10 w-full border border-[#D4CFC3] bg-white px-3 text-sm text-[#0F172A] transition-colors focus:border-[#0891B2] focus:outline-none',
+        'h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-[#090D1A] transition-all focus:border-[#06B6D4] focus:ring-2 focus:ring-[#06B6D4]/20 focus:outline-none',
         className,
       )}
       {...props}
@@ -100,7 +100,7 @@ export function Label({
   return (
     <label
       className={cn(
-        'mb-1.5 block text-xs font-medium text-[#334155]',
+        'mb-1.5 block text-xs font-semibold text-slate-700',
         className,
       )}
       {...props}
@@ -112,7 +112,7 @@ export function Skeleton({ className }: { className?: string }) {
   return (
     <div
       aria-hidden="true"
-      className={cn('animate-pulse bg-[#EAE6DC]', className)}
+      className={cn('animate-pulse rounded-xl bg-slate-200/80', className)}
     />
   );
 }
@@ -131,20 +131,25 @@ export function SectionHeading({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col justify-between gap-6 border-b pb-6 md:flex-row md:items-end border-[#E2DFD7]/80">
+    <div
+      className={cn(
+        'flex flex-col justify-between gap-6 border-b pb-6 md:flex-row md:items-end',
+        dark ? 'border-white/10' : 'border-slate-200',
+      )}
+    >
       <div className="max-w-2xl">
         <p
           className={cn(
-            'font-mono text-xs tracking-wider',
-            dark ? 'text-[#38BDF8]' : 'text-[#5B4B8A]',
+            'font-mono text-xs font-medium uppercase tracking-[0.18em]',
+            dark ? 'text-[#22D3EE]' : 'text-[#0891B2]',
           )}
         >
           {kicker}
         </p>
         <h2
           className={cn(
-            'mt-2 font-editorial text-2xl font-medium tracking-tight md:text-3xl [text-wrap:balance]',
-            dark ? 'text-[#FAF9F6]' : 'text-[#060B18]',
+            'mt-2 font-editorial text-2xl font-bold tracking-tight md:text-4xl [text-wrap:balance]',
+            dark ? 'text-[#F8FAFC]' : 'text-[#050816]',
           )}
         >
           {title}
@@ -153,7 +158,7 @@ export function SectionHeading({
           <p
             className={cn(
               'mt-3 text-sm leading-relaxed md:text-[15px]',
-              dark ? 'text-[#CBD5E1]' : 'text-[#475569]',
+              dark ? 'text-slate-300' : 'text-slate-600',
             )}
           >
             {description}
@@ -177,12 +182,14 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="border border-[#E2DFD7] bg-[#F7F5EF] px-6 py-10 md:px-10">
-      <p className="font-mono text-xs text-[#5B4B8A]">{kicker}</p>
-      <h3 className="mt-2 font-editorial text-xl font-medium text-[#060B18]">
+    <div className="surface-3d-light rounded-2xl border border-slate-200/90 px-6 py-10 md:px-10">
+      <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#0891B2]">
+        {kicker}
+      </p>
+      <h3 className="mt-2 font-editorial text-xl font-bold text-[#050816] md:text-2xl">
         {title}
       </h3>
-      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#475569]">
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
         {description}
       </p>
       {action && <div className="mt-6">{action}</div>}
@@ -209,10 +216,10 @@ export function EditorialImage({
     <figure className="w-full">
       <div
         className={cn(
-          'relative w-full overflow-hidden border',
+          'relative w-full overflow-hidden rounded-2xl border shadow-lg transition-transform duration-300 hover:scale-[1.01]',
           dark
-            ? 'border-[#1F2E52] bg-[#0C1427]'
-            : 'border-[#E2DFD7] bg-[#F3F0E8]',
+            ? 'border-white/10 bg-[#0A1024]'
+            : 'border-slate-200 bg-slate-100',
           aspectClass,
         )}
       >

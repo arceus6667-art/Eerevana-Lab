@@ -35,7 +35,7 @@ const POLICY_COPY: Record<
 > = {
   integrity: {
     title: 'Research Integrity & Attribution Charter',
-    body: 'Eerevna Labs prohibits fabricated findings, unverified institutional claims, ghost authorship, and undisclosed data manipulation. Draft seed records are explicitly marked as Draft until assigned to a verified research lead and reviewed against open methodological standards.',
+    body: 'Eerevna Labs prohibits fabricated findings, dummy listings, unverified institutional claims, ghost authorship, and undisclosed data manipulation. Every published record is backed by verified review.',
   },
   privacy: {
     title: 'Data & Applicant Privacy Policy',
@@ -71,35 +71,41 @@ export function PublicLayout({
         : '/portal/intern';
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-[#0F172A]">
+    <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#090D1A]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#0C1427] focus:px-4 focus:py-2 focus:text-xs focus:text-[#FAF9F6]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#070B19] focus:px-4 focus:py-2 focus:text-xs focus:text-[#F8FAFC]"
       >
         Skip to main content
       </a>
-      {/* Strict 3-Zone Top Bar Contract */}
+      {/* Sleek Glassmorphic 3-Zone Top Bar */}
       <header
         className={cn(
-          'sticky top-0 z-40 border-b transition-colors',
+          'sticky top-0 z-40 border-b backdrop-blur-xl transition-colors',
           darkHeader
-            ? 'border-[#1A2644] bg-[#060B18]/95 text-[#FAF9F6]'
-            : 'border-[#E2DFD7] bg-[#FAF9F6]/95 text-[#060B18]',
+            ? 'border-white/10 bg-[#050816]/80 text-[#F8FAFC]'
+            : 'border-slate-200/80 bg-[#F8FAFC]/85 text-[#050816]',
         )}
       >
         <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-8 px-6">
-          {/* Zone 1: Single-line Brand Wordmark */}
+          {/* Zone 1: Brand Wordmark with Geometric Prism Mark */}
           <AppLink
             to="/"
-            className="font-editorial text-lg font-medium tracking-tight whitespace-nowrap shrink-0"
+            className="flex items-center gap-2.5 font-editorial text-lg font-bold tracking-tight whitespace-nowrap shrink-0"
           >
-            Eerevna Labs
+            <span
+              aria-hidden="true"
+              className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-400 to-emerald-400 text-xs font-extrabold text-[#050816] shadow-sm shadow-cyan-500/30"
+            >
+              E
+            </span>
+            <span>Eerevna Labs</span>
           </AppLink>
 
           {/* Zone 2: 5 concise single-line navigation links */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-7 lg:flex"
+            className="hidden items-center gap-1.5 lg:flex"
           >
             {PRIMARY_NAV.map((item) => {
               const active = pathname === item.to;
@@ -109,14 +115,14 @@ export function PublicLayout({
                   to={item.to}
                   ariaCurrent={active ? 'page' : undefined}
                   className={cn(
-                    'text-sm font-medium whitespace-nowrap shrink-0 transition-colors border-b-2 py-1',
+                    'rounded-xl px-3.5 py-2 text-sm font-semibold whitespace-nowrap shrink-0 transition-all',
                     active
                       ? darkHeader
-                        ? 'border-[#38BDF8] text-[#FAF9F6]'
-                        : 'border-[#0891B2] text-[#060B18]'
+                        ? 'bg-white/10 text-[#22D3EE]'
+                        : 'bg-slate-900 text-white'
                       : darkHeader
-                        ? 'border-transparent text-[#CBD5E1] hover:text-[#FAF9F6]'
-                        : 'border-transparent text-[#475569] hover:text-[#060B18]',
+                        ? 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
+                        : 'text-slate-600 hover:bg-slate-200/70 hover:text-[#050816]',
                   )}
                 >
                   {item.label}
@@ -126,14 +132,14 @@ export function PublicLayout({
           </nav>
 
           {/* Zone 3: 1 Primary Action + Mobile/Directory Drawer Trigger */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <AppLink
               to={profile ? portalPath : '/auth'}
               className={cn(
-                'inline-flex h-9 items-center px-4 text-xs font-medium whitespace-nowrap shrink-0 transition-colors',
+                'inline-flex h-9 items-center rounded-xl px-4 text-xs font-bold whitespace-nowrap shrink-0 transition-all hover:-translate-y-0.5',
                 darkHeader
-                  ? 'bg-[#FAF9F6] text-[#060B18] hover:bg-[#EAE6DC]'
-                  : 'bg-[#0C1427] text-[#FAF9F6] hover:bg-[#14203B]',
+                  ? 'bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#050816] shadow-md shadow-cyan-500/25 hover:brightness-105'
+                  : 'bg-[#070B19] text-[#F8FAFC] shadow-sm hover:bg-[#111A36]',
               )}
             >
               {profile ? 'Open Portal' : 'Sign In / Apply'}
@@ -144,10 +150,10 @@ export function PublicLayout({
               aria-label="Toggle full navigation menu"
               aria-expanded={drawerOpen}
               className={cn(
-                'inline-flex h-9 w-9 items-center justify-center border transition-colors cursor-pointer',
+                'inline-flex h-9 w-9 items-center justify-center rounded-xl border transition-colors cursor-pointer',
                 darkHeader
-                  ? 'border-[#253559] text-[#FAF9F6] hover:bg-[#14203B]'
-                  : 'border-[#D4CFC3] text-[#060B18] hover:bg-[#F3F0E8]',
+                  ? 'border-white/15 text-[#F8FAFC] hover:bg-white/10'
+                  : 'border-slate-300 text-[#050816] hover:bg-slate-100',
               )}
             >
               {drawerOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}

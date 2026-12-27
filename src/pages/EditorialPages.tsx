@@ -11,6 +11,7 @@ import {
 } from '../components/ui/Primitives.tsx';
 import { useRouter } from '../context/RouterContext.tsx';
 import { EDITORIAL_ASSETS } from '../lib/assets.ts';
+import { safeFetchJson } from '../lib/utils.ts';
 import type { PublicationOrBook } from '../types/research.ts';
 
 interface PublicPerson {
@@ -29,8 +30,9 @@ export function ResearchLibraryPage() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/publications')
-      .then((res) => res.json())
+    safeFetchJson<{ items?: PublicationOrBook[] }>('/api/publications', {
+      items: [],
+    })
       .then((data) => {
         if (active) setItems(data.items ?? []);
       })
@@ -118,8 +120,10 @@ export function PublicationsPage() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/publications?type=Publication')
-      .then((res) => res.json())
+    safeFetchJson<{ items?: PublicationOrBook[] }>(
+      '/api/publications?type=Publication',
+      { items: [] },
+    )
       .then((data) => {
         if (active) setItems(data.items ?? []);
       })
@@ -211,8 +215,10 @@ export function BooksPage() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/publications?type=Book')
-      .then((res) => res.json())
+    safeFetchJson<{ items?: PublicationOrBook[] }>(
+      '/api/publications?type=Book',
+      { items: [] },
+    )
       .then((data) => {
         if (active) setBooks(data.items ?? []);
       })
@@ -323,8 +329,9 @@ export function ResearchersPage() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/researchers')
-      .then((res) => res.json())
+    safeFetchJson<{ researchers?: PublicPerson[] }>('/api/researchers', {
+      researchers: [],
+    })
       .then((data) => {
         if (active) setResearchers(data.researchers ?? []);
       })
@@ -338,14 +345,14 @@ export function ResearchersPage() {
 
   return (
     <PublicLayout>
-      <section className="border-b border-[#E2DFD7] bg-[#0C1427] py-14 text-[#FAF9F6] pattern-grid-dark">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#070B19] py-16 text-[#F8FAFC]">
         <div className="mx-auto max-w-[1280px] px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-xs text-[#38BDF8]">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8]">
                 Verified Scholarly Directory
               </p>
-              <h1 className="mt-2 font-editorial text-3xl font-medium md:text-4xl">
+              <h1 className="mt-2 font-editorial text-3xl font-semibold md:text-5xl">
                 Verified Researchers
               </h1>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#CBD5E1]">
@@ -382,12 +389,12 @@ export function ResearchersPage() {
             {researchers.map((person) => (
               <article
                 key={person.id}
-                className="border border-[#E2DFD7] bg-white p-6"
+                className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
               >
                 <p className="font-mono text-xs text-[#15803D]">
                   Verified Researcher
                 </p>
-                <h2 className="mt-2 font-editorial text-xl font-medium text-[#060B18]">
+                <h2 className="mt-2 font-editorial text-xl font-semibold text-[#060B18]">
                   {person.fullName}
                 </h2>
                 {person.affiliationNote && (
@@ -401,7 +408,7 @@ export function ResearchersPage() {
                   </p>
                 )}
                 {person.domains.length > 0 && (
-                  <p className="mt-4 font-mono text-xs text-[#5B4B8A]">
+                  <p className="mt-4 font-mono text-xs text-[#0891B2]">
                     {person.domains.join(' · ')}
                   </p>
                 )}
@@ -421,8 +428,9 @@ export function HallOfExcellencePage() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/interns/featured')
-      .then((res) => res.json())
+    safeFetchJson<{ interns?: PublicPerson[] }>('/api/interns/featured', {
+      interns: [],
+    })
       .then((data) => {
         if (active) setInterns(data.interns ?? []);
       })

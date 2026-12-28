@@ -18,6 +18,7 @@ import { isNonJsonApiResponse } from '../lib/localProfileStore.ts';
 import {
   buildClientOtpAuthUri,
   clearEnrolledTotpSecret,
+  DEFAULT_STAFF_EMAIL,
   generateBase32Secret,
   loadEnrolledTotpSecret,
   saveEnrolledTotpSecret,
@@ -59,7 +60,7 @@ export function StaffLoginPage() {
   const [codesConfirmedSaved, setCodesConfirmedSaved] = useState(false);
 
   // Sign-In / Recovery state
-  const [loginId, setLoginId] = useState('');
+  const [loginId, setLoginId] = useState(DEFAULT_STAFF_EMAIL);
   const [loginPassword, setLoginPassword] = useState('');
   const [loginTotp, setLoginTotp] = useState('');
   const [recoveryCodeInput, setRecoveryCodeInput] = useState('');
@@ -210,7 +211,9 @@ export function StaffLoginPage() {
           return;
         }
         saveEnrolledTotpSecret(manualKey);
-        establishLocalStaffSession(enrollEmail || loginId.trim() || 'admin123');
+        establishLocalStaffSession(
+          enrollEmail || loginId.trim() || DEFAULT_STAFF_EMAIL,
+        );
         navigate('/portal/admin');
         return;
       }
@@ -255,7 +258,7 @@ export function StaffLoginPage() {
     e.preventDefault();
     setError(null);
     if (!loginId.trim() || !loginPassword) {
-      setError('Please enter your Admin ID and password.');
+      setError('Please enter your staff email and password.');
       return;
     }
     setBusyMessage(
@@ -268,7 +271,7 @@ export function StaffLoginPage() {
       if (!backendAvailable) {
         const valid = await verifyStaticAdminCredentials(loginId, loginPassword);
         if (!valid) {
-          setError('Invalid Admin ID or password.');
+          setError('Invalid staff email or password.');
           return;
         }
         const enrolledSecret = loadEnrolledTotpSecret();
@@ -307,7 +310,7 @@ export function StaffLoginPage() {
           loginPassword,
         );
         if (!validCreds) {
-          setError('Invalid Admin ID or password.');
+          setError('Invalid staff email or password.');
           setMode('login_credentials');
           return;
         }
@@ -481,7 +484,7 @@ export function StaffLoginPage() {
             />
           )}
 
-          {/* STEP 1: ADMIN ID & PASSWORD */}
+          {/* STEP 1: STAFF EMAIL & PASSWORD */}
           {!busy && mode === 'login_credentials' && (
             <form
               onSubmit={(e) => void handleCredentialsContinue(e)}
@@ -492,8 +495,8 @@ export function StaffLoginPage() {
                   Staff sign in
                 </h1>
                 <p className="mt-2 text-sm leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
-                  Enter your Admin ID and password to continue to authenticator
-                  verification.
+                  Enter your staff email and password to continue to
+                  authenticator verification.
                 </p>
               </div>
 
@@ -513,7 +516,7 @@ export function StaffLoginPage() {
                     htmlFor="staff-admin-id"
                     className="block text-sm font-medium text-[#0B1F4B] mb-1.5 dark:text-[#E2E8F0]"
                   >
-                    Admin ID
+                    Staff email
                   </label>
                   <Input
                     id="staff-admin-id"
@@ -522,7 +525,7 @@ export function StaffLoginPage() {
                     autoComplete="username"
                     value={loginId}
                     onChange={(e) => setLoginId(e.target.value)}
-                    placeholder="Enter Admin ID"
+                    placeholder="admin@skillsetgoedutech.in"
                   />
                 </div>
                 <div>

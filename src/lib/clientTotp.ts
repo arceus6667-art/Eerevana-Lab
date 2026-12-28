@@ -4,10 +4,14 @@
  */
 
 const STAFF_SALT = 'eerevna-labs-staff-v1:';
+const ADMIN_EMAIL_HASH =
+  'dc55fca4b183238df6417baff473a641e6d7e5d84bcbd8e7ae613343d0d9749c';
 const ADMIN_ID_HASH =
   '4f5bf404205f22801e2658f50f45976c1b51d315309d6105d342c11ae9a61355';
 const ADMIN_PW_HASH =
   '6d123be39fb3e4e8becd64f94faba0336a983674bd622538300dcb036f899da6';
+
+export const DEFAULT_STAFF_EMAIL = 'admin@skillsetgoedutech.in';
 
 const TOTP_STORAGE_KEY = 'eerevna-staff-totp-secret-v1';
 const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
@@ -21,15 +25,16 @@ async function sha256Hex(value: string): Promise<string> {
 }
 
 export async function verifyStaticAdminCredentials(
-  adminId: string,
+  adminIdOrEmail: string,
   password: string,
 ): Promise<boolean> {
-  const normalizedId = adminId.trim().toLowerCase();
+  const normalizedId = adminIdOrEmail.trim().toLowerCase();
   const [idDigest, pwDigest] = await Promise.all([
     sha256Hex(`${STAFF_SALT}${normalizedId}`),
     sha256Hex(`${STAFF_SALT}${password}`),
   ]);
-  return idDigest === ADMIN_ID_HASH && pwDigest === ADMIN_PW_HASH;
+  const idMatches = idDigest === ADMIN_EMAIL_HASH || idDigest === ADMIN_ID_HASH;
+  return idMatches && pwDigest === ADMIN_PW_HASH;
 }
 
 export async function verifyStaticAdminPassword(

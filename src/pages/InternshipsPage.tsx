@@ -84,12 +84,12 @@ export function InternshipsPage() {
 
   return (
     <PublicLayout>
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#061129] py-16 text-[#F8FAFC]">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#061129] py-10 text-[#F8FAFC] sm:py-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-20 right-1/3 h-72 w-72 rounded-full bg-[#C9A24B]/18 blur-3xl"
         />
-        <div className="relative mx-auto max-w-[1280px] px-6">
+        <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#DFBD69]">
             Structured Remote Research Programmes
           </p>
@@ -149,7 +149,7 @@ export function InternshipsPage() {
       </section>
 
       {/* Administrator-Configurable Cohort Dates, Fees & Stipend Status */}
-      <section className="mx-auto max-w-[1280px] px-6 py-16">
+      <section className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 sm:py-16">
         <SectionHeading
           kicker="Cohort Structure & Activities"
           title="3-Month & 6-Month Programme Tracks"
@@ -266,7 +266,7 @@ export function InternshipsPage() {
 
       {/* Structured Enrollment Workflow */}
       <section className="border-y border-[#E5DFD0] bg-[#F3EFE6] py-16">
-        <div className="mx-auto max-w-[1280px] px-6">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
           <SectionHeading
             kicker="Enrollment Workflow"
             title="From Application to Verified Research Credential"
@@ -293,7 +293,7 @@ export function InternshipsPage() {
       </section>
 
       {/* Open Research Internship Tracks */}
-      <section className="mx-auto max-w-[1280px] px-6 py-16">
+      <section className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 sm:py-16">
         <SectionHeading
           kicker="Open Research Projects"
           title="Available Research Placements"

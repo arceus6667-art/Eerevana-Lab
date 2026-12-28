@@ -90,28 +90,28 @@ export function PublicLayout({
         className={cn(
           'sticky top-0 z-40 border-b backdrop-blur-xl transition-colors duration-200',
           useDarkChrome
-            ? 'border-[#DFBD69]/20 bg-[#061129]/88 text-[#FAF9F5]'
-            : 'border-[#E5DFD0] bg-[#FAF9F5]/92 text-[#0B1F4B]',
+            ? 'border-[#DFBD69]/20 bg-[#061129]/92 text-[#FAF9F5]'
+            : 'border-[#E5DFD0] bg-[#FAF9F5]/94 text-[#0B1F4B]',
         )}
       >
-        <div className="mx-auto flex h-18 max-w-[1280px] items-center justify-between gap-4 px-6">
+        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-2 px-4 sm:h-18 sm:gap-4 sm:px-6">
           {/* Zone 1: Official Final Logo + Wordmark */}
           <AppLink
             to="/"
-            className="flex items-center gap-3 whitespace-nowrap shrink-0 group"
+            className="flex min-w-0 items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0 group"
           >
             <img
               src={BRAND_ASSETS.logo}
               alt="Eerevna Labs"
-              className="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-8 w-8 object-contain sm:h-10 sm:w-10"
             />
             <div className="flex flex-col leading-none">
-              <span className="font-editorial text-lg font-semibold tracking-tight">
+              <span className="font-editorial text-base font-semibold tracking-tight sm:text-lg">
                 Eerevna Labs
               </span>
               <span
                 className={cn(
-                  'mt-0.5 font-mono text-[9px] uppercase tracking-[0.22em]',
+                  'mt-0.5 hidden font-mono text-[9px] uppercase tracking-[0.22em] sm:block',
                   useDarkChrome ? 'text-[#DFBD69]' : 'text-[#9A7426]',
                 )}
               >
@@ -133,7 +133,7 @@ export function PublicLayout({
                   to={item.to}
                   ariaCurrent={active ? 'page' : undefined}
                   className={cn(
-                    'rounded-xl px-3.5 py-2 text-sm font-semibold whitespace-nowrap shrink-0 transition-all',
+                    'rounded-xl px-3.5 py-2 text-sm font-semibold whitespace-nowrap shrink-0 transition-colors',
                     active
                       ? useDarkChrome
                         ? 'bg-[#DFBD69]/15 text-[#DFBD69] ring-1 ring-[#DFBD69]/30'
@@ -150,18 +150,25 @@ export function PublicLayout({
           </nav>
 
           {/* Zone 3: Theme Toggle + Primary Action + Directory Drawer Trigger */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <ThemeToggle showLabel />
             <AppLink
               to={profile ? portalPath : '/auth'}
               className={cn(
-                'inline-flex h-9 items-center rounded-xl px-4 text-xs font-bold whitespace-nowrap shrink-0 transition-all hover:-translate-y-0.5',
+                'inline-flex h-9 items-center rounded-xl px-3 text-[11px] font-bold whitespace-nowrap shrink-0 transition-colors sm:px-4 sm:text-xs',
                 useDarkChrome
-                  ? 'bg-gradient-to-r from-[#E6C776] via-[#D4AE54] to-[#B98D32] text-[#061129] text-btn-on-gold shadow-md shadow-[#C9A24B]/25 hover:brightness-105'
+                  ? 'bg-gradient-to-r from-[#E6C776] via-[#D4AE54] to-[#B98D32] text-[#061129] text-btn-on-gold shadow-sm hover:brightness-105'
                   : 'bg-[#0B1F4B] text-[#FAF9F5] shadow-sm hover:bg-[#132E6B]',
               )}
             >
-              {profile ? 'Open Portal' : 'Sign In / Apply'}
+              {profile ? (
+                <span>Portal</span>
+              ) : (
+                <>
+                  <span className="sm:hidden">Sign In</span>
+                  <span className="hidden sm:inline">Sign In / Apply</span>
+                </>
+              )}
             </AppLink>
             <button
               type="button"
@@ -180,11 +187,11 @@ export function PublicLayout({
           </div>
         </div>
 
-        {/* Full 12-Page Directory Drawer */}
+        {/* Full 12-Page Directory Drawer (Scrollable on Mobile) */}
         {drawerOpen && (
           <div
             className={cn(
-              'border-t px-6 py-8',
+              'max-h-[calc(100dvh-4rem)] overflow-y-auto border-t px-4 py-6 sm:px-6 sm:py-8',
               useDarkChrome
                 ? 'border-[#1B3A75] bg-[#08183A] text-[#FAF9F5]'
                 : 'border-[#E5DFD0] bg-[#FAF9F5] text-[#061129]',
@@ -280,8 +287,8 @@ export function PublicLayout({
 
       {/* Institutional Royal Sapphire Footer with Official Logo */}
       <footer className="border-t border-[#DFBD69]/25 bg-[#061129] text-slate-300">
-        <div className="mx-auto max-w-[1280px] px-6 py-16">
-          <div className="grid gap-12 md:grid-cols-12">
+        <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 sm:py-16">
+          <div className="grid gap-8 sm:gap-10 md:grid-cols-12">
             <div className="md:col-span-4">
               <div className="flex items-center gap-3.5">
                 <img

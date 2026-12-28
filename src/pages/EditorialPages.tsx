@@ -49,7 +49,7 @@ export function ResearchLibraryPage() {
   return (
     <PublicLayout>
       <section className="border-b border-[#E5DFD0] bg-[#0B1F4B] py-14 text-[#FAF9F5] pattern-grid-dark">
-        <div className="mx-auto max-w-[1280px] px-6">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
           <p className="font-mono text-xs text-[#DFBD69]">
             Open Methodological Repository
           </p>
@@ -63,7 +63,7 @@ export function ResearchLibraryPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1280px] px-6 py-14">
+      <section className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 sm:py-14">
         <SectionHeading
           kicker="Working Briefs & Standards"
           title="Reference Guides & Methodological Notes"
@@ -138,7 +138,7 @@ export function PublicationsPage() {
   return (
     <PublicLayout>
       <section className="border-b border-[#E5DFD0] bg-[#0B1F4B] py-14 text-[#FAF9F5] pattern-grid-dark">
-        <div className="mx-auto max-w-[1280px] px-6">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
           <p className="font-mono text-xs text-[#DFBD69]">
             Verified Scientific Output
           </p>
@@ -153,7 +153,7 @@ export function PublicationsPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1280px] px-6 py-14">
+      <section className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 sm:py-14">
         {loading ? (
           <Skeleton className="h-44 w-full" />
         ) : items.length === 0 ? (
@@ -233,7 +233,7 @@ export function BooksPage() {
   return (
     <PublicLayout>
       <section className="border-b border-[#E5DFD0] bg-[#0B1F4B] py-14 text-[#FAF9F5] pattern-grid-dark">
-        <div className="mx-auto max-w-[1280px] px-6">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
           <p className="font-mono text-xs text-[#DFBD69]">
             Collaborative Academic Publishing
           </p>
@@ -247,7 +247,7 @@ export function BooksPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1280px] px-6 py-14">
+      <section className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 sm:py-14">
         <div className="grid items-stretch gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <EditorialImage
@@ -346,7 +346,7 @@ export function ResearchersPage() {
   return (
     <PublicLayout>
       <section className="relative overflow-hidden border-b border-white/10 bg-[#061129] py-16 text-[#F8FAFC]">
-        <div className="mx-auto max-w-[1280px] px-6">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#DFBD69]">
@@ -370,7 +370,7 @@ export function ResearchersPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1280px] px-6 py-14">
+      <section className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 sm:py-14">
         {loading ? (
           <Skeleton className="h-44 w-full" />
         ) : researchers.length === 0 ? (
@@ -389,7 +389,7 @@ export function ResearchersPage() {
             {researchers.map((person) => (
               <article
                 key={person.id}
-                className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+                className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all hover:shadow-lg"
               >
                 <p className="font-mono text-xs text-[#15803D]">
                   Verified Researcher
@@ -445,7 +445,7 @@ export function HallOfExcellencePage() {
   return (
     <PublicLayout>
       <section className="border-b border-[#E5DFD0] bg-[#0B1F4B] py-14 text-[#FAF9F5] pattern-grid-dark">
-        <div className="mx-auto max-w-[1280px] px-6">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
           <p className="font-mono text-xs text-[#DFBD69]">
             Consent-Governed Academic Recognition
           </p>
@@ -459,7 +459,7 @@ export function HallOfExcellencePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1280px] px-6 py-14">
+      <section className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 sm:py-14">
         {loading ? (
           <Skeleton className="h-44 w-full" />
         ) : interns.length === 0 ? (

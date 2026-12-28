@@ -344,7 +344,7 @@ export function PortalShell({
 
         {/* Main Workspace Viewport */}
         <div className="flex flex-1 flex-col min-w-0">
-          <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#E5DFD0] bg-white px-6">
+          <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-[#E5DFD0] bg-white px-4 sm:gap-4 sm:px-6">
             <div className="flex items-center gap-2 text-sm min-w-0">
               <span className="font-editorial font-medium text-[#061129] whitespace-nowrap">
                 {portalName}
@@ -388,7 +388,7 @@ export function PortalShell({
             ))}
           </div>
 
-          <main className="flex-1 p-6 lg:p-8">
+          <main className="flex-1 p-4 sm:p-6 lg:p-8">
             <div className="mx-auto max-w-[1140px]">{children}</div>
           </main>
         </div>

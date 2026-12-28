@@ -202,34 +202,35 @@ export function HomePage() {
           className="pointer-events-none absolute -bottom-28 right-8 h-96 w-96 rounded-full bg-[#C9A24B]/18 blur-[130px]"
         />
 
-        <div className="relative mx-auto grid max-w-[1280px] items-center gap-12 px-6 py-16 lg:grid-cols-12 lg:py-24">
+        <div className="relative mx-auto grid max-w-[1280px] items-center gap-8 px-4 py-10 sm:gap-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:py-24">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
-            <div className="inline-flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-[0.22em] text-[#9A7426] dark:text-[#DFBD69]">
-              <span className="h-px w-8 bg-[#C9A24B]" aria-hidden="true" />
-              Eerevna Labs · Independent Scientific Institution
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#9A7426] sm:gap-2.5 sm:text-xs sm:tracking-[0.22em] dark:text-[#DFBD69]">
+              <span className="h-px w-6 shrink-0 bg-[#C9A24B] sm:w-8" aria-hidden="true" />
+              <span>Eerevna Labs · Research Institution</span>
             </div>
 
-            <h1 className="mt-5 font-editorial text-4xl font-semibold leading-[1.08] tracking-tight text-[#0B1F4B] sm:text-5xl lg:text-[3.75rem] [text-wrap:balance] dark:text-[#FAF9F5]">
+            <h1 className="mt-4 font-editorial text-3xl font-semibold leading-[1.1] tracking-tight text-[#0B1F4B] sm:mt-5 sm:text-5xl lg:text-[3.75rem] [text-wrap:balance] dark:text-[#FAF9F5]">
               Research Without Boundaries. Innovation Without Limits.
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#475569] md:text-[17px] dark:text-slate-300">
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#475569] sm:mt-6 sm:text-base md:text-[17px] dark:text-slate-300">
               Connecting independent researchers, academic institutions,
               publishers, and research fellows through structured seven-stage
               research programmes, collaborative monographs, and independently
               verifiable credentials.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <Button
                 type="button"
                 variant="primary"
                 size="lg"
+                className="w-full sm:w-auto"
                 onClick={() => navigate('/explore')}
               >
                 Explore Research
@@ -239,6 +240,7 @@ export function HomePage() {
                 type="button"
                 variant="outline"
                 size="lg"
+                className="w-full sm:w-auto"
                 onClick={() => navigate('/apply')}
               >
                 Apply or Propose Research
@@ -246,62 +248,55 @@ export function HomePage() {
               </Button>
             </div>
 
-            <div className="mt-10 grid grid-cols-3 gap-3 border-t border-[#E5DFD0] pt-6 sm:max-w-lg dark:border-[#DFBD69]/20">
-              <div className="surface-3d-light rounded-xl border border-[#E5DFD0] px-4 py-3 dark:border-[#DFBD69]/20">
-                <p className="font-editorial text-2xl font-semibold text-[#0B1F4B] tabular-nums dark:text-[#DFBD69]">
+            <div className="mt-8 grid grid-cols-3 gap-2 border-t border-[#E5DFD0] pt-5 sm:mt-10 sm:max-w-lg sm:gap-3 sm:pt-6 dark:border-[#DFBD69]/20">
+              <div className="surface-3d-light rounded-xl border border-[#E5DFD0] px-2.5 py-2.5 sm:px-4 sm:py-3 dark:border-[#DFBD69]/20">
+                <p className="font-editorial text-xl font-semibold text-[#0B1F4B] tabular-nums sm:text-2xl dark:text-[#DFBD69]">
                   06
                 </p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-300">
-                  Core Domains
+                <p className="mt-0.5 font-mono text-[9px] uppercase tracking-wider text-slate-500 sm:text-[10px] dark:text-slate-300">
+                  Domains
                 </p>
               </div>
-              <div className="surface-3d-light rounded-xl border border-[#E5DFD0] px-4 py-3 dark:border-[#DFBD69]/20">
-                <p className="font-editorial text-2xl font-semibold text-[#9A7426] tabular-nums dark:text-[#FAF9F5]">
+              <div className="surface-3d-light rounded-xl border border-[#E5DFD0] px-2.5 py-2.5 sm:px-4 sm:py-3 dark:border-[#DFBD69]/20">
+                <p className="font-editorial text-xl font-semibold text-[#9A7426] tabular-nums sm:text-2xl dark:text-[#FAF9F5]">
                   07
                 </p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-300">
-                  Lifecycle Stages
+                <p className="mt-0.5 font-mono text-[9px] uppercase tracking-wider text-slate-500 sm:text-[10px] dark:text-slate-300">
+                  Stages
                 </p>
               </div>
-              <div className="surface-3d-light rounded-xl border border-[#E5DFD0] px-4 py-3 dark:border-[#DFBD69]/20">
-                <p className="font-editorial text-2xl font-semibold text-[#0B1F4B] tabular-nums dark:text-[#DFBD69]">
+              <div className="surface-3d-light rounded-xl border border-[#E5DFD0] px-2.5 py-2.5 sm:px-4 sm:py-3 dark:border-[#DFBD69]/20">
+                <p className="font-editorial text-xl font-semibold text-[#0B1F4B] tabular-nums sm:text-2xl dark:text-[#DFBD69]">
                   100%
                 </p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-300">
-                  Verified Records
+                <p className="mt-0.5 font-mono text-[9px] uppercase tracking-wider text-slate-500 sm:text-[10px] dark:text-slate-300">
+                  Verified
                 </p>
               </div>
             </div>
           </motion.div>
 
-          {/* Right Column: Official Final Logo inside Interactive 3D Sapphire-Gold Constellation */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="perspective-stage relative lg:col-span-5"
-          >
-            <Tilt3DCard
-              maxTilt={5}
-              className="border border-[#E5DFD0] bg-white/90 p-2.5 backdrop-blur-xl dark:border-[#DFBD69]/30 dark:bg-[#071533]/85"
-            >
+          {/* Right Column: Clean Static Official Logo Card (zero 3D animations) */}
+          <div className="relative lg:col-span-5">
+            <div className="surface-3d-light overflow-hidden rounded-2xl border border-[#E5DFD0] bg-white/95 p-2 sm:p-2.5 dark:border-[#DFBD69]/30 dark:bg-[#071533]/90">
               <ParticleLogoCanvas />
-            </Tilt3DCard>
+            </div>
 
-            {/* Refined Institutional Floating Plates */}
-            <div className="animate-float-slow pointer-events-none absolute -top-3.5 -left-3 hidden items-center gap-2 rounded-xl border border-[#E5DFD0] bg-white/95 px-3.5 py-2 text-xs text-[#0B1F4B] shadow-lg backdrop-blur-md sm:flex dark:border-[#DFBD69]/35 dark:bg-[#08183A]/95 dark:text-[#F5E5B8]">
-              <Award className="h-3.5 w-3.5 text-[#9A7426] dark:text-[#DFBD69]" />
-              <span className="font-mono text-[10px] uppercase tracking-wider">
-                Peer-Standard Rigor
-              </span>
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:gap-3">
+              <div className="surface-3d-light flex items-center justify-center gap-2 rounded-xl border border-[#E5DFD0] px-3 py-2.5 text-center text-[#0B1F4B] dark:border-[#DFBD69]/25 dark:text-[#F5E5B8]">
+                <Award className="h-3.5 w-3.5 shrink-0 text-[#9A7426] dark:text-[#DFBD69]" />
+                <span className="font-mono text-[10px] uppercase tracking-wider">
+                  Peer-Standard Rigor
+                </span>
+              </div>
+              <div className="surface-3d-light flex items-center justify-center gap-2 rounded-xl border border-[#E5DFD0] px-3 py-2.5 text-center text-[#0B1F4B] dark:border-[#DFBD69]/25 dark:text-[#F5E5B8]">
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#9A7426] dark:text-[#DFBD69]" />
+                <span className="font-mono text-[10px] uppercase tracking-wider">
+                  QR-Verified
+                </span>
+              </div>
             </div>
-            <div className="animate-float-delayed pointer-events-none absolute -bottom-3.5 -right-2 hidden items-center gap-2 rounded-xl border border-[#E5DFD0] bg-white/95 px-3.5 py-2 text-xs text-[#0B1F4B] shadow-lg backdrop-blur-md sm:flex dark:border-[#DFBD69]/35 dark:bg-[#08183A]/95 dark:text-[#F5E5B8]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#9A7426] dark:text-[#DFBD69]" />
-              <span className="font-mono text-[10px] uppercase tracking-wider">
-                QR-Verified Credentials
-              </span>
-            </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -321,7 +316,7 @@ export function HomePage() {
       </div>
 
       {/* SECTION 2: Ongoing Research Projects */}
-      <section className="mx-auto max-w-[1280px] px-6 py-20">
+      <section className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
         <SectionHeading
           kicker="01 · Active Research Catalog"
           title="Ongoing Research Projects"
@@ -391,8 +386,8 @@ export function HomePage() {
       </section>
 
       {/* SECTION 3: Research Internship Opportunities */}
-      <section className="border-y border-[#E5DFD0] bg-[#F3EFE6] py-20">
-        <div className="mx-auto max-w-[1280px] px-6">
+      <section className="border-y border-[#E5DFD0] bg-[#F3EFE6] py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
           <SectionHeading
             kicker="02 · Structured Mentorship & Fellowships"
             title="Research Internship Opportunities"
@@ -491,7 +486,7 @@ export function HomePage() {
       </section>
 
       {/* SECTION 4: Books & Publications */}
-      <section className="mx-auto max-w-[1280px] px-6 py-20">
+      <section className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
         <SectionHeading
           kicker="03 · Monograph Development & Editorial Desk"
           title="Books & Publications"
@@ -576,15 +571,15 @@ export function HomePage() {
       </section>
 
       {/* SECTION 5: Research Domains */}
-      <section className="border-y border-[#E5DFD0] bg-white py-20 pattern-grid-ivory">
-        <div className="mx-auto max-w-[1280px] px-6">
+      <section className="border-y border-[#E5DFD0] bg-white py-12 pattern-grid-ivory sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
           <SectionHeading
             kicker="04 · Scientific Taxonomy"
             title="Research Domains & Disciplines"
             description="Structured research tracks organized across six core scientific disciplines and cross-disciplinary collaborations."
           />
 
-          <div className="perspective-stage mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {RESEARCH_DOMAINS.map((domain, idx) => {
               const domainCount = projects.filter(
                 (p) => p.domain === domain,
@@ -639,14 +634,14 @@ export function HomePage() {
       </section>
 
       {/* SECTION 6: Seven-Stage Research Lifecycle */}
-      <section className="mx-auto max-w-[1280px] px-6 py-20">
+      <section className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
         <SectionHeading
           kicker="05 · Seven-Stage Architecture"
           title="How Research Collaboration Works"
           description="Every project follows a transparent seven-stage progression so research leads, fellows, and reviewers share exact milestone accountability."
         />
 
-        <ol className="perspective-stage mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+        <ol className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-7">
           {RESEARCH_STAGES.map((stage, idx) => (
             <li key={stage} className="h-full">
               <Tilt3DCard
@@ -678,8 +673,8 @@ export function HomePage() {
       </section>
 
       {/* SECTION 7 & 8: Verified Researchers & Hall of Excellence */}
-      <section className="border-y border-[#E5DFD0] bg-[#F3EFE6] py-20">
-        <div className="mx-auto max-w-[1280px] space-y-20 px-6">
+      <section className="border-y border-[#E5DFD0] bg-[#F3EFE6] py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-[1280px] space-y-12 px-4 sm:space-y-16 sm:px-6 lg:space-y-20">
           <div>
             <SectionHeading
               kicker="06 · Verified Faculty & Independent Leads"
@@ -809,7 +804,7 @@ export function HomePage() {
       </section>
 
       {/* SECTION 9: Live Research Discussions */}
-      <section className="mx-auto max-w-[1280px] px-6 py-20">
+      <section className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
         <SectionHeading
           kicker="08 · Scientific Colloquia & Working Groups"
           title="Upcoming Live Research Discussions"
@@ -878,7 +873,7 @@ export function HomePage() {
       </section>
 
       {/* SECTION 10: Institutional Charter & Integrity (Deep Sapphire + Gold) */}
-      <section className="relative overflow-hidden border-t border-[#DFBD69]/25 bg-[#061129] py-20 text-[#FAF9F5] pattern-grid-dark">
+      <section className="relative overflow-hidden border-t border-[#DFBD69]/25 bg-[#061129] py-12 text-[#FAF9F5] pattern-grid-dark sm:py-16 lg:py-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-24 left-1/3 h-80 w-80 rounded-full bg-[#C9A24B]/14 blur-[120px]"
@@ -899,7 +894,7 @@ export function HomePage() {
                   and independently verifiable credentials across every cohort.
                 </p>
 
-                <div className="perspective-stage mt-8 grid gap-5 sm:grid-cols-2">
+                <div className="mt-8 grid gap-5 sm:grid-cols-2">
                   {INTEGRITY_PRINCIPLES.map((item) => (
                     <Tilt3DCard
                       key={item.index}

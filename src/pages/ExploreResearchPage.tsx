@@ -93,12 +93,12 @@ export function ExploreResearchPage() {
 
   return (
     <PublicLayout>
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#061129] py-16 text-[#F8FAFC]">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#061129] py-10 text-[#F8FAFC] sm:py-14">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-[#C9A24B]/18 blur-3xl"
         />
-        <div className="relative mx-auto max-w-[1280px] px-6">
+        <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#DFBD69]">
             Research Discovery Catalog
           </p>
@@ -113,12 +113,12 @@ export function ExploreResearchPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1280px] px-6 py-10">
+      <section className="mx-auto max-w-[1280px] px-4 sm:px-6 py-10">
         {/* Domain Segmented Filter Tabs */}
         <div
           role="tablist"
           aria-label="Filter projects by research domain"
-          className="flex flex-wrap items-center gap-1.5 border-b border-[#E5DFD0] pb-5"
+          className="no-scrollbar flex items-center gap-1.5 overflow-x-auto border-b border-[#E5DFD0] pb-4 sm:flex-wrap sm:overflow-visible sm:pb-5"
         >
           {['All', ...RESEARCH_DOMAINS].map((d) => (
             <button
@@ -128,7 +128,7 @@ export function ExploreResearchPage() {
               aria-selected={domain === d}
               onClick={() => setDomain(d)}
               className={cn(
-                'px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer',
+                'rounded-lg px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer',
                 domain === d
                   ? 'bg-[#0B1F4B] text-[#FAF9F5]'
                   : 'bg-[#F3EFE6] text-[#475569] hover:bg-[#E6E2D8] hover:text-[#061129]',
@@ -283,7 +283,7 @@ export function ExploreResearchPage() {
       </section>
 
       {/* Public Open Science Research Knowledge Graph */}
-      <section className="mx-auto max-w-[1280px] px-6 pb-16">
+      <section className="mx-auto max-w-[1280px] px-4 sm:px-6 pb-16">
         <ResearchKnowledgeGraph compact />
       </section>
 

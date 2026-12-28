@@ -64,12 +64,15 @@ html {
   font-family: var(--font-sans);
   background-color: var(--background);
   color: var(--foreground);
+  overflow-x: clip;
   transition: background-color 220ms ease, color 220ms ease;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
   transition: background-color 220ms ease, color 220ms ease;
 }
 
@@ -77,9 +80,7 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .animate-marquee,
-  .animate-float-slow,
-  .animate-float-delayed {
+  .animate-marquee {
     animation: none !important;
   }
 }
@@ -94,47 +95,30 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* 3D Perspective & Depth System */
-.perspective-stage {
-  perspective: 1200px;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-
-.depth-layer-sm {
-  transform: translateZ(18px);
-}
-
-.depth-layer-md {
-  transform: translateZ(34px);
-}
-
-/* Tactile Sapphire & Ivory Elevated Surfaces */
+/* Tactile Sapphire & Ivory Elevated Surfaces (no 3D transforms) */
 .surface-3d-light {
   background: linear-gradient(155deg, #ffffff 0%, #faf8f2 100%);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.95) inset,
-    0 14px 34px -16px rgba(11, 31, 75, 0.14),
-    0 4px 12px -4px rgba(11, 31, 75, 0.06);
+    0 10px 26px -14px rgba(11, 31, 75, 0.12),
+    0 2px 8px -4px rgba(11, 31, 75, 0.05);
 }
 
 html.dark .surface-3d-light {
   background: linear-gradient(155deg, rgba(16, 40, 92, 0.94) 0%, rgba(8, 22, 54, 0.97) 100%);
   border-color: rgba(223, 189, 105, 0.22);
   box-shadow:
-    0 1px 0 rgba(223, 189, 105, 0.18) inset,
-    0 20px 44px -20px rgba(2, 6, 20, 0.8),
-    0 0 0 1px rgba(201, 162, 75, 0.16);
+    0 1px 0 rgba(223, 189, 105, 0.16) inset,
+    0 16px 36px -18px rgba(2, 6, 20, 0.72),
+    0 0 0 1px rgba(201, 162, 75, 0.14);
 }
 
 .surface-3d-dark {
   background: linear-gradient(155deg, rgba(16, 40, 92, 0.94) 0%, rgba(7, 19, 45, 0.98) 100%);
   box-shadow:
-    0 1px 0 rgba(223, 189, 105, 0.22) inset,
-    0 24px 54px -22px rgba(2, 6, 20, 0.8),
-    0 0 0 1px rgba(201, 162, 75, 0.2);
+    0 1px 0 rgba(223, 189, 105, 0.2) inset,
+    0 18px 40px -20px rgba(2, 6, 20, 0.76),
+    0 0 0 1px rgba(201, 162, 75, 0.18);
 }
 
 /* Global theme adaptation for shared utility colors on subpages & portals */
@@ -229,7 +213,7 @@ html.dark .pattern-grid-ivory {
   background-size: 30px 30px;
 }
 
-/* Kinetic Marquee & Gentle Float Keyframes */
+/* Kinetic Marquee */
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0%);
@@ -249,21 +233,13 @@ html.dark .pattern-grid-ivory {
   animation-play-state: paused;
 }
 
-@keyframes float-slow {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
+/* Mobile-friendly horizontal scroll utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
-
-.animate-float-slow {
-  animation: float-slow 5.5s ease-in-out infinite;
-}
-
-.animate-float-delayed {
-  animation: float-slow 6.8s ease-in-out 1.4s infinite;
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Accessible focus ring matching brand gold/sapphire */

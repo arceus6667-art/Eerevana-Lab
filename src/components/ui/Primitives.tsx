@@ -9,15 +9,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          'bg-[#0B1F4B] text-[#FAF9F5] hover:bg-[#132E6B] dark:bg-gradient-to-r dark:from-[#E6C776] dark:via-[#D4AE54] dark:to-[#B98D32] dark:text-[#061129] dark:border-[#DFBD69]/80 dark:hover:brightness-105 hover:-translate-y-0.5 border border-[#0B1F4B] shadow-[0_8px_20px_-8px_rgba(11,31,75,0.45)]',
+          'bg-[#0B1F4B] text-[#FAF9F5] hover:bg-[#132E6B] dark:bg-gradient-to-r dark:from-[#E6C776] dark:via-[#D4AE54] dark:to-[#B98D32] dark:text-[#061129] dark:border-[#DFBD69]/80 dark:hover:brightness-105 border border-[#0B1F4B] shadow-[0_8px_20px_-8px_rgba(11,31,75,0.45)]',
         gold:
-          'bg-gradient-to-r from-[#E6C776] via-[#D4AE54] to-[#B98D32] text-[#061129] text-btn-on-gold hover:brightness-105 hover:-translate-y-0.5 border border-[#DFBD69]/80 shadow-[0_10px_26px_-8px_rgba(201,162,75,0.55)] font-bold',
+          'bg-gradient-to-r from-[#E6C776] via-[#D4AE54] to-[#B98D32] text-[#061129] text-btn-on-gold hover:brightness-105 border border-[#DFBD69]/80 shadow-[0_10px_26px_-8px_rgba(201,162,75,0.55)] font-bold',
         ivory:
-          'bg-[#FAF9F5] text-[#0B1F4B] hover:bg-white hover:-translate-y-0.5 border border-[#E5DFD0] shadow-[0_8px_22px_-8px_rgba(6,17,41,0.35)]',
+          'bg-[#FAF9F5] text-[#0B1F4B] hover:bg-white border border-[#E5DFD0] shadow-[0_8px_22px_-8px_rgba(6,17,41,0.35)]',
         outline:
-          'bg-white text-[#0B1F4B] border border-[#D9D1BF] hover:border-[#0B1F4B] hover:bg-[#FAF9F5] dark:bg-white/[0.04] dark:text-[#FAF9F5] dark:border-[#DFBD69]/35 dark:hover:bg-[#DFBD69]/12 hover:-translate-y-0.5 shadow-xs',
+          'bg-white text-[#0B1F4B] border border-[#D9D1BF] hover:border-[#0B1F4B] hover:bg-[#FAF9F5] dark:bg-white/[0.04] dark:text-[#FAF9F5] dark:border-[#DFBD69]/35 dark:hover:bg-[#DFBD69]/12 shadow-xs',
         outlineDark:
-          'bg-white/[0.04] text-[#FAF9F5] border border-[#DFBD69]/35 hover:bg-[#DFBD69]/12 hover:border-[#DFBD69]/70 hover:-translate-y-0.5 backdrop-blur-sm',
+          'bg-white/[0.04] text-[#FAF9F5] border border-[#DFBD69]/35 hover:bg-[#DFBD69]/12 hover:border-[#DFBD69]/70 backdrop-blur-sm',
         subtle:
           'bg-[#F3EFE6] text-[#0B1F4B] hover:bg-[#E8E1D1] dark:bg-[#132E6B]/60 dark:text-[#FAF9F5] border border-transparent',
         ghost:
@@ -219,7 +219,7 @@ export function EditorialImage({
     <figure className="w-full">
       <div
         className={cn(
-          'relative w-full overflow-hidden rounded-2xl border shadow-lg transition-transform duration-300 hover:scale-[1.01]',
+          'relative w-full overflow-hidden rounded-2xl border shadow-lg transition-transform duration-300 ',
           dark
             ? 'border-[#DFBD69]/25 bg-[#07132D]'
             : 'border-[#E5DFD0] bg-[#F3EFE6]',

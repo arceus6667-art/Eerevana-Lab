@@ -39,7 +39,7 @@ export function AboutPage() {
   return (
     <PublicLayout>
       <section className="border-b border-[#E5DFD0] bg-[#0B1F4B] py-16 text-[#FAF9F5] pattern-grid-dark">
-        <div className="mx-auto max-w-[1280px] px-6">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
           <p className="font-mono text-xs text-[#DFBD69]">
             Institutional Mission
           </p>
@@ -55,7 +55,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1280px] px-6 py-16">
+      <section className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 sm:py-16">
         <div className="grid items-start gap-12 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-7">
             <SectionHeading
@@ -175,7 +175,7 @@ export function ContactPage() {
   return (
     <PublicLayout>
       <section className="border-b border-[#E5DFD0] bg-[#0B1F4B] py-14 text-[#FAF9F5] pattern-grid-dark">
-        <div className="mx-auto max-w-[1280px] px-6">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
           <p className="font-mono text-xs text-[#DFBD69]">
             Institutional Desk
           </p>
@@ -190,7 +190,7 @@ export function ContactPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1280px] px-6 py-14">
+      <section className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 sm:py-14">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-5">
             <h2 className="font-editorial text-2xl font-medium text-[#061129]">
@@ -407,7 +407,7 @@ export function VerifyCredentialsPage() {
   return (
     <PublicLayout>
       <section className="border-b border-[#E5DFD0] bg-[#0B1F4B] py-14 text-[#FAF9F5] pattern-grid-dark">
-        <div className="mx-auto max-w-[1280px] px-6">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
           <p className="font-mono text-xs text-[#DFBD69]">
             Public QR & Code Registry Audit
           </p>
@@ -423,7 +423,7 @@ export function VerifyCredentialsPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1280px] px-6 py-14">
+      <section className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 sm:py-14">
         <div className="grid items-start gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <form
@@ -721,7 +721,7 @@ export function AuthAndApplyPage({
   return (
     <PublicLayout>
       <section className="border-b border-[#E5DFD0] bg-[#0B1F4B] py-14 text-[#FAF9F5] pattern-grid-dark">
-        <div className="mx-auto max-w-[1280px] px-6">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
           <p className="font-mono text-xs text-[#DFBD69]">
             {mode === 'staff'
               ? 'Staff & Editorial Access'
@@ -746,7 +746,7 @@ export function AuthAndApplyPage({
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1280px] px-6 py-14">
+      <section className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 sm:py-14">
         <PermanentRoleSelector
           selectedTab={activeFormTab}
           onSelectTab={(role) => setActiveFormTab(role)}
@@ -788,7 +788,7 @@ export function AuthAndApplyPage({
                     type="button"
                     size="lg"
                     variant="outline"
-                    className="w-full gap-2.5 border-slate-300 bg-white text-[#061129] font-semibold shadow-sm hover:bg-slate-50 hover:border-slate-400 hover:-translate-y-0.5 transition-all"
+                    className="w-full gap-2.5 border-slate-300 bg-white text-[#061129] font-semibold shadow-sm hover:bg-slate-50 hover:border-slate-400 transition-all"
                     onClick={() => {
                       void signIn();
                     }}

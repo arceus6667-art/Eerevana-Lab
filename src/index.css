@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -28,6 +30,7 @@
 }
 
 :root {
+  color-scheme: light;
   --background: #faf9f5;
   --surface: #f3efe6;
   --card: #ffffff;
@@ -41,11 +44,33 @@
   --accent-gold-dark: #9a7426;
 }
 
+html.dark {
+  color-scheme: dark;
+  --background: #061129;
+  --surface: #0a1938;
+  --card: #0e214a;
+  --foreground: #f4f1ea;
+  --muted-foreground: #cbd5e1;
+  --border: rgba(223, 189, 105, 0.22);
+  --primary: #dfbd69;
+  --primary-foreground: #061129;
+  --accent-blue: #60a5fa;
+  --accent-gold: #dfbd69;
+  --accent-gold-dark: #ebd18d;
+}
+
 html {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
   background-color: var(--background);
   color: var(--foreground);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -95,12 +120,97 @@ html {
     0 4px 12px -4px rgba(11, 31, 75, 0.06);
 }
 
+html.dark .surface-3d-light {
+  background: linear-gradient(155deg, rgba(16, 40, 92, 0.94) 0%, rgba(8, 22, 54, 0.97) 100%);
+  border-color: rgba(223, 189, 105, 0.22);
+  box-shadow:
+    0 1px 0 rgba(223, 189, 105, 0.18) inset,
+    0 20px 44px -20px rgba(2, 6, 20, 0.8),
+    0 0 0 1px rgba(201, 162, 75, 0.16);
+}
+
 .surface-3d-dark {
   background: linear-gradient(155deg, rgba(16, 40, 92, 0.94) 0%, rgba(7, 19, 45, 0.98) 100%);
   box-shadow:
     0 1px 0 rgba(223, 189, 105, 0.22) inset,
     0 24px 54px -22px rgba(2, 6, 20, 0.8),
     0 0 0 1px rgba(201, 162, 75, 0.2);
+}
+
+/* Global theme adaptation for shared utility colors on subpages & portals */
+html.dark .bg-\[\#FAF9F5\],
+html.dark .bg-\[\#FAF8F2\] {
+  background-color: #061129 !important;
+}
+
+html.dark .bg-\[\#F3EFE6\] {
+  background-color: #091836 !important;
+}
+
+html.dark .bg-white {
+  background-color: #0d1f47 !important;
+}
+
+html.dark .border-\[\#E5DFD0\],
+html.dark .border-\[\#ECE7DA\],
+html.dark .border-\[\#D9D1BF\],
+html.dark .border-slate-200,
+html.dark .border-slate-300 {
+  border-color: rgba(223, 189, 105, 0.2) !important;
+}
+
+html.dark .divide-\[\#E5DFD0\] > :not(:last-child) {
+  border-color: rgba(223, 189, 105, 0.16) !important;
+}
+
+html.dark .text-\[\#0B1F4B\],
+html.dark .text-\[\#0A1633\],
+html.dark .text-\[\#061129\] {
+  color: #f4f1ea !important;
+}
+
+html.dark .text-\[\#9A7426\] {
+  color: #dfbd69 !important;
+}
+
+html.dark .text-\[\#1D4F91\] {
+  color: #7db4ff !important;
+}
+
+html.dark .text-\[\#475569\],
+html.dark .text-\[\#334155\],
+html.dark .text-\[\#1E293B\],
+html.dark .text-slate-600,
+html.dark .text-slate-700 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark textarea,
+html.dark select {
+  background-color: #081736 !important;
+  color: #f4f1ea !important;
+  border-color: rgba(223, 189, 105, 0.28) !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+html.dark .bg-slate-100\/70,
+html.dark .bg-slate-100 {
+  background-color: #091836 !important;
+}
+
+/* Keep explicit dark gold-button ink dark for crisp contrast */
+html.dark .text-btn-on-gold {
+  color: #061129 !important;
 }
 
 /* Subtle Golden Constellation Patterns matching the logo */
@@ -114,10 +224,9 @@ html {
   background-size: 26px 26px;
 }
 
-/* Gold Hairline Utility */
-.gold-divider {
-  background: linear-gradient(90deg, transparent, rgba(201, 162, 75, 0.55), transparent);
-  height: 1px;
+html.dark .pattern-grid-ivory {
+  background-image: radial-gradient(rgba(223, 189, 105, 0.11) 1px, transparent 1px);
+  background-size: 30px 30px;
 }
 
 /* Kinetic Marquee & Gentle Float Keyframes */

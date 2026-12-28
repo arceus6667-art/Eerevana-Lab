@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { useTheme } from '../../context/ThemeContext.tsx';
 import { BRAND_ASSETS } from '../../lib/assets.ts';
 
 /**
@@ -11,6 +12,7 @@ import { BRAND_ASSETS } from '../../lib/assets.ts';
  * - Pointer-reactive parallax + click-drag 3D orbit
  */
 export function ParticleLogoCanvas() {
+  const { isDark } = useTheme();
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [webglUnavailable, setWebglUnavailable] = useState(false);
@@ -341,7 +343,13 @@ export function ParticleLogoCanvas() {
   }, [reducedMotion]);
 
   return (
-    <div className="relative flex h-[380px] w-full select-none items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_center,rgba(29,79,145,0.45)_0%,rgba(6,17,41,0.98)_72%)] sm:h-[440px]">
+    <div
+      className={
+        isDark
+          ? 'relative flex h-[380px] w-full select-none items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_center,rgba(29,79,145,0.45)_0%,rgba(6,17,41,0.98)_72%)] transition-colors duration-300 sm:h-[440px]'
+          : 'relative flex h-[380px] w-full select-none items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_center,rgba(201,162,75,0.16)_0%,rgba(243,239,230,0.85)_55%,rgba(255,255,255,0.98)_100%)] transition-colors duration-300 sm:h-[440px]'
+      }
+    >
       {!reducedMotion && !webglUnavailable && (
         <div
           ref={mountRef}
@@ -355,19 +363,35 @@ export function ParticleLogoCanvas() {
         <div className="animate-float-slow relative flex items-center justify-center">
           <div
             aria-hidden="true"
-            className="absolute h-52 w-52 rounded-full bg-[#DFBD69]/18 blur-3xl sm:h-60 sm:w-60"
+            className={
+              isDark
+                ? 'absolute h-52 w-52 rounded-full bg-[#DFBD69]/18 blur-3xl sm:h-60 sm:w-60'
+                : 'absolute h-52 w-52 rounded-full bg-[#1D4F91]/12 blur-3xl sm:h-60 sm:w-60'
+            }
           />
           <img
             src={BRAND_ASSETS.logo}
             alt="Eerevna Labs Official Logo"
-            className="relative h-56 w-56 object-contain drop-shadow-[0_18px_36px_rgba(6,17,41,0.85)] sm:h-64 sm:w-64"
+            className={
+              isDark
+                ? 'relative h-56 w-56 object-contain drop-shadow-[0_18px_36px_rgba(6,17,41,0.85)] sm:h-64 sm:w-64'
+                : 'relative h-56 w-56 object-contain drop-shadow-[0_16px_28px_rgba(11,31,75,0.22)] sm:h-64 sm:w-64'
+            }
           />
         </div>
       </div>
 
-      <div className="pointer-events-none absolute bottom-3 left-4 right-4 z-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#DFBD69]/80">
+      <div
+        className={
+          isDark
+            ? 'pointer-events-none absolute bottom-3 left-4 right-4 z-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#DFBD69]/85'
+            : 'pointer-events-none absolute bottom-3 left-4 right-4 z-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#9A7426]'
+        }
+      >
         <span>Eerevna Labs</span>
-        <span>{reducedMotion || webglUnavailable ? 'eerevna.world' : 'Drag to orbit'}</span>
+        <span>
+          {reducedMotion || webglUnavailable ? 'eerevna.world' : 'Drag to orbit'}
+        </span>
       </div>
     </div>
   );

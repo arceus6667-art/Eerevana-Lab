@@ -189,27 +189,13 @@ export function HomePage() {
     .slice(0, 4);
 
   return (
-    <PublicLayout darkHeader>
-      {/* SECTION 1: Executive Royal Sapphire & Gold 3D Hero */}
-      <section className="relative overflow-hidden border-b border-[#DFBD69]/20 bg-[#061129] text-[#FAF9F5] pattern-grid-dark">
-        {/* Subtle observatory background plate blending seamlessly into sapphire */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-15"
-        >
-          <img
-            src={EDITORIAL_ASSETS.heroObservatory}
-            alt=""
-            referrerPolicy="no-referrer"
-            className="h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#061129] via-[#0B1F4B]/90 to-[#061129]/85" />
-        </div>
-
+    <PublicLayout>
+      {/* SECTION 1: Executive Hero — Opens BRIGHT (Porcelain Ivory + Sapphire + Gold), switches to Royal Sapphire in Dark Mode */}
+      <section className="relative overflow-hidden border-b border-[#E5DFD0] bg-[#FAF9F5] text-[#0B1F4B] pattern-grid-ivory transition-colors duration-300 dark:border-[#DFBD69]/20 dark:bg-[#061129] dark:text-[#FAF9F5] dark:pattern-grid-dark">
         {/* Soft ambient gold and cerulean light blooms */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 -left-24 h-96 w-96 rounded-full bg-[#1D4F91]/35 blur-[130px]"
+          className="pointer-events-none absolute -top-28 -left-24 h-96 w-96 rounded-full bg-[#1D4F91]/10 blur-[130px] dark:bg-[#1D4F91]/35"
         />
         <div
           aria-hidden="true"
@@ -223,16 +209,16 @@ export function HomePage() {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
-            <div className="inline-flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-[0.22em] text-[#DFBD69]">
+            <div className="inline-flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-[0.22em] text-[#9A7426] dark:text-[#DFBD69]">
               <span className="h-px w-8 bg-[#C9A24B]" aria-hidden="true" />
               Eerevna Labs · Independent Scientific Institution
             </div>
 
-            <h1 className="mt-5 font-editorial text-4xl font-semibold leading-[1.08] tracking-tight text-[#FAF9F5] sm:text-5xl lg:text-[3.75rem] [text-wrap:balance]">
+            <h1 className="mt-5 font-editorial text-4xl font-semibold leading-[1.08] tracking-tight text-[#0B1F4B] sm:text-5xl lg:text-[3.75rem] [text-wrap:balance] dark:text-[#FAF9F5]">
               Research Without Boundaries. Innovation Without Limits.
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 md:text-[17px]">
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#475569] md:text-[17px] dark:text-slate-300">
               Connecting independent researchers, academic institutions,
               publishers, and research fellows through structured seven-stage
               research programmes, collaborative monographs, and independently
@@ -242,7 +228,7 @@ export function HomePage() {
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Button
                 type="button"
-                variant="gold"
+                variant="primary"
                 size="lg"
                 onClick={() => navigate('/explore')}
               >
@@ -251,37 +237,37 @@ export function HomePage() {
               </Button>
               <Button
                 type="button"
-                variant="outlineDark"
+                variant="outline"
                 size="lg"
                 onClick={() => navigate('/apply')}
               >
                 Apply or Propose Research
-                <ArrowUpRight className="h-4 w-4 text-[#DFBD69]" />
+                <ArrowUpRight className="h-4 w-4 text-[#9A7426] dark:text-[#DFBD69]" />
               </Button>
             </div>
 
-            <div className="mt-10 grid grid-cols-3 gap-3 border-t border-[#DFBD69]/20 pt-6 sm:max-w-lg">
-              <div className="rounded-xl border border-[#DFBD69]/20 bg-[#0B1F4B]/55 px-4 py-3 backdrop-blur-sm">
-                <p className="font-editorial text-2xl font-semibold text-[#DFBD69] tabular-nums">
+            <div className="mt-10 grid grid-cols-3 gap-3 border-t border-[#E5DFD0] pt-6 sm:max-w-lg dark:border-[#DFBD69]/20">
+              <div className="surface-3d-light rounded-xl border border-[#E5DFD0] px-4 py-3 dark:border-[#DFBD69]/20">
+                <p className="font-editorial text-2xl font-semibold text-[#0B1F4B] tabular-nums dark:text-[#DFBD69]">
                   06
                 </p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-300">
+                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-300">
                   Core Domains
                 </p>
               </div>
-              <div className="rounded-xl border border-[#DFBD69]/20 bg-[#0B1F4B]/55 px-4 py-3 backdrop-blur-sm">
-                <p className="font-editorial text-2xl font-semibold text-[#FAF9F5] tabular-nums">
+              <div className="surface-3d-light rounded-xl border border-[#E5DFD0] px-4 py-3 dark:border-[#DFBD69]/20">
+                <p className="font-editorial text-2xl font-semibold text-[#9A7426] tabular-nums dark:text-[#FAF9F5]">
                   07
                 </p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-300">
+                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-300">
                   Lifecycle Stages
                 </p>
               </div>
-              <div className="rounded-xl border border-[#DFBD69]/20 bg-[#0B1F4B]/55 px-4 py-3 backdrop-blur-sm">
-                <p className="font-editorial text-2xl font-semibold text-[#DFBD69] tabular-nums">
+              <div className="surface-3d-light rounded-xl border border-[#E5DFD0] px-4 py-3 dark:border-[#DFBD69]/20">
+                <p className="font-editorial text-2xl font-semibold text-[#0B1F4B] tabular-nums dark:text-[#DFBD69]">
                   100%
                 </p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-300">
+                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-300">
                   Verified Records
                 </p>
               </div>
@@ -296,22 +282,21 @@ export function HomePage() {
             className="perspective-stage relative lg:col-span-5"
           >
             <Tilt3DCard
-              dark
               maxTilt={5}
-              className="border border-[#DFBD69]/30 bg-[#071533]/85 p-2.5 backdrop-blur-xl"
+              className="border border-[#E5DFD0] bg-white/90 p-2.5 backdrop-blur-xl dark:border-[#DFBD69]/30 dark:bg-[#071533]/85"
             >
               <ParticleLogoCanvas />
             </Tilt3DCard>
 
             {/* Refined Institutional Floating Plates */}
-            <div className="animate-float-slow pointer-events-none absolute -top-3.5 -left-3 hidden items-center gap-2 rounded-xl border border-[#DFBD69]/35 bg-[#08183A]/95 px-3.5 py-2 text-xs text-[#F5E5B8] shadow-xl backdrop-blur-md sm:flex">
-              <Award className="h-3.5 w-3.5 text-[#DFBD69]" />
+            <div className="animate-float-slow pointer-events-none absolute -top-3.5 -left-3 hidden items-center gap-2 rounded-xl border border-[#E5DFD0] bg-white/95 px-3.5 py-2 text-xs text-[#0B1F4B] shadow-lg backdrop-blur-md sm:flex dark:border-[#DFBD69]/35 dark:bg-[#08183A]/95 dark:text-[#F5E5B8]">
+              <Award className="h-3.5 w-3.5 text-[#9A7426] dark:text-[#DFBD69]" />
               <span className="font-mono text-[10px] uppercase tracking-wider">
                 Peer-Standard Rigor
               </span>
             </div>
-            <div className="animate-float-delayed pointer-events-none absolute -bottom-3.5 -right-2 hidden items-center gap-2 rounded-xl border border-[#DFBD69]/35 bg-[#08183A]/95 px-3.5 py-2 text-xs text-[#F5E5B8] shadow-xl backdrop-blur-md sm:flex">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#DFBD69]" />
+            <div className="animate-float-delayed pointer-events-none absolute -bottom-3.5 -right-2 hidden items-center gap-2 rounded-xl border border-[#E5DFD0] bg-white/95 px-3.5 py-2 text-xs text-[#0B1F4B] shadow-lg backdrop-blur-md sm:flex dark:border-[#DFBD69]/35 dark:bg-[#08183A]/95 dark:text-[#F5E5B8]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#9A7426] dark:text-[#DFBD69]" />
               <span className="font-mono text-[10px] uppercase tracking-wider">
                 QR-Verified Credentials
               </span>

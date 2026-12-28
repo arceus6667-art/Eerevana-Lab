@@ -9,19 +9,19 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          'bg-[#0B1F4B] text-[#FAF9F5] hover:bg-[#132E6B] hover:-translate-y-0.5 border border-[#0B1F4B] shadow-[0_8px_20px_-8px_rgba(11,31,75,0.5)]',
+          'bg-[#0B1F4B] text-[#FAF9F5] hover:bg-[#132E6B] dark:bg-gradient-to-r dark:from-[#E6C776] dark:via-[#D4AE54] dark:to-[#B98D32] dark:text-[#061129] dark:border-[#DFBD69]/80 dark:hover:brightness-105 hover:-translate-y-0.5 border border-[#0B1F4B] shadow-[0_8px_20px_-8px_rgba(11,31,75,0.45)]',
         gold:
-          'bg-gradient-to-r from-[#E6C776] via-[#D4AE54] to-[#B98D32] text-[#061129] hover:brightness-105 hover:-translate-y-0.5 border border-[#DFBD69]/80 shadow-[0_10px_26px_-8px_rgba(201,162,75,0.55)] font-bold',
+          'bg-gradient-to-r from-[#E6C776] via-[#D4AE54] to-[#B98D32] text-[#061129] text-btn-on-gold hover:brightness-105 hover:-translate-y-0.5 border border-[#DFBD69]/80 shadow-[0_10px_26px_-8px_rgba(201,162,75,0.55)] font-bold',
         ivory:
           'bg-[#FAF9F5] text-[#0B1F4B] hover:bg-white hover:-translate-y-0.5 border border-[#E5DFD0] shadow-[0_8px_22px_-8px_rgba(6,17,41,0.35)]',
         outline:
-          'bg-white text-[#0B1F4B] border border-[#D9D1BF] hover:border-[#0B1F4B] hover:bg-[#FAF9F5] hover:-translate-y-0.5 shadow-xs',
+          'bg-white text-[#0B1F4B] border border-[#D9D1BF] hover:border-[#0B1F4B] hover:bg-[#FAF9F5] dark:bg-white/[0.04] dark:text-[#FAF9F5] dark:border-[#DFBD69]/35 dark:hover:bg-[#DFBD69]/12 hover:-translate-y-0.5 shadow-xs',
         outlineDark:
           'bg-white/[0.04] text-[#FAF9F5] border border-[#DFBD69]/35 hover:bg-[#DFBD69]/12 hover:border-[#DFBD69]/70 hover:-translate-y-0.5 backdrop-blur-sm',
         subtle:
-          'bg-[#F3EFE6] text-[#0B1F4B] hover:bg-[#E8E1D1] border border-transparent',
+          'bg-[#F3EFE6] text-[#0B1F4B] hover:bg-[#E8E1D1] dark:bg-[#132E6B]/60 dark:text-[#FAF9F5] border border-transparent',
         ghost:
-          'bg-transparent text-[#475569] hover:text-[#0B1F4B] hover:bg-[#F3EFE6]',
+          'bg-transparent text-[#475569] hover:text-[#0B1F4B] hover:bg-[#F3EFE6] dark:text-slate-300 dark:hover:text-[#FAF9F5] dark:hover:bg-white/10',
         danger:
           'bg-[#B91C1C] text-white hover:bg-[#991B1B] border border-[#B91C1C] shadow-sm',
       },

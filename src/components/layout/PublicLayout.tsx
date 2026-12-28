@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Menu, X, Lock } from 'lucide-react';
 import { AppLink, useRouter } from '../../context/RouterContext.tsx';
 import { useAuth } from '../../context/AuthContext.tsx';
+import { useTheme } from '../../context/ThemeContext.tsx';
+import { ThemeToggle } from '../ui/ThemeToggle.tsx';
 import { BRAND_ASSETS } from '../../lib/assets.ts';
 import { cn } from '../../lib/utils.ts';
 
@@ -61,8 +63,12 @@ export function PublicLayout({
 }) {
   const { pathname } = useRouter();
   const { profile } = useAuth();
+  const { isDark } = useTheme();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activePolicy, setActivePolicy] = useState<PolicyKey>(null);
+
+  // Header only turns dark when user selects Dark theme (or caller explicitly forces it)
+  const useDarkChrome = isDark || darkHeader;
 
   const portalPath =
     profile?.role === 'admin'
@@ -72,7 +78,7 @@ export function PublicLayout({
         : '/portal/intern';
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF9F5] text-[#0A1633]">
+    <div className="flex min-h-screen flex-col bg-[#FAF9F5] text-[#0A1633] transition-colors duration-200 dark:bg-[#061129] dark:text-[#F4F1EA]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#0B1F4B] focus:px-4 focus:py-2 focus:text-xs focus:text-[#FAF9F5]"
@@ -82,13 +88,13 @@ export function PublicLayout({
       {/* Executive Sapphire & Ivory 3-Zone Top Bar */}
       <header
         className={cn(
-          'sticky top-0 z-40 border-b backdrop-blur-xl transition-colors',
-          darkHeader
+          'sticky top-0 z-40 border-b backdrop-blur-xl transition-colors duration-200',
+          useDarkChrome
             ? 'border-[#DFBD69]/20 bg-[#061129]/88 text-[#FAF9F5]'
-            : 'border-[#E5DFD0] bg-[#FAF9F5]/90 text-[#0B1F4B]',
+            : 'border-[#E5DFD0] bg-[#FAF9F5]/92 text-[#0B1F4B]',
         )}
       >
-        <div className="mx-auto flex h-18 max-w-[1280px] items-center justify-between gap-8 px-6">
+        <div className="mx-auto flex h-18 max-w-[1280px] items-center justify-between gap-4 px-6">
           {/* Zone 1: Official Final Logo + Wordmark */}
           <AppLink
             to="/"
@@ -106,7 +112,7 @@ export function PublicLayout({
               <span
                 className={cn(
                   'mt-0.5 font-mono text-[9px] uppercase tracking-[0.22em]',
-                  darkHeader ? 'text-[#DFBD69]' : 'text-[#9A7426]',
+                  useDarkChrome ? 'text-[#DFBD69]' : 'text-[#9A7426]',
                 )}
               >
                 eerevna.world
@@ -129,10 +135,10 @@ export function PublicLayout({
                   className={cn(
                     'rounded-xl px-3.5 py-2 text-sm font-semibold whitespace-nowrap shrink-0 transition-all',
                     active
-                      ? darkHeader
+                      ? useDarkChrome
                         ? 'bg-[#DFBD69]/15 text-[#DFBD69] ring-1 ring-[#DFBD69]/30'
                         : 'bg-[#0B1F4B] text-[#FAF9F5]'
-                      : darkHeader
+                      : useDarkChrome
                         ? 'text-slate-300 hover:bg-white/[0.06] hover:text-[#FAF9F5]'
                         : 'text-[#334155] hover:bg-[#EFEAE0] hover:text-[#0B1F4B]',
                   )}
@@ -143,14 +149,15 @@ export function PublicLayout({
             })}
           </nav>
 
-          {/* Zone 3: 1 Primary Action + Mobile/Directory Drawer Trigger */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          {/* Zone 3: Theme Toggle + Primary Action + Directory Drawer Trigger */}
+          <div className="flex items-center gap-2 shrink-0">
+            <ThemeToggle showLabel />
             <AppLink
               to={profile ? portalPath : '/auth'}
               className={cn(
                 'inline-flex h-9 items-center rounded-xl px-4 text-xs font-bold whitespace-nowrap shrink-0 transition-all hover:-translate-y-0.5',
-                darkHeader
-                  ? 'bg-gradient-to-r from-[#E6C776] via-[#D4AE54] to-[#B98D32] text-[#061129] shadow-md shadow-[#C9A24B]/25 hover:brightness-105'
+                useDarkChrome
+                  ? 'bg-gradient-to-r from-[#E6C776] via-[#D4AE54] to-[#B98D32] text-[#061129] text-btn-on-gold shadow-md shadow-[#C9A24B]/25 hover:brightness-105'
                   : 'bg-[#0B1F4B] text-[#FAF9F5] shadow-sm hover:bg-[#132E6B]',
               )}
             >
@@ -163,7 +170,7 @@ export function PublicLayout({
               aria-expanded={drawerOpen}
               className={cn(
                 'inline-flex h-9 w-9 items-center justify-center rounded-xl border transition-colors cursor-pointer',
-                darkHeader
+                useDarkChrome
                   ? 'border-[#DFBD69]/30 text-[#FAF9F5] hover:bg-[#DFBD69]/10'
                   : 'border-[#D9D1BF] text-[#0B1F4B] hover:bg-[#F3EFE6]',
               )}
@@ -178,7 +185,7 @@ export function PublicLayout({
           <div
             className={cn(
               'border-t px-6 py-8',
-              darkHeader
+              useDarkChrome
                 ? 'border-[#1B3A75] bg-[#08183A] text-[#FAF9F5]'
                 : 'border-[#E5DFD0] bg-[#FAF9F5] text-[#061129]',
             )}

@@ -11,6 +11,7 @@ import { useAuth } from '../../context/AuthContext.tsx';
 import { useStaffAuth } from '../../context/StaffAuthContext.tsx';
 import { AppLink, useRouter } from '../../context/RouterContext.tsx';
 import { Button, Skeleton } from '../ui/Primitives.tsx';
+import { ThemeToggle } from '../ui/ThemeToggle.tsx';
 import { GoogleIcon } from '../ui/GoogleIcon.tsx';
 import { ErrorBoundary } from '../ui/ErrorBoundary.tsx';
 import type { UserRole } from '../../types/research.ts';
@@ -355,6 +356,7 @@ export function PortalShell({
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
+              <ThemeToggle showLabel />
               {headerAction}
               <Button
                 variant="outline"

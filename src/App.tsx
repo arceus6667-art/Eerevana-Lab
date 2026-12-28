@@ -1,4 +1,5 @@
 import { AuthProvider } from './context/AuthContext.tsx';
+import { ThemeProvider } from './context/ThemeContext.tsx';
 import { RouterProvider, useRouter } from './context/RouterContext.tsx';
 import { ErrorBoundary } from './components/ui/ErrorBoundary.tsx';
 import { HomePage } from './pages/HomePage.tsx';
@@ -76,13 +77,15 @@ function AppRoutes() {
 export default function App() {
   return (
     <ErrorBoundary scopeLabel="Eerevna Labs Application">
-      <AuthProvider>
-        <StaffAuthProvider>
-          <RouterProvider>
-            <AppRoutes />
-          </RouterProvider>
-        </StaffAuthProvider>
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <StaffAuthProvider>
+            <RouterProvider>
+              <AppRoutes />
+            </RouterProvider>
+          </StaffAuthProvider>
+        </AuthProvider>
+      </ThemeProvider>
     </ErrorBoundary>
   );
 }

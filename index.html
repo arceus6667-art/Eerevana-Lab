@@ -11,7 +11,23 @@
       content="Research Without Boundaries. Connect independent researchers, institutions, publishers, and research interns through structured programmes, books, and verifiable credentials."
     />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#0B1F4B" />
+    <meta name="theme-color" content="#FAF9F5" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('eerevna-theme');
+          if (t === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.dataset.theme = 'dark';
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.dataset.theme = 'light';
+          }
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Eerevna Labs" />
     <meta property="og:url" content="https://eerevna.world" />

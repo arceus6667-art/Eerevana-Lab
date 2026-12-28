@@ -44,8 +44,8 @@ export function StaffLoginPage() {
   const [setupTokenRequired, setSetupTokenRequired] = useState(false);
 
   // Setup state
-  const [setupName, setSetupName] = useState('');
-  const [setupEmail, setSetupEmail] = useState('');
+  const [setupName, setSetupName] = useState('Eerevna Administrator');
+  const [setupEmail, setSetupEmail] = useState(DEFAULT_STAFF_EMAIL);
   const [setupPassword, setSetupPassword] = useState('');
   const [setupConfirmPassword, setSetupConfirmPassword] = useState('');
   const [setupToken, setSetupToken] = useState('');

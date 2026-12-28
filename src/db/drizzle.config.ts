@@ -5,7 +5,11 @@ dotenv.config({ path: '.env.local' });
 dotenv.config();
 
 const databaseUrl =
-  process.env['DATABASE_URL'] || process.env['POSTGRES_URL'] || '';
+  process.env['DATABASE_URL_UNPOOLED'] ||
+  process.env['POSTGRES_URL_NON_POOLING'] ||
+  process.env['DATABASE_URL'] ||
+  process.env['POSTGRES_URL'] ||
+  '';
 
 const dbCredentials = databaseUrl
   ? { url: databaseUrl }

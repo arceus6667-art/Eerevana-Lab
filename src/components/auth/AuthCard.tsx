@@ -5,12 +5,22 @@ import { Button, Input, Label } from '../ui/Primitives.tsx';
 import { GoogleIcon } from '../ui/GoogleIcon.tsx';
 import { cn } from '../../lib/utils.ts';
 
+import type { PublicPortalRole } from '../../lib/localProfileStore.ts';
+
 export function AuthCard({
   roleLabel,
+  selectedRole,
+  requireRoleConfirmed = false,
+  roleConfirmed = true,
+  onRoleConfirmationMissing,
   onSuccess,
   compact = false,
 }: {
   roleLabel?: string;
+  selectedRole?: PublicPortalRole;
+  requireRoleConfirmed?: boolean;
+  roleConfirmed?: boolean;
+  onRoleConfirmationMissing?: () => void;
   onSuccess?: () => void;
   compact?: boolean;
 }) {
@@ -42,12 +52,24 @@ export function AuthCard({
     clearAuthError();
   };
 
+  const ensureRoleConfirmed = (): boolean => {
+    if (requireRoleConfirmed && !roleConfirmed) {
+      setLocalError(
+        `Please confirm your permanent ${roleLabel || 'portal'} selection above before signing in.`,
+      );
+      onRoleConfirmationMissing?.();
+      return false;
+    }
+    return true;
+  };
+
   const handleGoogleSignIn = async () => {
     setLocalError(null);
     setResetMessage(null);
+    if (!ensureRoleConfirmed()) return;
     setGoogleBusy(true);
     try {
-      const user = await signIn();
+      const user = await signIn(selectedRole);
       if (user && onSuccess) onSuccess();
     } finally {
       setGoogleBusy(false);
@@ -59,6 +81,8 @@ export function AuthCard({
     setLocalError(null);
     setResetMessage(null);
     clearAuthError();
+
+    if (!ensureRoleConfirmed()) return;
 
     if (!email.trim()) {
       setLocalError('Please enter your email address.');
@@ -84,8 +108,8 @@ export function AuthCard({
     try {
       const user =
         mode === 'signup'
-          ? await signUpEmail(fullName.trim(), email.trim(), password)
-          : await signInEmail(email.trim(), password);
+          ? await signUpEmail(fullName.trim(), email.trim(), password, selectedRole)
+          : await signInEmail(email.trim(), password, selectedRole);
       if (user && onSuccess) onSuccess();
     } finally {
       setSubmitting(false);

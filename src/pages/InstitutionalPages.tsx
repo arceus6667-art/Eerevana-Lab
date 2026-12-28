@@ -25,6 +25,7 @@ import { useRouter } from '../context/RouterContext.tsx';
 import { ResearcherRegistrationForm } from '../components/researcher/ResearcherRegistrationForm.tsx';
 import { PermanentRoleSelector } from '../components/auth/PermanentRoleSelector.tsx';
 import { AuthCard } from '../components/auth/AuthCard.tsx';
+import { AuthLoadingCard } from '../components/ui/AuthLoadingCard.tsx';
 import { EDITORIAL_ASSETS } from '../lib/assets.ts';
 import { authFetch } from '../lib/firebase.ts';
 import {
@@ -578,8 +579,12 @@ export function AuthAndApplyPage({
 }: {
   mode?: 'auth' | 'apply' | 'researcher' | 'staff';
 }) {
-  const { profile, loading: authLoading, authError, signIn, signOutUser } =
-    useAuth();
+  const {
+    profile,
+    loading: authLoading,
+    verifying,
+    signOutUser,
+  } = useAuth();
   const { searchParams, navigate } = useRouter();
 
   const initialTab: 'intern' | 'researcher' =
@@ -591,6 +596,8 @@ export function AuthAndApplyPage({
   const [activeFormTab, setActiveFormTab] = useState<'intern' | 'researcher'>(
     initialTab,
   );
+  const [preLoginRoleConfirmed, setPreLoginRoleConfirmed] = useState(false);
+  const [highlightRoleConfirm, setHighlightRoleConfirm] = useState(false);
 
   useEffect(() => {
     setActiveFormTab(
@@ -600,6 +607,8 @@ export function AuthAndApplyPage({
         ? 'researcher'
         : 'intern',
     );
+    setPreLoginRoleConfirmed(false);
+    setHighlightRoleConfirm(false);
   }, [mode, searchParams]);
 
   const preselectedProjectId = searchParams.get('project') || '';
@@ -740,21 +749,37 @@ export function AuthAndApplyPage({
     await submitApplication(false);
   };
 
-  // Unauthenticated view: Full-width top header + clean, focused Sign-In / Create Account card
-  if (authLoading || !profile) {
+  // Verification / Session Loading view (matches clean executive verification card)
+  if (authLoading || verifying) {
     return (
       <PublicLayout>
         <section className="mx-auto flex min-h-[calc(100dvh-10rem)] w-full max-w-[1280px] flex-col items-center justify-center px-4 py-10 sm:px-6 sm:py-14">
-          <div className="w-full max-w-[460px] rounded-2xl border border-[#E5DFD0] bg-white p-5 shadow-sm sm:p-7">
+          <AuthLoadingCard
+            title="Verifying your Eerevna account..."
+            subtitle="Please wait while we verify your session and existing account records."
+          />
+        </section>
+      </PublicLayout>
+    );
+  }
+
+  // Unauthenticated view: Full-width top header + Pre-login Portal Role Lock + Sign-In / Create Account card
+  if (!profile) {
+    const selectedRoleTitle =
+      activeFormTab === 'researcher' ? 'Researcher' : 'Intern / Student';
+    return (
+      <PublicLayout>
+        <section className="mx-auto flex min-h-[calc(100dvh-10rem)] w-full max-w-[1280px] flex-col items-center justify-center px-4 py-10 sm:px-6 sm:py-14">
+          <div className="w-full max-w-[460px] rounded-2xl border border-[#E5DFD0] bg-white p-5 shadow-sm sm:p-7 dark:border-[#1B3A75] dark:bg-[#0B1F4B]">
             <div className="mb-5 text-center">
-              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#9A7426]">
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#9A7426] dark:text-[#DFBD69]">
                 {mode === 'staff'
                   ? 'Staff Access'
                   : activeFormTab === 'researcher'
-                    ? 'Researcher Account'
-                    : 'Intern / Student Account'}
+                    ? 'Researcher Portal'
+                    : 'Intern / Student Portal'}
               </p>
-              <h1 className="mt-1.5 font-editorial text-2xl font-semibold text-[#0B1F4B] sm:text-3xl">
+              <h1 className="mt-1.5 font-editorial text-2xl font-semibold text-[#0B1F4B] sm:text-3xl dark:text-[#FAF9F5]">
                 {mode === 'staff'
                   ? 'Staff Sign In'
                   : activeFormTab === 'researcher'
@@ -763,47 +788,79 @@ export function AuthAndApplyPage({
               </h1>
             </div>
 
-            {/* Compact Role Selector (Public registration: Intern/Student or Researcher) */}
+            {/* Mandatory Pre-Login Portal Selection & Permanent Confirmation */}
             {mode !== 'staff' && (
-              <div className="mb-5 grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setActiveFormTab('intern')}
-                  className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                    activeFormTab === 'intern'
-                      ? 'border-[#0B1F4B] bg-[#0B1F4B]/5 text-[#0B1F4B] ring-1 ring-[#0B1F4B]/20 dark:border-[#DFBD69] dark:text-[#DFBD69]'
-                      : 'border-[#E5DFD0] bg-transparent text-[#475569] hover:text-[#0B1F4B]'
+              <div className="mb-5 space-y-3">
+                <p className="text-[11px] font-medium text-[#475569] dark:text-[#CBD5E1]">
+                  Step 1: Select &amp; confirm your permanent portal before signing in
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveFormTab('intern');
+                      setPreLoginRoleConfirmed(false);
+                      setHighlightRoleConfirm(false);
+                    }}
+                    className={`rounded-xl border px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      activeFormTab === 'intern'
+                        ? 'border-[#0B1F4B] bg-[#0B1F4B] text-[#FAF9F5] shadow-xs dark:border-[#DFBD69] dark:bg-[#DFBD69] dark:text-[#061129]'
+                        : 'border-[#E5DFD0] bg-transparent text-[#475569] hover:text-[#0B1F4B] dark:border-[#24345C] dark:text-[#CBD5E1]'
+                    }`}
+                  >
+                    Intern / Student Portal
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveFormTab('researcher');
+                      setPreLoginRoleConfirmed(false);
+                      setHighlightRoleConfirm(false);
+                    }}
+                    className={`rounded-xl border px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      activeFormTab === 'researcher'
+                        ? 'border-[#0B1F4B] bg-[#0B1F4B] text-[#FAF9F5] shadow-xs dark:border-[#DFBD69] dark:bg-[#DFBD69] dark:text-[#061129]'
+                        : 'border-[#E5DFD0] bg-transparent text-[#475569] hover:text-[#0B1F4B] dark:border-[#24345C] dark:text-[#CBD5E1]'
+                    }`}
+                  >
+                    Researcher Portal
+                  </button>
+                </div>
+
+                <label
+                  className={`flex items-start gap-2.5 rounded-xl border p-3 text-xs leading-relaxed cursor-pointer transition-colors ${
+                    highlightRoleConfirm && !preLoginRoleConfirmed
+                      ? 'border-[#DC2626] bg-[#FEF2F2] text-[#991B1B]'
+                      : preLoginRoleConfirmed
+                        ? 'border-[#BBF7D0] bg-[#F0FDF4] text-[#166534] dark:border-[#065F46] dark:bg-[#064E3B]/30 dark:text-[#6EE7B7]'
+                        : 'border-[#E5DFD0] bg-[#FAF9F5] text-[#334155] dark:border-[#1B3A75] dark:bg-[#08183A] dark:text-[#CBD5E1]'
                   }`}
                 >
-                  Intern / Student
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveFormTab('researcher')}
-                  className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                    activeFormTab === 'researcher'
-                      ? 'border-[#0B1F4B] bg-[#0B1F4B]/5 text-[#0B1F4B] ring-1 ring-[#0B1F4B]/20 dark:border-[#DFBD69] dark:text-[#DFBD69]'
-                      : 'border-[#E5DFD0] bg-transparent text-[#475569] hover:text-[#0B1F4B]'
-                  }`}
-                >
-                  Researcher
-                </button>
+                  <input
+                    type="checkbox"
+                    checked={preLoginRoleConfirmed}
+                    onChange={(e) => {
+                      setPreLoginRoleConfirmed(e.target.checked);
+                      if (e.target.checked) setHighlightRoleConfirm(false);
+                    }}
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#0B1F4B]"
+                  />
+                  <span>
+                    I confirm permanent access to the{' '}
+                    <strong>{selectedRoleTitle} Portal</strong>. This account
+                    cannot switch to another portal after sign-in.
+                  </span>
+                </label>
               </div>
             )}
 
-            {authLoading ? (
-              <p className="py-6 text-center text-sm text-[#475569]">
-                Checking authentication session...
-              </p>
-            ) : (
-              <AuthCard
-                roleLabel={
-                  activeFormTab === 'researcher'
-                    ? 'Researcher'
-                    : 'Intern / Student'
-                }
-              />
-            )}
+            <AuthCard
+              roleLabel={selectedRoleTitle}
+              selectedRole={activeFormTab}
+              requireRoleConfirmed={mode !== 'staff'}
+              roleConfirmed={preLoginRoleConfirmed}
+              onRoleConfirmationMissing={() => setHighlightRoleConfirm(true)}
+            />
 
             <p className="mt-5 text-center text-[11px] leading-relaxed text-slate-500">
               After signing in, only core registration details are required.
@@ -815,49 +872,40 @@ export function AuthAndApplyPage({
     );
   }
 
-  // Authenticated view: Full-width header + compact account bar + minimal registration form
+  // Authenticated view: Strict single-portal strip + single locked registration track (no cross-portal switching)
+  const authorizedPortal =
+    profile.role === 'admin'
+      ? { label: 'Admin Portal', path: '/portal/admin' }
+      : profile.role === 'researcher'
+        ? { label: 'Researcher Portal', path: '/portal/researcher' }
+        : { label: 'Intern Portal', path: '/portal/intern' };
+
+  const isRoleLocked = Boolean(profile.roleLockedAt || profile.role === 'admin');
+
   return (
     <PublicLayout>
       <section className="mx-auto max-w-[960px] px-4 py-8 sm:px-6 sm:py-12">
-        {/* Compact Signed-In Account Strip */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E5DFD0] bg-white p-4 sm:p-5">
+        {/* Compact Signed-In Account Strip — ONLY the single authorized portal */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E5DFD0] bg-white p-4 sm:p-5 dark:border-[#1B3A75] dark:bg-[#0B1F4B]">
           <div className="min-w-0">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9A7426]">
-              Signed In
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9A7426] dark:text-[#DFBD69]">
+              Signed In · {authorizedPortal.label}
             </p>
-            <h1 className="truncate font-editorial text-xl font-semibold text-[#0B1F4B]">
+            <h1 className="truncate font-editorial text-xl font-semibold text-[#0B1F4B] dark:text-[#FAF9F5]">
               {profile.fullName}
             </h1>
-            <p className="truncate font-mono text-xs text-[#475569]">
-              {profile.email} · Role: {profile.role}
+            <p className="truncate font-mono text-xs text-[#475569] dark:text-[#94A3B8]">
+              {profile.email} · Permanent Role: {profile.role}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Button
               size="sm"
               variant="primary"
-              onClick={() => navigate('/portal/intern')}
+              onClick={() => navigate(authorizedPortal.path)}
             >
-              Intern Portal
+              {authorizedPortal.label}
             </Button>
-            {(profile.role === 'researcher' || profile.role === 'admin') && (
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => navigate('/portal/researcher')}
-              >
-                Researcher Portal
-              </Button>
-            )}
-            {profile.role === 'admin' && (
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => navigate('/portal/admin')}
-              >
-                Admin Portal
-              </Button>
-            )}
             <Button
               size="sm"
               variant="ghost"
@@ -873,54 +921,45 @@ export function AuthAndApplyPage({
 
         {mode !== 'staff' && (
           <>
-            <PermanentRoleSelector
-              selectedTab={activeFormTab}
-              onSelectTab={(role) => setActiveFormTab(role)}
-            />
+            {!isRoleLocked && (
+              <PermanentRoleSelector
+                selectedTab={activeFormTab}
+                onSelectTab={(role) => setActiveFormTab(role)}
+              />
+            )}
 
-            <div className="rounded-2xl border border-[#E5DFD0] bg-white p-5 sm:p-7">
-              {/* Form Track Switcher */}
-              <div className="mb-6 flex flex-wrap gap-2 border-b border-[#E5DFD0] pb-4">
-                <button
-                  type="button"
-                  onClick={() => setActiveFormTab('intern')}
-                  className={`rounded-xl border px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                    activeFormTab === 'intern'
-                      ? 'border-[#0B1F4B] bg-[#0B1F4B] text-[#FAF9F5]'
-                      : 'border-[#D9D1BF] bg-[#FAF9F5] text-[#475569] hover:text-[#0B1F4B]'
-                  }`}
-                >
-                  Intern / Student Registration
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveFormTab('researcher')}
-                  className={`rounded-xl border px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                    activeFormTab === 'researcher'
-                      ? 'border-[#0B1F4B] bg-[#0B1F4B] text-[#FAF9F5]'
-                      : 'border-[#D9D1BF] bg-[#FAF9F5] text-[#475569] hover:text-[#0B1F4B]'
-                  }`}
-                >
-                  Researcher Registration
-                </button>
-              </div>
-
-              {activeFormTab === 'researcher' ? (
+            <div className="rounded-2xl border border-[#E5DFD0] bg-white p-5 sm:p-7 dark:border-[#1B3A75] dark:bg-[#0B1F4B]">
+              {profile.role === 'admin' ? (
+                <div className="space-y-4">
+                  <p className="font-mono text-xs text-[#9A7426] dark:text-[#DFBD69]">
+                    Administrator Account
+                  </p>
+                  <h2 className="font-editorial text-2xl font-semibold text-[#0B1F4B] dark:text-[#FAF9F5]">
+                    Authorized Administrator Access
+                  </h2>
+                  <p className="text-sm text-[#475569] dark:text-[#CBD5E1]">
+                    Proceed to the Administrator Portal to manage platform governance.
+                  </p>
+                  <Button onClick={() => navigate('/portal/admin')}>
+                    Open Admin Portal
+                  </Button>
+                </div>
+              ) : profile.role === 'researcher' ? (
                 <div>
-                  <p className="font-mono text-xs text-[#9A7426]">
+                  <p className="font-mono text-xs text-[#9A7426] dark:text-[#DFBD69]">
                     Core Researcher Details
                   </p>
-                  <h2 className="mt-1 mb-4 font-editorial text-2xl font-semibold text-[#0B1F4B]">
+                  <h2 className="mt-1 mb-4 font-editorial text-2xl font-semibold text-[#0B1F4B] dark:text-[#FAF9F5]">
                     Researcher Registration
                   </h2>
                   <ResearcherRegistrationForm />
                 </div>
               ) : (
                 <>
-                  <p className="font-mono text-xs text-[#1D4F91]">
+                  <p className="font-mono text-xs text-[#1D4F91] dark:text-[#DFBD69]">
                     Core Intern / Student Details
                   </p>
-                  <h2 className="mt-1 font-editorial text-2xl font-semibold text-[#0B1F4B]">
+                  <h2 className="mt-1 font-editorial text-2xl font-semibold text-[#0B1F4B] dark:text-[#FAF9F5]">
                     Research Internship Registration
                   </h2>
 

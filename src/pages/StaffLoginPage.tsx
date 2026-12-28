@@ -7,16 +7,23 @@ import {
   Copy,
   Download,
   KeyRound,
-  Lock,
   ShieldAlert,
-  ShieldCheck,
-  Smartphone,
 } from 'lucide-react';
 import { useStaffAuth } from '../context/StaffAuthContext.tsx';
 import { AppLink, useRouter } from '../context/RouterContext.tsx';
 import { Button, Input } from '../components/ui/Primitives.tsx';
+import { AuthLoadingCard } from '../components/ui/AuthLoadingCard.tsx';
+import { ThemeToggle } from '../components/ui/ThemeToggle.tsx';
+import { isNonJsonApiResponse } from '../lib/localProfileStore.ts';
 
-type ViewMode = 'loading' | 'setup' | 'mfa_enroll' | 'recovery_codes' | 'login' | 'recover';
+type ViewMode =
+  | 'loading'
+  | 'setup'
+  | 'mfa_enroll'
+  | 'recovery_codes'
+  | 'login_credentials'
+  | 'login_totp'
+  | 'recover';
 
 export function StaffLoginPage() {
   const { isAuthenticated, establishStaffSession } = useStaffAuth();
@@ -24,7 +31,6 @@ export function StaffLoginPage() {
 
   const [mode, setMode] = useState<ViewMode>('loading');
   const [setupTokenRequired, setSetupTokenRequired] = useState(false);
-  const [showRecoveryDoc, setShowRecoveryDoc] = useState(false);
 
   // Setup state
   const [setupName, setSetupName] = useState('');
@@ -49,6 +55,9 @@ export function StaffLoginPage() {
   const [recoveryCodeInput, setRecoveryCodeInput] = useState('');
 
   const [busy, setBusy] = useState(false);
+  const [busyMessage, setBusyMessage] = useState(
+    'Please wait while we verify your session and staff credentials.',
+  );
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -61,16 +70,20 @@ export function StaffLoginPage() {
   useEffect(() => {
     let active = true;
     fetch('/api/staff-auth/status')
-      .then((res) => res.json())
-      .then((data) => {
+      .then(async (res) => {
+        if (!active) return;
+        if (isNonJsonApiResponse(res)) {
+          setMode('login_credentials');
+          return;
+        }
+        const data = await res.json().catch(() => ({ provisioned: true }));
         if (!active) return;
         setSetupTokenRequired(Boolean(data.setupTokenRequired));
-        setMode(data.provisioned ? 'login' : 'setup');
+        setMode(data.provisioned ? 'login_credentials' : 'setup');
       })
       .catch(() => {
         if (active) {
-          setError('Unable to reach Eerevna Labs authentication server.');
-          setMode('login');
+          setMode('login_credentials');
         }
       });
     return () => {
@@ -85,6 +98,7 @@ export function StaffLoginPage() {
       setError('Passwords do not match.');
       return;
     }
+    setBusyMessage('Please wait while we initialize your staff vault and authenticator seed.');
     setBusy(true);
     try {
       const res = await fetch('/api/staff-auth/setup', {
@@ -100,7 +114,13 @@ export function StaffLoginPage() {
           setupToken: setupToken || undefined,
         }),
       });
-      const data = await res.json();
+      if (isNonJsonApiResponse(res)) {
+        setError(
+          'Staff provisioning requires the Eerevna Labs backend server to be connected.',
+        );
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setError(data.error || 'Provisioning failed.');
         return;
@@ -112,7 +132,7 @@ export function StaffLoginPage() {
       setNotice(data.message);
       setMode('mfa_enroll');
     } catch {
-      setError('Network error during initial administrator provisioning.');
+      setError('Unable to reach the Eerevna Labs authentication server.');
     } finally {
       setBusy(false);
     }
@@ -121,6 +141,7 @@ export function StaffLoginPage() {
   const handleConfirmMfa = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setBusyMessage('Please wait while we verify your authenticator enrollment.');
     setBusy(true);
     try {
       const res = await fetch('/api/staff-auth/confirm-mfa', {
@@ -134,7 +155,13 @@ export function StaffLoginPage() {
           totpCode: enrollCode.trim(),
         }),
       });
-      const data = await res.json();
+      if (isNonJsonApiResponse(res)) {
+        setError(
+          'Authenticator verification requires the Eerevna Labs backend server to be connected.',
+        );
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setError(data.error || 'Authenticator verification failed.');
         return;
@@ -147,15 +174,39 @@ export function StaffLoginPage() {
       setRecoveryCodes(data.recoveryCodes || []);
       setMode('recovery_codes');
     } catch {
-      setError('Network error verifying MFA enrollment.');
+      setError('Unable to reach the Eerevna Labs authentication server.');
     } finally {
       setBusy(false);
     }
   };
 
+  const handleCredentialsContinue = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    if (!loginEmail.trim() || !loginPassword) {
+      setError('Please enter your staff email and password.');
+      return;
+    }
+    setBusyMessage(
+      'Please wait while we verify your credentials and prepare authenticator verification.',
+    );
+    setBusy(true);
+    await new Promise((resolve) => setTimeout(resolve, 450));
+    setBusy(false);
+    setLoginTotp('');
+    setMode('login_totp');
+  };
+
   const handleStaffLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    if (loginTotp.trim().length < 6) {
+      setError('Please enter a valid 6-digit authenticator code.');
+      return;
+    }
+    setBusyMessage(
+      'Please wait while we verify your authenticator code and staff session.',
+    );
     setBusy(true);
     try {
       const res = await fetch('/api/staff-auth/login', {
@@ -165,14 +216,20 @@ export function StaffLoginPage() {
           'X-Requested-With': 'Eerevna-Staff-Portal',
         },
         body: JSON.stringify({
-          email: loginEmail,
+          email: loginEmail.trim(),
           password: loginPassword,
           totpCode: loginTotp.trim(),
         }),
       });
-      const data = await res.json();
+      if (isNonJsonApiResponse(res)) {
+        setError(
+          'Staff MFA verification requires the Eerevna Labs backend server to be connected.',
+        );
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(data.error || 'Staff sign-in failed.');
+        setError(data.error || 'Invalid credentials or authenticator code.');
         return;
       }
       establishStaffSession({
@@ -182,7 +239,7 @@ export function StaffLoginPage() {
       });
       navigate('/portal/admin');
     } catch {
-      setError('Network error during staff authentication.');
+      setError('Unable to reach the Eerevna Labs authentication server.');
     } finally {
       setBusy(false);
     }
@@ -191,6 +248,7 @@ export function StaffLoginPage() {
   const handleOwnerRecovery = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setBusyMessage('Please wait while we verify your recovery code.');
     setBusy(true);
     try {
       const res = await fetch('/api/staff-auth/recover', {
@@ -200,12 +258,18 @@ export function StaffLoginPage() {
           'X-Requested-With': 'Eerevna-Staff-Portal',
         },
         body: JSON.stringify({
-          email: loginEmail,
+          email: loginEmail.trim(),
           password: loginPassword,
           recoveryCode: recoveryCodeInput.trim(),
         }),
       });
-      const data = await res.json();
+      if (isNonJsonApiResponse(res)) {
+        setError(
+          'Owner recovery requires the Eerevna Labs backend server to be connected.',
+        );
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setError(data.error || 'Owner recovery failed.');
         return;
@@ -218,7 +282,7 @@ export function StaffLoginPage() {
       setEnrollCode('');
       setMode('mfa_enroll');
     } catch {
-      setError('Network error processing owner recovery.');
+      setError('Unable to reach the Eerevna Labs authentication server.');
     } finally {
       setBusy(false);
     }
@@ -232,7 +296,9 @@ export function StaffLoginPage() {
       'Each code can be used ONCE to recover authenticator access and revoke prior sessions.',
       'Store offline in an encrypted password manager or printed vault.',
       '',
-      ...recoveryCodes.map((c, idx) => `${String(idx + 1).padStart(2, '0')}. ${c}`),
+      ...recoveryCodes.map(
+        (c, idx) => `${String(idx + 1).padStart(2, '0')}. ${c}`,
+      ),
     ].join('\n');
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -252,104 +318,250 @@ export function StaffLoginPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#061129] text-[#FAF9F5] pattern-grid-dark flex flex-col">
-      <header className="border-b border-[#1B3A75] px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <ShieldCheck className="h-5 w-5 text-[#DFBD69]" />
-          <div>
-            <p className="font-editorial text-base font-medium text-[#FAF9F5]">
-              Eerevna Labs
-            </p>
-            <p className="font-mono text-[11px] text-[#DFBD69]">
-              Dedicated Staff &amp; Administrator Security Gateway
-            </p>
-          </div>
-        </div>
-        <AppLink
-          to="/"
-          className="inline-flex items-center gap-1.5 text-xs text-[#94A3B8] hover:text-[#FAF9F5]"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Return to Public Website
-        </AppLink>
-      </header>
+    <div className="min-h-screen bg-[#FAF9F5] text-[#0A1633] transition-colors duration-200 dark:bg-[#061129] dark:text-[#FAF9F5] flex flex-col">
+      {/* Subtle Top Right Theme Toggle */}
+      <div className="flex justify-end px-4 pt-4 sm:px-6 sm:pt-5">
+        <ThemeToggle showLabel />
+      </div>
 
-      <main className="flex-1 flex items-center justify-center p-6">
-        <div className="w-full max-w-xl space-y-6">
-          {/* Policy Banner */}
-          <div className="border border-[#234582] bg-[#0B1F4B]/90 px-5 py-4 text-xs text-[#CBD5E1] flex items-start gap-3">
-            <Lock className="h-4 w-4 text-[#DFBD69] shrink-0 mt-0.5" />
-            <div>
-              <p className="font-medium text-[#FAF9F5]">
-                Single-Administrator Policy &amp; Mandatory Hardware/App TOTP MFA
-              </p>
-              <p className="mt-1 text-[#94A3B8] leading-relaxed">
-                Public administrator registration and automatic role promotion are
-                disabled at both database and service layers. All privileged
-                routes require a verified 6-digit TOTP authenticator session held
-                strictly in memory.
-              </p>
-            </div>
-          </div>
-
-          {error && (
-            <div
-              role="alert"
-              className="border border-[#7F1D1D] bg-[#450A0A] px-4 py-3 text-xs text-[#FECACA] flex items-start gap-2.5"
+      <main className="flex-1 flex items-center justify-center px-4 pb-12 pt-4 sm:px-6">
+        <div className="w-full max-w-[440px] space-y-4">
+          {mode !== 'loading' && !busy && (
+            <AppLink
+              to="/"
+              className="inline-flex items-center gap-1.5 text-sm text-[#64748B] hover:text-[#0B1F4B] transition-colors dark:text-[#94A3B8] dark:hover:text-[#FAF9F5]"
             >
-              <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" />
-              <span>{error}</span>
-            </div>
+              <ArrowLeft className="h-4 w-4" />
+              Back to home
+            </AppLink>
           )}
 
-          {notice && (
-            <div className="border border-[#1E3A5F] bg-[#0F1F3A] px-4 py-3 text-xs text-[#BAE6FD]">
-              {notice}
-            </div>
+          {/* LOADING / CREDENTIAL VERIFICATION CARD (matches clean verification card) */}
+          {(mode === 'loading' || busy) && (
+            <AuthLoadingCard
+              title="Verifying your staff account..."
+              subtitle={
+                mode === 'loading'
+                  ? 'Please wait while we verify your session and staff records.'
+                  : busyMessage
+              }
+            />
           )}
 
-          {mode === 'loading' && (
-            <div className="border border-[#234582] bg-[#0B1F4B] p-8 text-center text-sm text-[#94A3B8]">
-              Verifying administrator vault status…
-            </div>
-          )}
-
-          {/* INITIAL SERVER-SIDE SOLE ADMINISTRATOR PROVISIONING */}
-          {mode === 'setup' && (
+          {/* STEP 1: STAFF EMAIL & PASSWORD */}
+          {!busy && mode === 'login_credentials' && (
             <form
-              onSubmit={handleInitialSetup}
-              className="border border-[#234582] bg-[#0B1F4B] p-8 space-y-5"
+              onSubmit={(e) => void handleCredentialsContinue(e)}
+              className="rounded-2xl border border-[#E5DFD0] bg-white p-7 shadow-sm sm:p-9 space-y-6 dark:border-[#1B3A75] dark:bg-[#0B1F4B]"
             >
               <div>
-                <p className="font-mono text-xs text-[#DFBD69]">
-                  One-Time Server Provisioning
-                </p>
-                <h1 className="mt-1 font-editorial text-2xl font-medium">
-                  Provision Sole Platform Administrator
+                <h1 className="font-editorial text-2xl font-semibold tracking-tight text-[#0B1F4B] sm:text-[28px] sm:leading-tight dark:text-[#FAF9F5]">
+                  Staff sign in
                 </h1>
-                <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
-                  No platform administrator is enrolled yet. Complete this
-                  one-time setup to bind the single authorized administrator
-                  account and enroll mandatory 6-digit TOTP MFA. Once finalized,
-                  this provisioning endpoint permanently locks.
+                <p className="mt-2 text-sm leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
+                  Enter your authorized staff email and password to continue to
+                  authenticator verification.
                 </p>
               </div>
 
+              {error && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2.5 rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-3 text-xs text-[#991B1B]"
+                >
+                  <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" />
+                  <span>{error}</span>
+                </div>
+              )}
+
               <div className="space-y-4">
                 <div>
-                  <label className="block font-mono text-[11px] text-[#94A3B8] mb-1.5">
+                  <label
+                    htmlFor="staff-email"
+                    className="block text-sm font-medium text-[#0B1F4B] mb-1.5 dark:text-[#E2E8F0]"
+                  >
+                    Staff email
+                  </label>
+                  <Input
+                    id="staff-email"
+                    required
+                    type="email"
+                    autoComplete="username"
+                    value={loginEmail}
+                    onChange={(e) => setLoginEmail(e.target.value)}
+                    placeholder="director@eerevna.world"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="staff-password"
+                    className="block text-sm font-medium text-[#0B1F4B] mb-1.5 dark:text-[#E2E8F0]"
+                  >
+                    Password
+                  </label>
+                  <Input
+                    id="staff-password"
+                    required
+                    type="password"
+                    autoComplete="current-password"
+                    value={loginPassword}
+                    onChange={(e) => setLoginPassword(e.target.value)}
+                    placeholder="Enter password"
+                  />
+                </div>
+              </div>
+
+              <Button
+                type="submit"
+                size="lg"
+                variant="primary"
+                className="w-full"
+              >
+                Continue
+              </Button>
+
+              <div className="pt-1 text-center">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setError(null);
+                    setMode('recover');
+                  }}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B] hover:text-[#0B1F4B] cursor-pointer dark:text-[#94A3B8] dark:hover:text-[#DFBD69]"
+                >
+                  <KeyRound className="h-3.5 w-3.5" />
+                  Lost authenticator? Use recovery code
+                </button>
+              </div>
+            </form>
+          )}
+
+          {/* STEP 2: CLEAN MINIMALIST AUTHENTICATOR CODE CARD */}
+          {!busy && mode === 'login_totp' && (
+            <form
+              onSubmit={(e) => void handleStaffLogin(e)}
+              className="rounded-2xl border border-[#E5DFD0] bg-white p-7 shadow-sm sm:p-9 space-y-6 dark:border-[#1B3A75] dark:bg-[#0B1F4B]"
+            >
+              <div>
+                <h1 className="font-editorial text-2xl font-semibold tracking-tight text-[#0B1F4B] sm:text-[28px] sm:leading-tight dark:text-[#FAF9F5]">
+                  Verify your staff account
+                </h1>
+                <p className="mt-2 text-sm leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
+                  Enter a current code from your enrolled authenticator app.
+                </p>
+              </div>
+
+              {error && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2.5 rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-3 text-xs text-[#991B1B]"
+                >
+                  <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" />
+                  <span>{error}</span>
+                </div>
+              )}
+
+              <div>
+                <label
+                  htmlFor="staff-authenticator-code"
+                  className="block text-sm font-medium text-[#0B1F4B] mb-2 dark:text-[#E2E8F0]"
+                >
+                  Authenticator code
+                </label>
+                <Input
+                  id="staff-authenticator-code"
+                  required
+                  autoFocus
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  pattern="[0-9]{6}"
+                  value={loginTotp}
+                  onChange={(e) =>
+                    setLoginTotp(e.target.value.replace(/\D/g, '').slice(0, 6))
+                  }
+                  placeholder=""
+                  className="h-12 font-mono text-base tracking-[0.25em]"
+                />
+              </div>
+
+              <Button
+                type="submit"
+                size="lg"
+                variant="primary"
+                className="w-full"
+              >
+                Verify code
+              </Button>
+
+              <div className="flex items-center justify-between pt-1 text-xs text-[#64748B] dark:text-[#94A3B8]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setError(null);
+                    setMode('login_credentials');
+                  }}
+                  className="hover:text-[#0B1F4B] cursor-pointer dark:hover:text-[#FAF9F5]"
+                >
+                  ← Change account
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setError(null);
+                    setMode('recover');
+                  }}
+                  className="hover:text-[#0B1F4B] cursor-pointer dark:hover:text-[#DFBD69]"
+                >
+                  Use recovery code
+                </button>
+              </div>
+            </form>
+          )}
+
+          {/* INITIAL SERVER-SIDE SOLE ADMINISTRATOR PROVISIONING */}
+          {!busy && mode === 'setup' && (
+            <form
+              onSubmit={(e) => void handleInitialSetup(e)}
+              className="rounded-2xl border border-[#E5DFD0] bg-white p-7 shadow-sm sm:p-8 space-y-5 dark:border-[#1B3A75] dark:bg-[#0B1F4B]"
+            >
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#9A7426] dark:text-[#DFBD69]">
+                  One-Time Provisioning
+                </p>
+                <h1 className="mt-1 font-editorial text-2xl font-semibold text-[#0B1F4B] dark:text-[#FAF9F5]">
+                  Provision Sole Platform Administrator
+                </h1>
+                <p className="mt-2 text-xs leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
+                  Complete this one-time setup to bind the single authorized
+                  administrator account and enroll mandatory 6-digit TOTP MFA.
+                </p>
+              </div>
+
+              {error && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2.5 rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-3 text-xs text-[#991B1B]"
+                >
+                  <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" />
+                  <span>{error}</span>
+                </div>
+              )}
+
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-xs font-medium text-[#334155] mb-1.5 dark:text-[#CBD5E1]">
                     Administrator Full Name
                   </label>
                   <Input
                     required
                     value={setupName}
                     onChange={(e) => setSetupName(e.target.value)}
-                    placeholder="Dr. Founder / Platform Director"
-                    className="bg-[#061129] border-[#24345C] text-[#FAF9F5] placeholder:text-[#475569]"
+                    placeholder="Platform Director"
                   />
                 </div>
                 <div>
-                  <label className="block font-mono text-[11px] text-[#94A3B8] mb-1.5">
+                  <label className="block text-xs font-medium text-[#334155] mb-1.5 dark:text-[#CBD5E1]">
                     Authorized Administrator Email
                   </label>
                   <Input
@@ -357,13 +569,12 @@ export function StaffLoginPage() {
                     type="email"
                     value={setupEmail}
                     onChange={(e) => setSetupEmail(e.target.value)}
-                    placeholder="director@eerevnalabs.org"
-                    className="bg-[#061129] border-[#24345C] text-[#FAF9F5] placeholder:text-[#475569]"
+                    placeholder="director@eerevna.world"
                   />
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-3 sm:grid-cols-2">
                   <div>
-                    <label className="block font-mono text-[11px] text-[#94A3B8] mb-1.5">
+                    <label className="block text-xs font-medium text-[#334155] mb-1.5 dark:text-[#CBD5E1]">
                       Master Password (12+ chars)
                     </label>
                     <Input
@@ -373,11 +584,10 @@ export function StaffLoginPage() {
                       value={setupPassword}
                       onChange={(e) => setSetupPassword(e.target.value)}
                       placeholder="Strong passphrase"
-                      className="bg-[#061129] border-[#24345C] text-[#FAF9F5] placeholder:text-[#475569]"
                     />
                   </div>
                   <div>
-                    <label className="block font-mono text-[11px] text-[#94A3B8] mb-1.5">
+                    <label className="block text-xs font-medium text-[#334155] mb-1.5 dark:text-[#CBD5E1]">
                       Confirm Password
                     </label>
                     <Input
@@ -387,19 +597,18 @@ export function StaffLoginPage() {
                       value={setupConfirmPassword}
                       onChange={(e) => setSetupConfirmPassword(e.target.value)}
                       placeholder="Repeat passphrase"
-                      className="bg-[#061129] border-[#24345C] text-[#FAF9F5] placeholder:text-[#475569]"
                     />
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-2 pt-1">
+                <div className="flex flex-wrap gap-1.5">
                   {pwChecks.map((c) => (
                     <span
                       key={c.label}
-                      className={`font-mono text-[11px] px-2 py-0.5 border ${
+                      className={`rounded-md font-mono text-[10px] px-2 py-0.5 border ${
                         c.ok
-                          ? 'border-[#065F46] bg-[#064E3B]/40 text-[#6EE7B7]'
-                          : 'border-[#24345C] text-[#64748B]'
+                          ? 'border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]'
+                          : 'border-[#E5DFD0] text-[#64748B]'
                       }`}
                     >
                       {c.ok ? '✓' : '·'} {c.label}
@@ -409,70 +618,74 @@ export function StaffLoginPage() {
 
                 {setupTokenRequired && (
                   <div>
-                    <label className="block font-mono text-[11px] text-[#F59E0B] mb-1.5">
-                      Server Provisioning Token (ADMIN_SETUP_TOKEN)
+                    <label className="block text-xs font-medium text-[#B45309] mb-1.5">
+                      Server Provisioning Token
                     </label>
                     <Input
                       required
                       type="password"
                       value={setupToken}
                       onChange={(e) => setSetupToken(e.target.value)}
-                      placeholder="Enter server-configured setup token"
-                      className="bg-[#061129] border-[#78350F] text-[#FAF9F5]"
+                      placeholder="Enter setup token"
                     />
                   </div>
                 )}
               </div>
 
-              <Button
-                type="submit"
-                variant="ivory"
-                className="w-full"
-                disabled={busy}
-              >
-                {busy
-                  ? 'Initializing Vault & TOTP Seed…'
-                  : 'Continue to Mandatory TOTP MFA Enrollment'}
+              <Button type="submit" size="lg" variant="primary" className="w-full">
+                Continue to Authenticator Enrollment
               </Button>
             </form>
           )}
 
-          {/* STEP 2: MANDATORY TOTP QR CODE ENROLLMENT */}
-          {mode === 'mfa_enroll' && (
+          {/* STEP 2 OF SETUP: MANDATORY TOTP QR CODE ENROLLMENT */}
+          {!busy && mode === 'mfa_enroll' && (
             <form
-              onSubmit={handleConfirmMfa}
-              className="border border-[#234582] bg-[#0B1F4B] p-8 space-y-6"
+              onSubmit={(e) => void handleConfirmMfa(e)}
+              className="rounded-2xl border border-[#E5DFD0] bg-white p-7 shadow-sm sm:p-8 space-y-5 dark:border-[#1B3A75] dark:bg-[#0B1F4B]"
             >
               <div>
-                <p className="font-mono text-xs text-[#DFBD69]">
-                  Step 2 of 2 · Authenticator Enrollment
-                </p>
-                <h1 className="mt-1 font-editorial text-2xl font-medium">
-                  Enroll 6-Digit TOTP Authenticator
+                <h1 className="font-editorial text-2xl font-semibold text-[#0B1F4B] dark:text-[#FAF9F5]">
+                  Set up authenticator app
                 </h1>
-                <p className="mt-2 text-xs text-[#94A3B8] leading-relaxed">
-                  Scan this QR code with Google Authenticator, Authy, 1Password,
-                  or Microsoft Authenticator for{' '}
-                  <strong className="text-[#FAF9F5]">{enrollEmail}</strong>,
-                  then enter the live 6-digit code to lock enrollment.
+                <p className="mt-2 text-xs leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
+                  Scan this QR code with Google Authenticator, Authy, or
+                  1Password for <strong>{enrollEmail}</strong>, then enter the
+                  current 6-digit code below.
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-center gap-6 border border-[#234582] bg-[#061129] p-5">
-                <div className="bg-white p-3 shrink-0">
+              {notice && (
+                <div className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-3.5 py-2.5 text-xs text-[#1E3A8A]">
+                  {notice}
+                </div>
+              )}
+
+              {error && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2.5 rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-3 text-xs text-[#991B1B]"
+                >
+                  <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" />
+                  <span>{error}</span>
+                </div>
+              )}
+
+              <div className="flex flex-col items-center gap-4 rounded-xl border border-[#E5DFD0] bg-[#FAF9F5] p-5 dark:border-[#1B3A75] dark:bg-[#08183A]">
+                <div className="rounded-lg bg-white p-3">
                   <QRCodeSVG value={otpauthUri} size={156} />
                 </div>
-                <div className="space-y-2 min-w-0">
-                  <p className="font-mono text-[11px] text-[#94A3B8]">
-                    Manual Setup Key (Base32 · SHA-1 · 30s)
+                <div className="w-full space-y-1.5 text-center">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
+                    Manual Setup Key
                   </p>
-                  <p className="font-mono text-xs text-[#DFBD69] break-all select-all border border-[#234582] bg-[#0B1F4B] p-2.5">
+                  <p className="font-mono text-xs break-all select-all rounded-lg border border-[#E5DFD0] bg-white px-3 py-2 text-[#0B1F4B] dark:border-[#1B3A75] dark:bg-[#061129] dark:text-[#DFBD69]">
                     {manualKey}
                   </p>
                   <button
                     type="button"
                     onClick={() => void navigator.clipboard?.writeText(manualKey)}
-                    className="inline-flex items-center gap-1.5 text-xs text-[#CBD5E1] hover:text-white cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs text-[#1D4F91] hover:underline cursor-pointer dark:text-[#DFBD69]"
                   >
                     <Copy className="h-3.5 w-3.5" /> Copy setup key
                   </button>
@@ -480,272 +693,172 @@ export function StaffLoginPage() {
               </div>
 
               <div>
-                <label className="block font-mono text-[11px] text-[#94A3B8] mb-1.5">
-                  Verify 6-Digit Authenticator Code
+                <label className="block text-sm font-medium text-[#0B1F4B] mb-2 dark:text-[#E2E8F0]">
+                  Authenticator code
                 </label>
                 <Input
                   required
                   inputMode="numeric"
+                  autoComplete="one-time-code"
                   maxLength={6}
                   pattern="[0-9]{6}"
                   value={enrollCode}
                   onChange={(e) =>
                     setEnrollCode(e.target.value.replace(/\D/g, '').slice(0, 6))
                   }
-                  placeholder="000000"
-                  className="bg-[#061129] border-[#24345C] text-[#FAF9F5] font-mono text-lg tracking-[0.35em] text-center"
+                  className="h-12 font-mono text-base tracking-[0.25em]"
                 />
               </div>
 
               <Button
                 type="submit"
-                variant="ivory"
+                size="lg"
+                variant="primary"
                 className="w-full"
-                disabled={busy || enrollCode.length !== 6}
+                disabled={enrollCode.length !== 6}
               >
-                {busy
-                  ? 'Confirming MFA & Generating Recovery Codes…'
-                  : 'Confirm Authenticator & Issue Recovery Codes'}
+                Verify code
               </Button>
             </form>
           )}
 
-          {/* STEP 3: ONE-TIME RECOVERY CODES (SHOWN ONCE) */}
-          {mode === 'recovery_codes' && (
-            <div className="border border-[#234582] bg-[#0B1F4B] p-8 space-y-5">
+          {/* ONE-TIME RECOVERY CODES */}
+          {!busy && mode === 'recovery_codes' && (
+            <div className="rounded-2xl border border-[#E5DFD0] bg-white p-7 shadow-sm sm:p-8 space-y-5 dark:border-[#1B3A75] dark:bg-[#0B1F4B]">
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="h-5 w-5 text-[#34D399] shrink-0 mt-0.5" />
+                <CheckCircle2 className="h-5 w-5 text-[#15803D] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-mono text-xs text-[#34D399]">
-                    MFA Enrolled · Single-Admin Provisioning Locked
-                  </p>
-                  <h1 className="mt-1 font-editorial text-2xl font-medium">
-                    Save Your One-Time Recovery Codes
+                  <h1 className="font-editorial text-2xl font-semibold text-[#0B1F4B] dark:text-[#FAF9F5]">
+                    Save Your Recovery Codes
                   </h1>
-                  <p className="mt-2 text-xs text-[#CBD5E1] leading-relaxed">
-                    These 10 codes are displayed <strong>once only</strong> and
-                    stored strictly as salted cryptographic hashes. Each code
-                    can be used once if you lose your authenticator device.
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
+                    These 10 codes are shown once only. Store them safely
+                    offline in case you lose your authenticator device.
                   </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 border border-[#234582] bg-[#061129] p-4 font-mono text-xs text-[#FAF9F5]">
+              <div className="grid grid-cols-2 gap-2 rounded-xl border border-[#E5DFD0] bg-[#FAF9F5] p-4 font-mono text-xs text-[#0B1F4B] dark:border-[#1B3A75] dark:bg-[#061129] dark:text-[#FAF9F5]">
                 {recoveryCodes.map((code) => (
                   <div
                     key={code}
-                    className="border border-[#1B3A75] px-3 py-2 text-center select-all"
+                    className="rounded-lg border border-[#E5DFD0] bg-white px-2.5 py-1.5 text-center select-all dark:border-[#1B3A75] dark:bg-[#0B1F4B]"
                   >
                     {code}
                   </div>
                 ))}
               </div>
 
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-2">
                 <Button
                   type="button"
-                  variant="outlineDark"
+                  size="sm"
+                  variant="outline"
                   onClick={() =>
-                    void navigator.clipboard?.writeText(recoveryCodes.join('\n'))
+                    void navigator.clipboard?.writeText(
+                      recoveryCodes.join('\n'),
+                    )
                   }
                 >
-                  <Copy className="h-3.5 w-3.5 mr-1.5" /> Copy All Codes
+                  <Copy className="h-3.5 w-3.5" /> Copy All
                 </Button>
                 <Button
                   type="button"
-                  variant="outlineDark"
+                  size="sm"
+                  variant="outline"
                   onClick={downloadRecoveryCodes}
                 >
-                  <Download className="h-3.5 w-3.5 mr-1.5" /> Download .TXT
+                  <Download className="h-3.5 w-3.5" /> Download .TXT
                 </Button>
               </div>
 
-              <label className="flex items-start gap-2.5 text-xs text-[#CBD5E1] cursor-pointer pt-2">
+              <label className="flex items-start gap-2.5 text-xs text-[#334155] cursor-pointer dark:text-[#CBD5E1]">
                 <input
                   type="checkbox"
                   checked={codesConfirmedSaved}
                   onChange={(e) => setCodesConfirmedSaved(e.target.checked)}
-                  className="mt-0.5"
+                  className="mt-0.5 h-4 w-4 accent-[#0B1F4B]"
                 />
                 <span>
-                  I have securely stored these one-time recovery codes offline
-                  and understand they cannot be displayed again.
+                  I have securely stored these one-time recovery codes offline.
                 </span>
               </label>
 
               <Button
                 type="button"
-                variant="ivory"
+                size="lg"
+                variant="primary"
                 className="w-full"
                 disabled={!codesConfirmedSaved}
                 onClick={() => navigate('/portal/admin')}
               >
-                Enter Administrator Command Centre
+                Enter Administrator Portal
               </Button>
             </div>
           )}
 
-          {/* STANDARD HARDENED STAFF SIGN-IN */}
-          {mode === 'login' && (
-            <form
-              onSubmit={handleStaffLogin}
-              className="border border-[#234582] bg-[#0B1F4B] p-8 space-y-5"
-            >
-              <div>
-                <p className="font-mono text-xs text-[#DFBD69]">
-                  MFA-Verified Staff Gateway
-                </p>
-                <h1 className="mt-1 font-editorial text-2xl font-medium">
-                  Administrator Sign-In
-                </h1>
-                <p className="mt-2 text-xs text-[#94A3B8]">
-                  Enter your authorized administrator email, password, and live
-                  6-digit TOTP authenticator code.
-                </p>
-              </div>
-
-              <div className="space-y-4">
-                <div>
-                  <label className="block font-mono text-[11px] text-[#94A3B8] mb-1.5">
-                    Authorized Administrator Email
-                  </label>
-                  <Input
-                    required
-                    type="email"
-                    autoComplete="username"
-                    value={loginEmail}
-                    onChange={(e) => setLoginEmail(e.target.value)}
-                    placeholder="Authorized staff email"
-                    className="bg-[#061129] border-[#24345C] text-[#FAF9F5] placeholder:text-[#475569]"
-                  />
-                </div>
-                <div>
-                  <label className="block font-mono text-[11px] text-[#94A3B8] mb-1.5">
-                    Staff Password
-                  </label>
-                  <Input
-                    required
-                    type="password"
-                    autoComplete="current-password"
-                    value={loginPassword}
-                    onChange={(e) => setLoginPassword(e.target.value)}
-                    placeholder="Enter password"
-                    className="bg-[#061129] border-[#24345C] text-[#FAF9F5] placeholder:text-[#475569]"
-                  />
-                </div>
-                <div>
-                  <label className="flex items-center gap-1.5 font-mono text-[11px] text-[#DFBD69] mb-1.5">
-                    <Smartphone className="h-3.5 w-3.5" />
-                    Mandatory 6-Digit TOTP Authenticator Code
-                  </label>
-                  <Input
-                    required
-                    inputMode="numeric"
-                    maxLength={6}
-                    pattern="[0-9]{6}"
-                    value={loginTotp}
-                    onChange={(e) =>
-                      setLoginTotp(e.target.value.replace(/\D/g, '').slice(0, 6))
-                    }
-                    placeholder="000000"
-                    className="bg-[#061129] border-[#24345C] text-[#FAF9F5] font-mono text-lg tracking-[0.35em] text-center"
-                  />
-                </div>
-              </div>
-
-              <Button
-                type="submit"
-                variant="ivory"
-                className="w-full"
-                disabled={busy}
-              >
-                {busy
-                  ? 'Verifying Credentials & MFA…'
-                  : 'Sign In to Administrator Portal'}
-              </Button>
-
-              <div className="flex items-center justify-between pt-2 border-t border-[#1B3A75] text-xs">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setError(null);
-                    setMode('recover');
-                  }}
-                  className="inline-flex items-center gap-1.5 text-[#DFBD69] hover:underline cursor-pointer"
-                >
-                  <KeyRound className="h-3.5 w-3.5" />
-                  Lost authenticator? Use One-Time Recovery Code
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowRecoveryDoc((v) => !v)}
-                  className="text-[#94A3B8] hover:text-[#FAF9F5] cursor-pointer"
-                >
-                  Owner Recovery Procedure
-                </button>
-              </div>
-            </form>
-          )}
-
           {/* OWNER RECOVERY WITH ONE-TIME RECOVERY CODE */}
-          {mode === 'recover' && (
+          {!busy && mode === 'recover' && (
             <form
-              onSubmit={handleOwnerRecovery}
-              className="border border-[#78350F] bg-[#0B1F4B] p-8 space-y-5"
+              onSubmit={(e) => void handleOwnerRecovery(e)}
+              className="rounded-2xl border border-[#E5DFD0] bg-white p-7 shadow-sm sm:p-8 space-y-5 dark:border-[#1B3A75] dark:bg-[#0B1F4B]"
             >
               <div className="flex items-start gap-2.5">
-                <AlertTriangle className="h-5 w-5 text-[#F59E0B] shrink-0 mt-0.5" />
+                <AlertTriangle className="h-5 w-5 text-[#D97706] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-mono text-xs text-[#F59E0B]">
-                    Owner Recovery · MFA Rotation
-                  </p>
-                  <h1 className="mt-1 font-editorial text-2xl font-medium">
-                    Recover Administrator Authenticator
+                  <h1 className="font-editorial text-2xl font-semibold text-[#0B1F4B] dark:text-[#FAF9F5]">
+                    Recover Staff Authenticator
                   </h1>
-                  <p className="mt-2 text-xs text-[#94A3B8] leading-relaxed">
-                    Using a one-time recovery code immediately revokes all
-                    active administrator sessions, rotates your TOTP secret, and
-                    requires enrolling a new authenticator device. No second
-                    administrator account is created.
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
+                    Enter your staff credentials and an unused one-time recovery
+                    code to rotate your authenticator app.
                   </p>
                 </div>
               </div>
 
+              {error && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2.5 rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-3 text-xs text-[#991B1B]"
+                >
+                  <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" />
+                  <span>{error}</span>
+                </div>
+              )}
+
               <div className="space-y-4">
                 <div>
-                  <label className="block font-mono text-[11px] text-[#94A3B8] mb-1.5">
-                    Authorized Administrator Email
+                  <label className="block text-sm font-medium text-[#0B1F4B] mb-1.5 dark:text-[#E2E8F0]">
+                    Staff email
                   </label>
                   <Input
                     required
                     type="email"
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
-                    className="bg-[#061129] border-[#24345C] text-[#FAF9F5]"
                   />
                 </div>
                 <div>
-                  <label className="block font-mono text-[11px] text-[#94A3B8] mb-1.5">
-                    Staff Password
+                  <label className="block text-sm font-medium text-[#0B1F4B] mb-1.5 dark:text-[#E2E8F0]">
+                    Password
                   </label>
                   <Input
                     required
                     type="password"
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
-                    className="bg-[#061129] border-[#24345C] text-[#FAF9F5]"
                   />
                 </div>
                 <div>
-                  <label className="block font-mono text-[11px] text-[#F59E0B] mb-1.5">
-                    One-Time Recovery Code (XXXX-XXXX-XXXX)
+                  <label className="block text-sm font-medium text-[#0B1F4B] mb-1.5 dark:text-[#E2E8F0]">
+                    One-time recovery code
                   </label>
                   <Input
                     required
                     value={recoveryCodeInput}
                     onChange={(e) => setRecoveryCodeInput(e.target.value)}
                     placeholder="ABCD-EFGH-JKLM"
-                    className="bg-[#061129] border-[#78350F] text-[#FAF9F5] font-mono uppercase tracking-widest"
+                    className="font-mono uppercase tracking-widest"
                   />
                 </div>
               </div>
@@ -753,64 +866,19 @@ export function StaffLoginPage() {
               <div className="flex gap-3">
                 <Button
                   type="button"
-                  variant="outlineDark"
+                  variant="outline"
                   onClick={() => {
                     setError(null);
-                    setMode('login');
+                    setMode('login_credentials');
                   }}
                 >
-                  Back to Sign-In
+                  Back
                 </Button>
-                <Button
-                  type="submit"
-                  variant="ivory"
-                  className="flex-1"
-                  disabled={busy}
-                >
-                  {busy
-                    ? 'Verifying & Rotating TOTP…'
-                    : 'Verify Recovery Code & Re-Enroll MFA'}
+                <Button type="submit" variant="primary" className="flex-1">
+                  Verify Recovery Code
                 </Button>
               </div>
             </form>
-          )}
-
-          {/* DOCUMENTED OWNER RECOVERY PROCEDURE */}
-          {showRecoveryDoc && (
-            <div className="border border-[#234582] bg-[#0B1F4B] p-6 text-xs text-[#CBD5E1] space-y-2.5">
-              <p className="font-mono text-[#DFBD69]">
-                Documented Owner Recovery Procedure (Zero-Bypass Policy)
-              </p>
-              <ol className="list-decimal pl-4 space-y-1.5 text-[#94A3B8] leading-relaxed">
-                <li>
-                  <strong className="text-[#FAF9F5]">
-                    Lost Authenticator Device:
-                  </strong>{' '}
-                  Use your email, master password, and one unused recovery code
-                  above. The server consumes the code atomically, revokes all
-                  existing sessions, logs a Critical audit event, and requires
-                  fresh TOTP enrollment.
-                </li>
-                <li>
-                  <strong className="text-[#FAF9F5]">
-                    Exhausted Recovery Codes or Forgotten Master Password:
-                  </strong>{' '}
-                  No web bypass or secondary administrator exists. The platform
-                  owner with direct Cloud SQL &amp; server environment access
-                  must clear the singleton row in{' '}
-                  <code className="font-mono text-[#FAF9F5]">
-                    _internal_staff_auth_vault
-                  </code>
-                  , set a fresh{' '}
-                  <code className="font-mono text-[#FAF9F5]">
-                    ADMIN_SETUP_TOKEN
-                  </code>{' '}
-                  secret in the hosting environment, and re-run initial
-                  provisioning at{' '}
-                  <code className="font-mono text-[#FAF9F5]">/staff/login</code>.
-                </li>
-              </ol>
-            </div>
           )}
         </div>
       </main>

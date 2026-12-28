@@ -19,8 +19,13 @@ import {
   signUpWithEmail,
 } from '../lib/firebase.ts';
 import {
+  clearPendingPortalRole,
+  isNonJsonApiResponse,
   loadLocalProfilePatch,
+  loadPendingPortalRole,
   saveLocalProfilePatch,
+  savePendingPortalRole,
+  type PublicPortalRole,
 } from '../lib/localProfileStore.ts';
 import type { UserProfile } from '../types/research.ts';
 
@@ -28,13 +33,19 @@ interface AuthContextValue {
   firebaseUser: FirebaseUser | null;
   profile: UserProfile | null;
   loading: boolean;
+  verifying: boolean;
   authError: string | null;
-  signIn: () => Promise<UserProfile | null>;
-  signInEmail: (email: string, password: string) => Promise<UserProfile | null>;
+  signIn: (selectedRole?: PublicPortalRole) => Promise<UserProfile | null>;
+  signInEmail: (
+    email: string,
+    password: string,
+    selectedRole?: PublicPortalRole,
+  ) => Promise<UserProfile | null>;
   signUpEmail: (
     fullName: string,
     email: string,
     password: string,
+    selectedRole?: PublicPortalRole,
   ) => Promise<UserProfile | null>;
   sendPasswordReset: (email: string) => Promise<boolean>;
   signOutUser: () => Promise<void>;
@@ -145,27 +156,51 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
+  const [verifying, setVerifying] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+
+  const applyPendingRoleLocally = (
+    activeUser: FirebaseUser,
+    fallback: UserProfile,
+    requestedRole?: PublicPortalRole | null,
+  ): UserProfile => {
+    const chosenRole = requestedRole ?? loadPendingPortalRole();
+    if (!fallback.roleLockedAt && fallback.role !== 'admin' && chosenRole) {
+      const lockPatch: Partial<UserProfile> = {
+        role: chosenRole,
+        roleLockedAt: new Date().toISOString(),
+      };
+      saveLocalProfilePatch(activeUser.uid, lockPatch);
+      clearPendingPortalRole();
+      return { ...fallback, ...lockPatch };
+    }
+    if (fallback.roleLockedAt || fallback.role === 'admin') {
+      clearPendingPortalRole();
+    }
+    return fallback;
+  };
 
   const syncProfile = useCallback(
     async (
       fbUserOverride?: FirebaseUser | null,
       preferredName?: string,
+      requestedRole?: PublicPortalRole,
     ): Promise<UserProfile | null> => {
       const activeUser = fbUserOverride ?? auth.currentUser;
       try {
         const response = await authFetch('/api/auth/me');
-        const contentType = response.headers.get('content-type') || '';
 
-        if (
-          response.status === 404 ||
-          !contentType.includes('application/json')
-        ) {
+        if (isNonJsonApiResponse(response)) {
           if (activeUser) {
-            const fallback = buildFallbackProfile(activeUser, preferredName);
-            setProfile(fallback);
+            const base = buildFallbackProfile(activeUser, preferredName);
+            const resolved = applyPendingRoleLocally(
+              activeUser,
+              base,
+              requestedRole,
+            );
+            setProfile(resolved);
             setAuthError(null);
-            return fallback;
+            return resolved;
           }
           return null;
         }
@@ -178,15 +213,50 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
 
         const data = await response.json();
-        setProfile(data.user);
+        let user = data.user as UserProfile;
+
+        const chosenRole = requestedRole ?? loadPendingPortalRole();
+        if (user && !user.roleLockedAt && user.role !== 'admin' && chosenRole) {
+          try {
+            const lockRes = await authFetch('/api/auth/confirm-role', {
+              method: 'POST',
+              body: JSON.stringify({
+                role: chosenRole,
+                permanentAcknowledged: true,
+              }),
+            });
+            if (lockRes.ok && !isNonJsonApiResponse(lockRes)) {
+              const lockData = await lockRes.json().catch(() => ({}));
+              if (lockData.user) {
+                user = lockData.user as UserProfile;
+              } else {
+                user = {
+                  ...user,
+                  role: chosenRole,
+                  roleLockedAt: new Date().toISOString(),
+                };
+              }
+            }
+          } catch {
+            // Keep server profile if lock request failed transiently
+          }
+        }
+        clearPendingPortalRole();
+
+        setProfile(user);
         setAuthError(null);
-        return data.user as UserProfile;
+        return user;
       } catch (err) {
         if (activeUser && err instanceof TypeError) {
-          const fallback = buildFallbackProfile(activeUser, preferredName);
-          setProfile(fallback);
+          const base = buildFallbackProfile(activeUser, preferredName);
+          const resolved = applyPendingRoleLocally(
+            activeUser,
+            base,
+            requestedRole,
+          );
+          setProfile(resolved);
           setAuthError(null);
-          return fallback;
+          return resolved;
         }
         const msg =
           err instanceof Error ? err.message : 'Unable to synchronize account.';
@@ -220,37 +290,52 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => unsubscribe();
   }, [syncProfile]);
 
-  const signIn = useCallback(async (): Promise<UserProfile | null> => {
-    setAuthError(null);
-    try {
-      const cred = await signInWithGoogle();
-      return await syncProfile(cred.user);
-    } catch (err) {
-      const code =
-        typeof err === 'object' && err !== null && 'code' in err
-          ? String((err as { code?: unknown }).code)
-          : '';
-      if (code === 'auth/popup-blocked') {
+  const signIn = useCallback(
+    async (selectedRole?: PublicPortalRole): Promise<UserProfile | null> => {
+      setAuthError(null);
+      if (selectedRole) savePendingPortalRole(selectedRole);
+      setVerifying(true);
+      try {
+        const cred = await signInWithGoogle();
+        return await syncProfile(cred.user, undefined, selectedRole);
+      } catch (err) {
+        const code =
+          typeof err === 'object' && err !== null && 'code' in err
+            ? String((err as { code?: unknown }).code)
+            : '';
+        if (code === 'auth/popup-blocked') {
+          setAuthError(formatFirebaseAuthError(err));
+          await signInWithGoogleRedirect().catch((redirectErr) => {
+            setAuthError(formatFirebaseAuthError(redirectErr));
+          });
+          return null;
+        }
         setAuthError(formatFirebaseAuthError(err));
-        await signInWithGoogleRedirect().catch((redirectErr) => {
-          setAuthError(formatFirebaseAuthError(redirectErr));
-        });
         return null;
+      } finally {
+        setVerifying(false);
       }
-      setAuthError(formatFirebaseAuthError(err));
-      return null;
-    }
-  }, [syncProfile]);
+    },
+    [syncProfile],
+  );
 
   const signInEmail = useCallback(
-    async (email: string, password: string): Promise<UserProfile | null> => {
+    async (
+      email: string,
+      password: string,
+      selectedRole?: PublicPortalRole,
+    ): Promise<UserProfile | null> => {
       setAuthError(null);
+      if (selectedRole) savePendingPortalRole(selectedRole);
+      setVerifying(true);
       try {
         const cred = await signInWithEmail(email, password);
-        return await syncProfile(cred.user);
+        return await syncProfile(cred.user, undefined, selectedRole);
       } catch (err) {
         setAuthError(formatFirebaseAuthError(err));
         return null;
+      } finally {
+        setVerifying(false);
       }
     },
     [syncProfile],
@@ -261,14 +346,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       fullName: string,
       email: string,
       password: string,
+      selectedRole?: PublicPortalRole,
     ): Promise<UserProfile | null> => {
       setAuthError(null);
+      if (selectedRole) savePendingPortalRole(selectedRole);
+      setVerifying(true);
       try {
         const cred = await signUpWithEmail(fullName, email, password);
-        return await syncProfile(cred.user, fullName);
+        return await syncProfile(cred.user, fullName, selectedRole);
       } catch (err) {
         setAuthError(formatFirebaseAuthError(err));
         return null;
+      } finally {
+        setVerifying(false);
       }
     },
     [syncProfile],
@@ -287,6 +377,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signOutUser = useCallback(async () => {
     await logOut();
+    clearPendingPortalRole();
     setProfile(null);
     setFirebaseUser(null);
     setAuthError(null);
@@ -311,6 +402,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         firebaseUser,
         profile,
         loading,
+        verifying,
         authError,
         signIn,
         signInEmail,

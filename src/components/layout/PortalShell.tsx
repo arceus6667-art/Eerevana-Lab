@@ -10,9 +10,10 @@ import {
 import { useAuth } from '../../context/AuthContext.tsx';
 import { useStaffAuth } from '../../context/StaffAuthContext.tsx';
 import { AppLink, useRouter } from '../../context/RouterContext.tsx';
-import { Button, Skeleton } from '../ui/Primitives.tsx';
+import { Button } from '../ui/Primitives.tsx';
 import { ThemeToggle } from '../ui/ThemeToggle.tsx';
 import { AuthCard } from '../auth/AuthCard.tsx';
+import { AuthLoadingCard } from '../ui/AuthLoadingCard.tsx';
 import { ErrorBoundary } from '../ui/ErrorBoundary.tsx';
 import type { UserRole } from '../../types/research.ts';
 import { cn } from '../../lib/utils.ts';
@@ -42,7 +43,7 @@ export function PortalShell({
   headerAction?: React.ReactNode;
   children: React.ReactNode;
 }) {
-  const { profile, loading, authError, signIn, signOutUser } = useAuth();
+  const { profile, loading, verifying, signOutUser } = useAuth();
   const {
     staffAdmin,
     isAuthenticated: isStaffMfaAuthenticated,
@@ -57,30 +58,30 @@ export function PortalShell({
   if (isAdminOnlyPortal) {
     if (!isStaffMfaAuthenticated || !staffAdmin) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#061129] p-6 text-[#FAF9F5] pattern-grid-dark">
-          <div className="w-full max-w-md border border-[#234582] bg-[#0B1F4B] p-8">
-            <div className="flex items-center gap-2 font-mono text-xs text-[#DFBD69]">
+        <div className="flex min-h-screen items-center justify-center bg-[#FAF9F5] p-6 text-[#0A1633] dark:bg-[#061129] dark:text-[#FAF9F5]">
+          <div className="w-full max-w-md rounded-2xl border border-[#E5DFD0] bg-white p-8 shadow-sm dark:border-[#1B3A75] dark:bg-[#0B1F4B]">
+            <div className="flex items-center gap-2 font-mono text-xs text-[#9A7426] dark:text-[#DFBD69]">
               <ShieldCheck className="h-4 w-4" />
               MFA-Verified Staff Session Required
             </div>
-            <h1 className="mt-3 font-editorial text-2xl font-medium">
+            <h1 className="mt-3 font-editorial text-2xl font-semibold text-[#0B1F4B] dark:text-[#FAF9F5]">
               {portalName}
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
+            <p className="mt-2 text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
               Administrator governance requires dedicated staff authentication
               with your authorized email, password, and 6-digit TOTP
               authenticator code.
             </p>
             <div className="mt-6 flex flex-col gap-3">
               <Button
-                variant="ivory"
+                variant="primary"
                 className="w-full"
                 onClick={() => navigate('/staff/login')}
               >
                 Proceed to Staff MFA Sign-In
               </Button>
               <Button
-                variant="outlineDark"
+                variant="outline"
                 className="w-full"
                 onClick={() => navigate('/')}
               >
@@ -92,53 +93,60 @@ export function PortalShell({
       );
     }
   } else {
-    if (loading) {
+    if (loading || verifying) {
       return (
-        <div className="min-h-screen bg-[#FAF9F5] p-8">
-          <div className="mx-auto max-w-5xl space-y-6">
-            <Skeleton className="h-10 w-64" />
-            <Skeleton className="h-64 w-full" />
-          </div>
+        <div className="flex min-h-screen items-center justify-center bg-[#FAF9F5] p-6 dark:bg-[#061129]">
+          <AuthLoadingCard
+            title="Verifying your Eerevna account..."
+            subtitle="Please wait while we verify your session and authorized portal records."
+          />
         </div>
       );
     }
 
     if (!profile) {
+      const portalDefaultRole = allowedRoles.includes('researcher')
+        ? 'researcher'
+        : 'intern';
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#061129] p-6 text-[#FAF9F5] pattern-grid-dark">
-          <div className="w-full max-w-md rounded-2xl border border-[#DFBD69]/25 bg-[#0B1F4B]/90 p-8 shadow-2xl backdrop-blur-xl">
+        <div className="flex min-h-screen items-center justify-center bg-[#FAF9F5] p-6 text-[#0A1633] dark:bg-[#061129] dark:text-[#FAF9F5]">
+          <div className="w-full max-w-md rounded-2xl border border-[#E5DFD0] bg-white p-7 shadow-sm sm:p-8 dark:border-[#1B3A75] dark:bg-[#0B1F4B]">
             <div className="mb-5 flex items-center gap-3">
               <img
                 src="/eerevna-logo.png"
                 alt="Eerevna Labs"
-                className="h-11 w-11 object-contain"
+                className="h-10 w-10 object-contain"
               />
               <div>
-                <p className="font-editorial text-base font-semibold text-[#FAF9F5]">
+                <p className="font-editorial text-base font-semibold text-[#0B1F4B] dark:text-[#FAF9F5]">
                   Eerevna Labs
                 </p>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#DFBD69]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#9A7426] dark:text-[#DFBD69]">
                   eerevna.world
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2 font-mono text-xs text-[#DFBD69]">
+            <div className="flex items-center gap-2 font-mono text-xs text-[#9A7426] dark:text-[#DFBD69]">
               <Lock className="h-3.5 w-3.5" />
               Protected Workspace
             </div>
-            <h1 className="mt-2 font-editorial text-2xl font-semibold">
+            <h1 className="mt-2 font-editorial text-2xl font-semibold text-[#0B1F4B] dark:text-[#FAF9F5]">
               {portalName}
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
+            <p className="mt-2 text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
               Sign in with Google or email to access the{' '}
               {portalName.toLowerCase()}.
             </p>
-            <div className="mt-6 rounded-2xl bg-[#FAF9F5] p-5 text-[#0A1633] dark:bg-[#08183A] dark:text-[#FAF9F5]">
-              <AuthCard compact />
+            <div className="mt-6">
+              <AuthCard
+                compact
+                selectedRole={portalDefaultRole}
+                roleLabel={portalRoleLabel}
+              />
             </div>
             <div className="mt-4">
               <Button
-                variant="outlineDark"
+                variant="outline"
                 className="w-full"
                 onClick={() => navigate('/')}
               >

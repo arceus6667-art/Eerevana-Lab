@@ -244,27 +244,33 @@ export function PublicLayout({
                     researchers, and platform administrators.
                   </p>
                   <div className="mt-4 flex flex-col gap-2 text-sm">
-                    <AppLink
-                      to="/portal/intern"
-                      onClick={() => setDrawerOpen(false)}
-                      className="hover:text-[#1D4F91]"
-                    >
-                      Intern Portal
-                    </AppLink>
-                    <AppLink
-                      to="/portal/researcher"
-                      onClick={() => setDrawerOpen(false)}
-                      className="hover:text-[#1D4F91]"
-                    >
-                      Researcher Portal
-                    </AppLink>
-                    <AppLink
-                      to="/portal/admin"
-                      onClick={() => setDrawerOpen(false)}
-                      className="hover:text-[#1D4F91]"
-                    >
-                      Administrator Portal
-                    </AppLink>
+                    {(!profile || profile.role === 'intern') && (
+                      <AppLink
+                        to="/portal/intern"
+                        onClick={() => setDrawerOpen(false)}
+                        className="hover:text-[#1D4F91]"
+                      >
+                        Intern Portal
+                      </AppLink>
+                    )}
+                    {(!profile || profile.role === 'researcher') && (
+                      <AppLink
+                        to="/portal/researcher"
+                        onClick={() => setDrawerOpen(false)}
+                        className="hover:text-[#1D4F91]"
+                      >
+                        Researcher Portal
+                      </AppLink>
+                    )}
+                    {(!profile || profile.role === 'admin') && (
+                      <AppLink
+                        to="/portal/admin"
+                        onClick={() => setDrawerOpen(false)}
+                        className="hover:text-[#1D4F91]"
+                      >
+                        Administrator Portal
+                      </AppLink>
+                    )}
                   </div>
                 </div>
                 <div className="mt-6">

@@ -291,7 +291,7 @@ export function ResearcherRegistrationForm({
         </div>
 
         {/* Account Category Selector */}
-        <div className="border border-[#E2DFD7] bg-[#FAF9F6] p-5 space-y-4">
+        <div className="border border-[#E5DFD0] bg-[#FAF9F5] p-5 space-y-4">
           <div>
             <Label htmlFor="rr-category">Researcher Account Category *</Label>
             <Select
@@ -310,8 +310,8 @@ export function ResearcherRegistrationForm({
           </div>
 
           {!requiresOrg ? (
-            <div className="flex items-start gap-2.5 border-t border-[#E2DFD7] pt-3 text-xs text-[#334155]">
-              <UserCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0891B2]" />
+            <div className="flex items-start gap-2.5 border-t border-[#E5DFD0] pt-3 text-xs text-[#334155]">
+              <UserCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1D4F91]" />
               <p className="leading-relaxed">
                 <strong>Independent Track Selected:</strong>{' '}
                 {researcherCategory} accounts are <em>not</em> required to
@@ -320,8 +320,8 @@ export function ResearcherRegistrationForm({
               </p>
             </div>
           ) : (
-            <div className="space-y-4 border-t border-[#E2DFD7] pt-4">
-              <div className="flex items-center gap-2 font-mono text-xs text-[#5B4B8A]">
+            <div className="space-y-4 border-t border-[#E5DFD0] pt-4">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#9A7426]">
                 <Building2 className="h-3.5 w-3.5" />
                 Institutional / Organizational Affiliation Verification
               </div>
@@ -487,8 +487,8 @@ export function ResearcherRegistrationForm({
         </div>
 
         {/* Academic Identifiers */}
-        <div className="space-y-3 border-t border-[#E2DFD7] pt-5">
-          <p className="font-mono text-xs text-[#5B4B8A]">
+        <div className="space-y-3 border-t border-[#E5DFD0] pt-5">
+          <p className="font-mono text-xs text-[#9A7426]">
             Scholarly & Technical Identity Links (All Optional, Validated
             http/https)
           </p>
@@ -567,13 +567,13 @@ export function ResearcherRegistrationForm({
         </div>
 
         {/* Public Directory Consent */}
-        <div className="border border-[#E2DFD7] bg-[#F7F5EF] p-4">
+        <div className="border border-[#E5DFD0] bg-[#FAF8F2] p-4">
           <label className="flex items-start gap-3 cursor-pointer">
             <input
               type="checkbox"
               checked={publicResearcherConsent}
               onChange={(e) => setPublicResearcherConsent(e.target.checked)}
-              className="mt-1 h-4 w-4 accent-[#0C1427]"
+              className="mt-1 h-4 w-4 accent-[#0B1F4B]"
             />
             <span className="text-xs leading-relaxed text-[#334155]">
               I consent to display my verified scholarly profile on the public

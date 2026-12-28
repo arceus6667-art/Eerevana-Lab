@@ -84,13 +84,13 @@ export function InternshipsPage() {
 
   return (
     <PublicLayout>
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#070B19] py-16 text-[#F8FAFC]">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#061129] py-16 text-[#F8FAFC]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 right-1/3 h-72 w-72 rounded-full bg-cyan-400/15 blur-3xl"
+          className="pointer-events-none absolute -top-20 right-1/3 h-72 w-72 rounded-full bg-[#C9A24B]/18 blur-3xl"
         />
         <div className="relative mx-auto max-w-[1280px] px-6">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8]">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#DFBD69]">
             Structured Remote Research Programmes
           </p>
           <h1 className="mt-3 font-editorial text-3xl font-semibold tracking-tight md:text-5xl [text-wrap:balance]">
@@ -113,21 +113,21 @@ export function InternshipsPage() {
             <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
               <span className="block text-[#94A3B8]">Participation Mode</span>
               <span className="mt-1 flex items-center gap-1.5 text-sm text-[#F8FAFC]">
-                <Globe className="h-3.5 w-3.5 text-[#38BDF8]" />
+                <Globe className="h-3.5 w-3.5 text-[#DFBD69]" />
                 Remote
               </span>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
               <span className="block text-[#94A3B8]">Weekly Live Sessions</span>
               <span className="mt-1 flex items-center gap-1.5 text-sm text-[#F8FAFC]">
-                <Calendar className="h-3.5 w-3.5 text-[#38BDF8]" />
+                <Calendar className="h-3.5 w-3.5 text-[#DFBD69]" />
                 Every Friday & Sunday
               </span>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
               <span className="block text-[#94A3B8]">Exact Session Time</span>
               <span className="mt-1 flex items-center gap-1.5 text-sm text-[#F8FAFC] tabular-nums">
-                <Clock className="h-3.5 w-3.5 text-[#38BDF8]" />
+                <Clock className="h-3.5 w-3.5 text-[#DFBD69]" />
                 7:00 PM – 9:00 PM Asia/Kolkata
               </span>
             </div>
@@ -186,23 +186,23 @@ export function InternshipsPage() {
                 className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
               >
                 <div>
-                  <p className="font-mono text-xs text-[#0891B2]">
+                  <p className="font-mono text-xs text-[#1D4F91]">
                     {cohort.durationMonths} Months · {cohort.mode} ·{' '}
                     {cohort.sessionDays}
                   </p>
-                  <h3 className="mt-2 font-editorial text-2xl font-semibold text-[#060B18]">
+                  <h3 className="mt-2 font-editorial text-2xl font-semibold text-[#061129]">
                     {cohort.title}
                   </h3>
                   <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-slate-100 pt-4 text-xs">
                     <div>
                       <dt className="text-[#64748B]">Live Session Window</dt>
-                      <dd className="mt-1 font-mono font-medium text-[#060B18]">
+                      <dd className="mt-1 font-mono font-medium text-[#061129]">
                         {cohort.sessionTime}
                       </dd>
                     </div>
                     <div>
                       <dt className="text-[#64748B]">Cohort Dates</dt>
-                      <dd className="mt-1 font-mono font-medium text-[#060B18]">
+                      <dd className="mt-1 font-mono font-medium text-[#061129]">
                         {cohort.cohortStartDate}
                         {cohort.cohortEndDate &&
                         cohort.cohortEndDate !== cohort.cohortStartDate
@@ -212,13 +212,13 @@ export function InternshipsPage() {
                     </div>
                     <div>
                       <dt className="text-[#64748B]">Programme Fees</dt>
-                      <dd className="mt-1 font-medium text-[#060B18]">
+                      <dd className="mt-1 font-medium text-[#061129]">
                         {cohort.feeStructure}
                       </dd>
                     </div>
                     <div>
                       <dt className="text-[#64748B]">Stipend Status</dt>
-                      <dd className="mt-1 font-medium text-[#060B18]">
+                      <dd className="mt-1 font-medium text-[#061129]">
                         {cohort.stipendStatus}
                       </dd>
                     </div>
@@ -242,21 +242,21 @@ export function InternshipsPage() {
           </div>
         )}
 
-        <div className="mt-10 border border-[#E2DFD7] bg-[#F7F5EF] p-6 md:p-8">
-          <p className="font-mono text-xs text-[#0891B2]">
+        <div className="mt-10 border border-[#E5DFD0] bg-[#FAF8F2] p-6 md:p-8">
+          <p className="font-mono text-xs text-[#1D4F91]">
             Weekly Session Curriculum · Friday & Sunday · 7:00 PM – 9:00 PM
             Asia/Kolkata
           </p>
-          <h3 className="mt-2 font-editorial text-xl font-medium text-[#060B18]">
+          <h3 className="mt-2 font-editorial text-xl font-medium text-[#061129]">
             Core Research Activities & Mentor Progress Reviews
           </h3>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-sm text-[#334155]">
             {INTERNSHIP_ACTIVITIES.map((activity) => (
               <div
                 key={activity}
-                className="flex items-start gap-2 border border-[#E2DFD7] bg-white px-4 py-3 text-xs font-medium text-[#060B18]"
+                className="flex items-start gap-2 border border-[#E5DFD0] bg-white px-4 py-3 text-xs font-medium text-[#061129]"
               >
-                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0891B2]" />
+                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1D4F91]" />
                 <span>{activity}</span>
               </div>
             ))}
@@ -265,7 +265,7 @@ export function InternshipsPage() {
       </section>
 
       {/* Structured Enrollment Workflow */}
-      <section className="border-y border-[#E2DFD7] bg-[#F3F0E8] py-16">
+      <section className="border-y border-[#E5DFD0] bg-[#F3EFE6] py-16">
         <div className="mx-auto max-w-[1280px] px-6">
           <SectionHeading
             kicker="Enrollment Workflow"
@@ -275,12 +275,12 @@ export function InternshipsPage() {
             {ENROLLMENT_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="border border-[#E2DFD7] bg-white p-6"
+                className="border border-[#E5DFD0] bg-white p-6"
               >
-                <span className="font-mono text-xs text-[#0891B2]">
+                <span className="font-mono text-xs text-[#1D4F91]">
                   {item.step}
                 </span>
-                <h3 className="mt-2 font-editorial text-lg font-medium text-[#060B18]">
+                <h3 className="mt-2 font-editorial text-lg font-medium text-[#061129]">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#475569]">
@@ -333,10 +333,10 @@ export function InternshipsPage() {
               return (
                 <article
                   key={track.id}
-                  className="grid gap-6 border border-[#E2DFD7] bg-white p-6 lg:grid-cols-12"
+                  className="grid gap-6 border border-[#E5DFD0] bg-white p-6 lg:grid-cols-12"
                 >
                   <div className="lg:col-span-7">
-                    <p className="font-mono text-xs text-[#0891B2]">
+                    <p className="font-mono text-xs text-[#1D4F91]">
                       {track.domain} ·{' '}
                       {track.isFounderProject
                         ? 'Founder Track'
@@ -345,35 +345,35 @@ export function InternshipsPage() {
                           : 'Verified Cohort'}{' '}
                       · {track.applicationStatus}
                     </p>
-                    <h3 className="mt-2 font-editorial text-xl font-medium text-[#060B18]">
+                    <h3 className="mt-2 font-editorial text-xl font-medium text-[#061129]">
                       {track.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#475569]">
                       {track.abstract}
                     </p>
                     <div className="mt-4 flex items-start gap-2 text-xs text-[#334155]">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0891B2]" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1D4F91]" />
                       <span>
                         <strong>Eligibility:</strong> {track.eligibility}
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex flex-col justify-between gap-5 border-t border-[#ECE9E1] pt-5 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
+                  <div className="flex flex-col justify-between gap-5 border-t border-[#ECE7DA] pt-5 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
                     <StageProgressBar stage={track.stage} />
 
                     <dl className="grid grid-cols-2 gap-4 text-xs">
                       <div>
                         <dt className="text-[#64748B]">Track Duration</dt>
-                        <dd className="mt-1 flex items-center gap-1.5 font-mono font-medium text-[#060B18] tabular-nums">
-                          <Clock className="h-3.5 w-3.5 text-[#0891B2]" />
+                        <dd className="mt-1 flex items-center gap-1.5 font-mono font-medium text-[#061129] tabular-nums">
+                          <Clock className="h-3.5 w-3.5 text-[#1D4F91]" />
                           3 Months / 6 Months
                         </dd>
                       </div>
                       <div>
                         <dt className="text-[#64748B]">Cohort Seats</dt>
-                        <dd className="mt-1 flex items-center gap-1.5 font-mono font-medium text-[#060B18] tabular-nums">
-                          <Users className="h-3.5 w-3.5 text-[#5B4B8A]" />
+                        <dd className="mt-1 flex items-center gap-1.5 font-mono font-medium text-[#061129] tabular-nums">
+                          <Users className="h-3.5 w-3.5 text-[#9A7426]" />
                           {seats} / {track.capacity} open
                         </dd>
                       </div>

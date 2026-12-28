@@ -79,12 +79,12 @@ export function PermanentRoleSelector({
   }
 
   return (
-    <section className="mb-10 border border-[#E2DFD7] bg-white p-6 md:p-8 space-y-6">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#5B4B8A]">
+    <section className="mb-10 border border-[#E5DFD0] bg-white p-6 md:p-8 space-y-6">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#9A7426]">
           Permanent Role-Based Onboarding · No Administrator Self-Registration
         </p>
-        <h2 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h2 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Choose how you want to participate in Eerevna Labs.
         </h2>
         <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
@@ -98,22 +98,22 @@ export function PermanentRoleSelector({
           onClick={() => onSelectTab('intern')}
           className={`text-left border p-5 transition-colors cursor-pointer space-y-2.5 ${
             selectedTab === 'intern'
-              ? 'border-[#0C1427] bg-[#FAF9F6] ring-1 ring-[#0C1427]'
-              : 'border-[#E2DFD7] bg-white hover:border-[#94A3B8]'
+              ? 'border-[#0B1F4B] bg-[#FAF9F5] ring-1 ring-[#0B1F4B]'
+              : 'border-[#E5DFD0] bg-white hover:border-[#94A3B8]'
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="font-mono text-xs text-[#0891B2] flex items-center gap-1.5">
+            <span className="font-mono text-xs text-[#1D4F91] flex items-center gap-1.5">
               <GraduationCap className="h-4 w-4" />
               Option A
             </span>
             {selectedTab === 'intern' && (
-              <span className="font-mono text-[10px] bg-[#0C1427] text-[#FAF9F6] px-2 py-0.5">
+              <span className="font-mono text-[10px] bg-[#0B1F4B] text-[#FAF9F5] px-2 py-0.5">
                 Selected
               </span>
             )}
           </div>
-          <h3 className="font-editorial text-xl font-medium text-[#060B18]">
+          <h3 className="font-editorial text-xl font-medium text-[#061129]">
             Join as a Research Intern
           </h3>
           <ul className="space-y-1 text-xs text-[#475569]">
@@ -128,22 +128,22 @@ export function PermanentRoleSelector({
           onClick={() => onSelectTab('researcher')}
           className={`text-left border p-5 transition-colors cursor-pointer space-y-2.5 ${
             selectedTab === 'researcher'
-              ? 'border-[#0C1427] bg-[#FAF9F6] ring-1 ring-[#0C1427]'
-              : 'border-[#E2DFD7] bg-white hover:border-[#94A3B8]'
+              ? 'border-[#0B1F4B] bg-[#FAF9F5] ring-1 ring-[#0B1F4B]'
+              : 'border-[#E5DFD0] bg-white hover:border-[#94A3B8]'
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="font-mono text-xs text-[#5B4B8A] flex items-center gap-1.5">
+            <span className="font-mono text-xs text-[#9A7426] flex items-center gap-1.5">
               <UserCheck className="h-4 w-4" />
               Option B
             </span>
             {selectedTab === 'researcher' && (
-              <span className="font-mono text-[10px] bg-[#0C1427] text-[#FAF9F6] px-2 py-0.5">
+              <span className="font-mono text-[10px] bg-[#0B1F4B] text-[#FAF9F5] px-2 py-0.5">
                 Selected
               </span>
             )}
           </div>
-          <h3 className="font-editorial text-xl font-medium text-[#060B18]">
+          <h3 className="font-editorial text-xl font-medium text-[#061129]">
             Join as a Researcher
           </h3>
           <ul className="space-y-1 text-xs text-[#475569]">
@@ -155,13 +155,13 @@ export function PermanentRoleSelector({
       </div>
 
       {profile && !isRoleLocked && (
-        <div className="border-t border-[#E2DFD7] pt-5 space-y-4">
+        <div className="border-t border-[#E5DFD0] pt-5 space-y-4">
           <label className="flex items-start gap-2.5 text-xs text-[#334155] cursor-pointer">
             <input
               type="checkbox"
               checked={permanentAck}
               onChange={(e) => setPermanentAck(e.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-[#0C1427]"
+              className="mt-0.5 h-4 w-4 accent-[#0B1F4B]"
             />
             <span>
               <strong>Permanent Role Acknowledgment:</strong> I understand that selecting{' '}

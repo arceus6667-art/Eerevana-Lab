@@ -155,11 +155,11 @@ export function ResearchWorkspaceView({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#5B4B8A]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#9A7426]">
           Structured Research Notebook
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Research Workspace
         </h1>
         <p className="mt-1 text-sm text-[#475569]">
@@ -170,7 +170,7 @@ export function ResearchWorkspaceView({
       </div>
 
       {/* 8 Workspace Sub-Tool Tabs */}
-      <div className="flex flex-wrap gap-1.5 border-b border-[#E2DFD7] pb-4">
+      <div className="flex flex-wrap gap-1.5 border-b border-[#E5DFD0] pb-4">
         {WORKSPACE_TABS.map((tab) => {
           const count = items.filter((i) => i.itemType === tab.type).length;
           return (
@@ -183,8 +183,8 @@ export function ResearchWorkspaceView({
               }}
               className={`border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 activeType === tab.type
-                  ? 'border-[#0C1427] bg-[#0C1427] text-[#FAF9F6]'
-                  : 'border-[#E2DFD7] bg-white text-[#475569] hover:border-[#0C1427]'
+                  ? 'border-[#0B1F4B] bg-[#0B1F4B] text-[#FAF9F5]'
+                  : 'border-[#E5DFD0] bg-white text-[#475569] hover:border-[#0B1F4B]'
               }`}
             >
               {tab.label}
@@ -196,9 +196,9 @@ export function ResearchWorkspaceView({
 
       <form
         onSubmit={(e) => void handleAdd(e)}
-        className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+        className="space-y-4 border border-[#E5DFD0] bg-white p-6"
       >
-        <p className="font-mono text-xs text-[#0891B2]">
+        <p className="font-mono text-xs text-[#1D4F91]">
           Add Entry · {currentConfig.label}
         </p>
         <div className="grid gap-4 md:grid-cols-2">
@@ -258,9 +258,9 @@ export function ResearchWorkspaceView({
           description="Use the structured form above to log your research artifacts directly to PostgreSQL."
         />
       ) : activeType === 'literature' ? (
-        <div className="overflow-x-auto border border-[#E2DFD7] bg-white">
+        <div className="overflow-x-auto border border-[#E5DFD0] bg-white">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#E2DFD7] bg-[#F7F5EF] font-mono text-[11px] text-[#475569]">
+            <thead className="border-b border-[#E5DFD0] bg-[#FAF8F2] font-mono text-[11px] text-[#475569]">
               <tr>
                 <th className="px-4 py-3">Paper & Authors</th>
                 <th className="px-4 py-3">Methodology</th>
@@ -269,13 +269,13 @@ export function ResearchWorkspaceView({
                 <th className="px-4 py-3 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#ECE9E1]">
+            <tbody className="divide-y divide-[#ECE7DA]">
               {filtered.map((item) => (
                 <tr key={item.id} className="align-top">
                   <td className="px-4 py-3">
-                    <p className="font-medium text-[#060B18]">{item.title}</p>
+                    <p className="font-medium text-[#061129]">{item.title}</p>
                     {item.metadata.authorsYear && (
-                      <p className="mt-0.5 font-mono text-[11px] text-[#5B4B8A]">
+                      <p className="mt-0.5 font-mono text-[11px] text-[#9A7426]">
                         {item.metadata.authorsYear}
                       </p>
                     )}
@@ -308,7 +308,7 @@ export function ResearchWorkspaceView({
           {filtered.map((item) => (
             <article
               key={item.id}
-              className="border border-[#E2DFD7] bg-white p-5 space-y-2.5"
+              className="border border-[#E5DFD0] bg-white p-5 space-y-2.5"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -319,7 +319,7 @@ export function ResearchWorkspaceView({
                       .map(([, v]) => ` · ${v}`)
                       .join('')}
                   </p>
-                  <h3 className="mt-1 font-editorial text-lg font-medium text-[#060B18]">
+                  <h3 className="mt-1 font-editorial text-lg font-medium text-[#061129]">
                     {item.title}
                   </h3>
                 </div>
@@ -448,12 +448,12 @@ export function ResearchIdeasView({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E2DFD7] pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DFD0] pb-4">
         <div>
-          <p className="font-mono text-xs text-[#5B4B8A]">
+          <p className="font-mono text-xs text-[#9A7426]">
             Private by Default · Timestamped Version History
           </p>
-          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
             Original Research Ideas
           </h1>
         </div>
@@ -470,10 +470,10 @@ export function ResearchIdeasView({
       </div>
 
       {/* Explicit non-legal-ownership provenance disclaimer */}
-      <div className="flex items-start gap-3 border border-[#E2DFD7] bg-[#F7F5EF] p-4 text-xs leading-relaxed text-[#334155]">
-        <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#5B4B8A]" />
+      <div className="flex items-start gap-3 border border-[#E5DFD0] bg-[#FAF8F2] p-4 text-xs leading-relaxed text-[#334155]">
+        <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#9A7426]" />
         <div>
-          <strong className="text-[#060B18]">
+          <strong className="text-[#061129]">
             Privacy & Provenance Notice:
           </strong>{' '}
           All new research ideas default to <strong>Private</strong> and are
@@ -489,9 +489,9 @@ export function ResearchIdeasView({
       {formOpen && (
         <form
           onSubmit={(e) => void handleSave(e)}
-          className="space-y-4 border border-[#0C1427] bg-white p-6"
+          className="space-y-4 border border-[#0B1F4B] bg-white p-6"
         >
-          <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+          <h2 className="font-editorial text-xl font-medium text-[#061129]">
             {form.id
               ? 'Update Research Idea (Creates New Version)'
               : 'Submit Original Research Idea'}
@@ -644,11 +644,11 @@ export function ResearchIdeasView({
           {ideas.map((idea) => (
             <article
               key={idea.id}
-              className="border border-[#E2DFD7] bg-white p-6 space-y-4"
+              className="border border-[#E5DFD0] bg-white p-6 space-y-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <p className="flex items-center gap-2 font-mono text-xs text-[#5B4B8A]">
+                  <p className="flex items-center gap-2 font-mono text-xs text-[#9A7426]">
                     {idea.visibility === 'Private' && (
                       <Lock className="h-3.5 w-3.5" />
                     )}
@@ -659,7 +659,7 @@ export function ResearchIdeasView({
                     · Version {idea.versionNumber} · Updated{' '}
                     {new Date(idea.updatedAt).toLocaleString()}
                   </p>
-                  <h2 className="mt-1 font-editorial text-xl font-medium text-[#060B18]">
+                  <h2 className="mt-1 font-editorial text-xl font-medium text-[#061129]">
                     {idea.title}
                   </h2>
                 </div>
@@ -676,7 +676,7 @@ export function ResearchIdeasView({
                 {idea.abstract}
               </p>
 
-              <div className="grid gap-4 border-t border-[#ECE9E1] pt-4 text-xs md:grid-cols-2">
+              <div className="grid gap-4 border-t border-[#ECE7DA] pt-4 text-xs md:grid-cols-2">
                 <div>
                   <p className="font-mono text-[#64748B]">Research Problem</p>
                   <p className="mt-1 text-[#334155]">{idea.researchProblem}</p>
@@ -696,7 +696,7 @@ export function ResearchIdeasView({
               </div>
 
               {(idea.referencesText || idea.collaborationPreferences) && (
-                <div className="grid gap-4 border-t border-[#ECE9E1] pt-3 text-xs md:grid-cols-2">
+                <div className="grid gap-4 border-t border-[#ECE7DA] pt-3 text-xs md:grid-cols-2">
                   {idea.referencesText && (
                     <div>
                       <p className="font-mono text-[#64748B]">References</p>
@@ -716,7 +716,7 @@ export function ResearchIdeasView({
                 </div>
               )}
 
-              <div className="border-t border-[#ECE9E1] pt-3">
+              <div className="border-t border-[#ECE7DA] pt-3">
                 <button
                   type="button"
                   onClick={() =>
@@ -724,7 +724,7 @@ export function ResearchIdeasView({
                       expandedHistoryId === idea.id ? null : idea.id,
                     )
                   }
-                  className="inline-flex items-center gap-1.5 font-mono text-xs text-[#0891B2] hover:text-[#060B18] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs text-[#1D4F91] hover:text-[#061129] cursor-pointer"
                 >
                   <History className="h-3.5 w-3.5" />
                   {expandedHistoryId === idea.id ? 'Hide' : 'Show'} Timestamped
@@ -734,7 +734,7 @@ export function ResearchIdeasView({
                   <div className="mt-3 space-y-2 border-l border-[#CBD5E1] pl-4 text-xs">
                     {idea.versionHistory.map((v) => (
                       <div key={v.version}>
-                        <p className="font-mono text-[#060B18]">
+                        <p className="font-mono text-[#061129]">
                           v{v.version} · {new Date(v.recordedAt).toUTCString()}
                         </p>
                         <p className="text-[#475569]">

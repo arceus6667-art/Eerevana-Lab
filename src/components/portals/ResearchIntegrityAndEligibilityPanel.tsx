@@ -117,13 +117,13 @@ export function ResearchIntegrityAndEligibilityPanel({
     <div className="space-y-8">
       {/* 1. Completion Eligibility Report (Never auto-issues credentials!) */}
       {showEligibility && eligibility && (
-        <section className="border border-[#E2DFD7] bg-white p-6 space-y-4">
+        <section className="border border-[#E5DFD0] bg-white p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="font-mono text-xs text-[#0891B2]">
+              <p className="font-mono text-xs text-[#1D4F91]">
                 Deterministic Programme Evaluation · Asia/Kolkata Cohort Rules
               </p>
-              <h3 className="mt-1 font-editorial text-xl font-medium text-[#060B18]">
+              <h3 className="mt-1 font-editorial text-xl font-medium text-[#061129]">
                 Internship Completion Eligibility Check
               </h3>
             </div>
@@ -141,27 +141,27 @@ export function ResearchIntegrityAndEligibilityPanel({
           </div>
 
           <div className="grid gap-3 sm:grid-cols-4 text-xs">
-            <div className="border border-[#E2DFD7] bg-[#FAF9F6] p-3">
+            <div className="border border-[#E5DFD0] bg-[#FAF9F5] p-3">
               <p className="font-mono text-[#64748B]">Attendance</p>
-              <p className="mt-1 font-editorial text-lg text-[#060B18] tabular-nums">
+              <p className="mt-1 font-editorial text-lg text-[#061129] tabular-nums">
                 {eligibility.attendancePct}% / {eligibility.requiredAttendancePct}%
               </p>
             </div>
-            <div className="border border-[#E2DFD7] bg-[#FAF9F6] p-3">
+            <div className="border border-[#E5DFD0] bg-[#FAF9F5] p-3">
               <p className="font-mono text-[#64748B]">Approved Tasks</p>
-              <p className="mt-1 font-editorial text-lg text-[#060B18] tabular-nums">
+              <p className="mt-1 font-editorial text-lg text-[#061129] tabular-nums">
                 {eligibility.approvedTasksCount} / {eligibility.requiredApprovedTasks}
               </p>
             </div>
-            <div className="border border-[#E2DFD7] bg-[#FAF9F6] p-3">
+            <div className="border border-[#E5DFD0] bg-[#FAF9F5] p-3">
               <p className="font-mono text-[#64748B]">CRediT Record</p>
-              <p className="mt-1 font-mono text-sm text-[#060B18]">
+              <p className="mt-1 font-mono text-sm text-[#061129]">
                 {eligibility.hasCreditContribution ? 'Acknowledged' : 'Pending'}
               </p>
             </div>
-            <div className="border border-[#E2DFD7] bg-[#FAF9F6] p-3">
+            <div className="border border-[#E5DFD0] bg-[#FAF9F5] p-3">
               <p className="font-mono text-[#64748B]">Integrity Standing</p>
-              <p className="mt-1 font-mono text-sm text-[#060B18]">
+              <p className="mt-1 font-mono text-sm text-[#061129]">
                 {eligibility.integrityCompliant ? 'Clear' : 'Review Required'}
               </p>
             </div>
@@ -175,28 +175,28 @@ export function ResearchIntegrityAndEligibilityPanel({
             </ul>
           )}
 
-          <p className="text-xs text-[#475569] border-t border-[#ECE9E1] pt-3">
+          <p className="text-xs text-[#475569] border-t border-[#ECE7DA] pt-3">
             <strong>Policy Notice:</strong> {eligibility.policyNotice}
           </p>
         </section>
       )}
 
       {/* 2. Programme Automation & Calendar Export */}
-      <section className="border border-[#E2DFD7] bg-white p-6 space-y-4">
+      <section className="border border-[#E5DFD0] bg-white p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="font-mono text-xs text-[#5B4B8A]">
+            <p className="font-mono text-xs text-[#9A7426]">
               Programme Automation · Friday &amp; Sunday 7:00–9:00 PM Asia/Kolkata
             </p>
-            <h3 className="mt-1 font-editorial text-xl font-medium text-[#060B18] flex items-center gap-2">
-              <Calendar className="h-4 w-4 text-[#0891B2]" />
+            <h3 className="mt-1 font-editorial text-xl font-medium text-[#061129] flex items-center gap-2">
+              <Calendar className="h-4 w-4 text-[#1D4F91]" />
               Deadlines, Reminders &amp; Calendar Export
             </h3>
           </div>
           <a
             href="/api/calendar/export.ics"
             download="eerevna-labs-sessions-ist.ics"
-            className="inline-flex items-center gap-2 border border-[#0C1427] bg-[#0C1427] px-4 py-2 text-xs font-medium text-[#FAF9F6] hover:bg-[#14203B]"
+            className="inline-flex items-center gap-2 border border-[#0B1F4B] bg-[#0B1F4B] px-4 py-2 text-xs font-medium text-[#FAF9F5] hover:bg-[#132E6B]"
           >
             <Download className="h-3.5 w-3.5" />
             Export Sessions (.ics · IST)
@@ -205,8 +205,8 @@ export function ResearchIntegrityAndEligibilityPanel({
 
         {reminders && (
           <div className="grid gap-4 md:grid-cols-2 text-xs">
-            <div className="border border-[#E2DFD7] bg-[#FAF9F6] p-4 space-y-2">
-              <p className="font-mono text-[#060B18] font-medium">
+            <div className="border border-[#E5DFD0] bg-[#FAF9F5] p-4 space-y-2">
+              <p className="font-mono text-[#061129] font-medium">
                 Upcoming 7-Day Task Deadlines ({reminders.upcomingDeadlines.length})
               </p>
               {reminders.upcomingDeadlines.length === 0 ? (
@@ -219,8 +219,8 @@ export function ResearchIntegrityAndEligibilityPanel({
                 ))
               )}
             </div>
-            <div className="border border-[#E2DFD7] bg-[#FAF9F6] p-4 space-y-2">
-              <p className="font-mono text-[#060B18] font-medium">
+            <div className="border border-[#E5DFD0] bg-[#FAF9F5] p-4 space-y-2">
+              <p className="font-mono text-[#061129] font-medium">
                 Next Live IST Sessions ({reminders.upcomingSessions.length})
               </p>
               {reminders.upcomingSessions.length === 0 ? (
@@ -238,13 +238,13 @@ export function ResearchIntegrityAndEligibilityPanel({
       </section>
 
       {/* 3. Research Integrity, Ethics Declarations, Plagiarism & Misconduct */}
-      <section className="border border-[#E2DFD7] bg-white p-6 space-y-5">
+      <section className="border border-[#E5DFD0] bg-white p-6 space-y-5">
         <div>
-          <p className="font-mono text-xs text-[#5B4B8A]">
+          <p className="font-mono text-xs text-[#9A7426]">
             Ethics Declarations · Confidentiality · Authorship · COI · Plagiarism · Misconduct
           </p>
-          <h3 className="mt-1 font-editorial text-xl font-medium text-[#060B18] flex items-center gap-2">
-            <Scale className="h-4 w-4 text-[#5B4B8A]" />
+          <h3 className="mt-1 font-editorial text-xl font-medium text-[#061129] flex items-center gap-2">
+            <Scale className="h-4 w-4 text-[#9A7426]" />
             Research Integrity &amp; Ethics Compliance Ledger
           </h3>
         </div>
@@ -356,11 +356,11 @@ export function ResearchIntegrityAndEligibilityPanel({
         </form>
 
         {records.length > 0 && (
-          <div className="divide-y divide-[#ECE9E1] border-t border-[#ECE9E1] pt-3 space-y-2">
+          <div className="divide-y divide-[#ECE7DA] border-t border-[#ECE7DA] pt-3 space-y-2">
             {records.map((rec) => (
               <div key={rec.id} className="pt-3 text-xs space-y-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-[#5B4B8A]">
+                  <span className="font-mono text-[#9A7426]">
                     {rec.recordType} · Status: {rec.status}
                     {rec.plagiarismSimilarityPct !== null
                       ? ` · Similarity: ${rec.plagiarismSimilarityPct}%`
@@ -370,7 +370,7 @@ export function ResearchIntegrityAndEligibilityPanel({
                     {new Date(rec.createdAt).toLocaleDateString()}
                   </span>
                 </div>
-                <p className="font-medium text-[#060B18]">{rec.title}</p>
+                <p className="font-medium text-[#061129]">{rec.title}</p>
                 <p className="text-[#475569]">{rec.declarationText}</p>
               </div>
             ))}
@@ -380,13 +380,13 @@ export function ResearchIntegrityAndEligibilityPanel({
 
       {/* 4. Truthful Platform Integrations Status */}
       {integrations.length > 0 && (
-        <section className="border border-[#E2DFD7] bg-white p-6 space-y-4">
+        <section className="border border-[#E5DFD0] bg-white p-6 space-y-4">
           <div>
-            <p className="font-mono text-xs text-[#0891B2]">
+            <p className="font-mono text-xs text-[#1D4F91]">
               Zero Simulated External Operations · Live Environment Verification
             </p>
-            <h3 className="mt-1 font-editorial text-xl font-medium text-[#060B18] flex items-center gap-2">
-              <Wrench className="h-4 w-4 text-[#0891B2]" />
+            <h3 className="mt-1 font-editorial text-xl font-medium text-[#061129] flex items-center gap-2">
+              <Wrench className="h-4 w-4 text-[#1D4F91]" />
               External Integrations Status
             </h3>
           </div>
@@ -394,11 +394,11 @@ export function ResearchIntegrityAndEligibilityPanel({
             {integrations.map((item) => (
               <div
                 key={item.key}
-                className="border border-[#E2DFD7] bg-[#FAF9F6] p-4 space-y-1.5 text-xs"
+                className="border border-[#E5DFD0] bg-[#FAF9F5] p-4 space-y-1.5 text-xs"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <p className="font-medium text-[#060B18] flex items-center gap-1.5">
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#0891B2]" />
+                  <p className="font-medium text-[#061129] flex items-center gap-1.5">
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#1D4F91]" />
                     {item.name}
                   </p>
                   <span

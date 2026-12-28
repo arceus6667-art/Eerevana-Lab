@@ -117,11 +117,11 @@ export function MentorshipTasksPanel({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#5B4B8A]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#9A7426]">
           Structured Task Assignment, Rubric Evaluation & Milestone Approvals
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Mentee Tasks, Contributions & Shared Ideas
         </h1>
       </div>
@@ -129,9 +129,9 @@ export function MentorshipTasksPanel({
       {/* Assign Task Form */}
       <form
         onSubmit={(e) => void handleAssignTask(e)}
-        className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+        className="space-y-4 border border-[#E5DFD0] bg-white p-6"
       >
-        <p className="font-mono text-xs text-[#0891B2]">Assign New Research Task</p>
+        <p className="font-mono text-xs text-[#1D4F91]">Assign New Research Task</p>
         <div className="grid gap-4 md:grid-cols-2">
           <div>
             <Label htmlFor="mt-intern">Recipient Intern</Label>
@@ -238,7 +238,7 @@ export function MentorshipTasksPanel({
 
       {/* Active Tasks Review Queue */}
       <div className="space-y-4">
-        <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+        <h2 className="font-editorial text-xl font-medium text-[#061129]">
           Assigned & Submitted Tasks ({tasks.length})
         </h2>
         {tasks.length === 0 ? (
@@ -263,7 +263,7 @@ export function MentorshipTasksPanel({
 
       {/* Contributions Approval Queue */}
       <div className="space-y-4">
-        <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+        <h2 className="font-editorial text-xl font-medium text-[#061129]">
           Intern Contributions & Milestones ({contributions.length})
         </h2>
         {contributions.length === 0 ? (
@@ -273,18 +273,18 @@ export function MentorshipTasksPanel({
             description="Logged intern contributions will appear here for mentor approval."
           />
         ) : (
-          <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+          <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
             {contributions.map((c) => (
               <div
                 key={c.id}
                 className="flex flex-wrap items-start justify-between gap-4 p-5"
               >
                 <div className="max-w-2xl space-y-1">
-                  <p className="font-mono text-xs text-[#5B4B8A]">
+                  <p className="font-mono text-xs text-[#9A7426]">
                     {c.internName || `User #${c.userId}`} · {c.contributionType} ·{' '}
                     {c.status}
                   </p>
-                  <h3 className="font-medium text-[#060B18]">{c.title}</h3>
+                  <h3 className="font-medium text-[#061129]">{c.title}</h3>
                   <p className="text-sm text-[#475569]">{c.description}</p>
                 </div>
                 <Button
@@ -309,7 +309,7 @@ export function MentorshipTasksPanel({
 
       {/* Shared with Mentor Research Ideas (Private ideas strictly excluded server-side) */}
       <div className="space-y-4">
-        <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+        <h2 className="font-editorial text-xl font-medium text-[#061129]">
           Research Ideas Shared by Interns ({sharedIdeas.length})
         </h2>
         {sharedIdeas.length === 0 ? (
@@ -323,13 +323,13 @@ export function MentorshipTasksPanel({
             {sharedIdeas.map((idea) => (
               <article
                 key={idea.id}
-                className="border border-[#E2DFD7] bg-white p-5 space-y-2"
+                className="border border-[#E5DFD0] bg-white p-5 space-y-2"
               >
-                <p className="font-mono text-xs text-[#0891B2]">
+                <p className="font-mono text-xs text-[#1D4F91]">
                   {idea.authorName || `Intern #${idea.userId}`} ·{' '}
                   {idea.visibility} · v{idea.versionNumber}
                 </p>
-                <h3 className="font-editorial text-lg font-medium text-[#060B18]">
+                <h3 className="font-editorial text-lg font-medium text-[#061129]">
                   {idea.title}
                 </h3>
                 <p className="text-sm text-[#334155]">{idea.abstract}</p>
@@ -380,29 +380,29 @@ function MentorTaskReviewCard({
   };
 
   return (
-    <article className="border border-[#E2DFD7] bg-white p-6 space-y-4">
+    <article className="border border-[#E5DFD0] bg-white p-6 space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="font-mono text-xs text-[#5B4B8A]">
+          <p className="font-mono text-xs text-[#9A7426]">
             Intern: {task.internName || `User #${task.internUserId}`} · Due{' '}
             {task.deadline} · Priority: {task.priority}
           </p>
-          <h3 className="mt-1 font-editorial text-xl font-medium text-[#060B18]">
+          <h3 className="mt-1 font-editorial text-xl font-medium text-[#061129]">
             {task.title}
           </h3>
         </div>
-        <span className="font-mono text-xs font-medium text-[#0891B2]">
+        <span className="font-mono text-xs font-medium text-[#1D4F91]">
           {task.status}
         </span>
       </div>
 
       {task.submissionLink && (
-        <div className="border border-[#ECE9E1] bg-[#FAF9F6] p-3 text-xs space-y-1">
+        <div className="border border-[#ECE7DA] bg-[#FAF9F5] p-3 text-xs space-y-1">
           <a
             href={task.submissionLink}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 font-medium text-[#0891B2] underline"
+            className="inline-flex items-center gap-1.5 font-medium text-[#1D4F91] underline"
           >
             Inspect Latest Intern Submission (v{task.versionHistory.length || 1})
             <ExternalLink className="h-3.5 w-3.5" />
@@ -414,7 +414,7 @@ function MentorTaskReviewCard({
       )}
 
       {rubric.length > 0 && (
-        <div className="space-y-2 border-t border-[#ECE9E1] pt-3">
+        <div className="space-y-2 border-t border-[#ECE7DA] pt-3">
           <p className="font-mono text-xs text-[#64748B]">
             Evaluation Rubric Scoring
           </p>
@@ -422,9 +422,9 @@ function MentorTaskReviewCard({
             {rubric.map((r, idx) => (
               <div
                 key={idx}
-                className="flex items-center justify-between gap-2 border border-[#ECE9E1] p-2.5 text-xs"
+                className="flex items-center justify-between gap-2 border border-[#ECE7DA] p-2.5 text-xs"
               >
-                <span className="font-medium text-[#060B18]">{r.criterion}</span>
+                <span className="font-medium text-[#061129]">{r.criterion}</span>
                 <div className="flex items-center gap-1.5">
                   <Input
                     type="number"
@@ -450,7 +450,7 @@ function MentorTaskReviewCard({
         </div>
       )}
 
-      <div className="grid gap-3 border-t border-[#ECE9E1] pt-4 md:grid-cols-12">
+      <div className="grid gap-3 border-t border-[#ECE7DA] pt-4 md:grid-cols-12">
         <div className="md:col-span-3">
           <Select
             value={status}
@@ -617,11 +617,11 @@ export function SessionsAndResourcesPanel({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#0891B2]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#1D4F91]">
           Friday & Sunday · 7:00 PM – 9:00 PM Asia/Kolkata · Two-Way Resources
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Weekly Live Sessions, Attendance & Shared Resources
         </h1>
       </div>
@@ -629,9 +629,9 @@ export function SessionsAndResourcesPanel({
       <div className="grid gap-6 lg:grid-cols-2">
         <form
           onSubmit={(e) => void handleSchedule(e)}
-          className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+          className="space-y-4 border border-[#E5DFD0] bg-white p-6"
         >
-          <div className="flex items-center gap-2 font-mono text-xs text-[#5B4B8A]">
+          <div className="flex items-center gap-2 font-mono text-xs text-[#9A7426]">
             <Video className="h-3.5 w-3.5" />
             Schedule Fri / Sun Session (7:00–9:00 PM Asia/Kolkata)
           </div>
@@ -710,7 +710,7 @@ export function SessionsAndResourcesPanel({
               type="checkbox"
               checked={individualReviewSlots}
               onChange={(e) => setIndividualReviewSlots(e.target.checked)}
-              className="h-4 w-4 accent-[#0C1427]"
+              className="h-4 w-4 accent-[#0B1F4B]"
             />
             Includes individual mentor progress review slots during this session
           </label>
@@ -723,9 +723,9 @@ export function SessionsAndResourcesPanel({
           {/* Attendance & Individual Review Logger */}
           <form
             onSubmit={(e) => void handleRecordAttendance(e)}
-            className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+            className="space-y-4 border border-[#E5DFD0] bg-white p-6"
           >
-            <p className="font-mono text-xs text-[#0891B2]">
+            <p className="font-mono text-xs text-[#1D4F91]">
               Record Attendance & Individual Progress Review Note
             </p>
             <div>
@@ -801,9 +801,9 @@ export function SessionsAndResourcesPanel({
           {/* Share Researcher -> Intern Resource */}
           <form
             onSubmit={(e) => void handleShareResource(e)}
-            className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+            className="space-y-4 border border-[#E5DFD0] bg-white p-6"
           >
-            <div className="flex items-center gap-2 font-mono text-xs text-[#5B4B8A]">
+            <div className="flex items-center gap-2 font-mono text-xs text-[#9A7426]">
               <Upload className="h-3.5 w-3.5" />
               Share Resource with Interns (Researcher to Intern)
             </div>
@@ -879,26 +879,26 @@ export function SessionsAndResourcesPanel({
       {/* Two-way resources overview */}
       {resources.length > 0 && (
         <div className="space-y-3">
-          <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+          <h2 className="font-editorial text-xl font-medium text-[#061129]">
             Recent Two-Way Shared Resources ({resources.length})
           </h2>
-          <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+          <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
             {resources.slice(0, 8).map((r) => (
               <div
                 key={r.id}
                 className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs"
               >
                 <div>
-                  <p className="font-mono text-[#0891B2]">
+                  <p className="font-mono text-[#1D4F91]">
                     {r.direction} · {r.category} · {r.uploaderName}
                   </p>
-                  <p className="mt-0.5 font-medium text-[#060B18]">{r.title}</p>
+                  <p className="mt-0.5 font-medium text-[#061129]">{r.title}</p>
                 </div>
                 <a
                   href={r.resourceUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[#0C1427] underline"
+                  className="inline-flex items-center gap-1 font-medium text-[#0B1F4B] underline"
                 >
                   Open
                   <ExternalLink className="h-3 w-3" />

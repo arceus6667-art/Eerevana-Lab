@@ -120,12 +120,12 @@ export function CommandCentreView({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E2DFD7] pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DFD0] pb-4">
         <div>
-          <p className="font-mono text-xs text-[#0891B2]">
+          <p className="font-mono text-xs text-[#1D4F91]">
             Single-Administrator Sovereign Governance · Live PostgreSQL State
           </p>
-          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
             Administrator Command Centre
           </h1>
         </div>
@@ -145,10 +145,10 @@ export function CommandCentreView({
             key={item.label}
             type="button"
             onClick={() => onNavigateTab(item.tab)}
-            className="border border-[#E2DFD7] bg-white p-5 text-left transition-colors hover:border-[#0C1427] cursor-pointer"
+            className="border border-[#E5DFD0] bg-white p-5 text-left transition-colors hover:border-[#0B1F4B] cursor-pointer"
           >
             <p className="font-mono text-[11px] text-[#64748B]">{item.label}</p>
-            <p className="mt-2 font-mono text-3xl font-medium text-[#060B18] tabular-nums">
+            <p className="mt-2 font-mono text-3xl font-medium text-[#061129] tabular-nums">
               {item.value}
             </p>
           </button>
@@ -156,11 +156,11 @@ export function CommandCentreView({
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <section className="border border-[#E2DFD7] bg-white p-6 lg:col-span-5 space-y-4">
-          <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+        <section className="border border-[#E5DFD0] bg-white p-6 lg:col-span-5 space-y-4">
+          <h2 className="font-editorial text-lg font-medium text-[#061129]">
             Action Queues Requiring Review
           </h2>
-          <div className="divide-y divide-[#ECE9E1]">
+          <div className="divide-y divide-[#ECE7DA]">
             {pendingQueues.map((q) => (
               <div
                 key={q.label}
@@ -170,7 +170,7 @@ export function CommandCentreView({
                 <button
                   type="button"
                   onClick={() => onNavigateTab(q.tab)}
-                  className="font-mono text-xs font-medium text-[#0891B2] hover:underline cursor-pointer"
+                  className="font-mono text-xs font-medium text-[#1D4F91] hover:underline cursor-pointer"
                 >
                   {q.count} pending →
                 </button>
@@ -179,15 +179,15 @@ export function CommandCentreView({
           </div>
         </section>
 
-        <section className="border border-[#E2DFD7] bg-white p-6 lg:col-span-7 space-y-4">
+        <section className="border border-[#E5DFD0] bg-white p-6 lg:col-span-7 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+            <h2 className="font-editorial text-lg font-medium text-[#061129]">
               Recent Hash-Chained Audit Trail
             </h2>
             <button
               type="button"
               onClick={() => onNavigateTab('security-audit')}
-              className="font-mono text-xs text-[#0891B2] hover:underline cursor-pointer"
+              className="font-mono text-xs text-[#1D4F91] hover:underline cursor-pointer"
             >
               Open Full Audit Log →
             </button>
@@ -198,7 +198,7 @@ export function CommandCentreView({
               privileged governance action.
             </p>
           ) : (
-            <div className="divide-y divide-[#ECE9E1] text-xs">
+            <div className="divide-y divide-[#ECE7DA] text-xs">
               {recentAudit.slice(0, 8).map((log) => (
                 <div
                   key={log.id}
@@ -211,7 +211,7 @@ export function CommandCentreView({
                           ? 'text-[#B91C1C]'
                           : log.severity === 'warning'
                             ? 'text-[#B45309]'
-                            : 'text-[#0891B2]'
+                            : 'text-[#1D4F91]'
                       }`}
                     >
                       [{log.severity}] {log.action}
@@ -289,14 +289,14 @@ export function UserDirectoryAdminView({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E2DFD7] pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DFD0] pb-4">
         <div>
-          <p className="font-mono text-xs text-[#5B4B8A]">
+          <p className="font-mono text-xs text-[#9A7426]">
             {mode === 'intern'
               ? 'Intern Roster & Account Governance'
               : 'Researcher Accounts & Institutional Affiliation Verification'}
           </p>
-          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
             {mode === 'intern' ? 'Intern Management' : 'Researcher Management'}
           </h1>
         </div>
@@ -315,22 +315,22 @@ export function UserDirectoryAdminView({
         queue &&
         queue.researcherVerifications.length > 0 && (
           <div className="space-y-3 border border-[#DDD6FE] bg-[#FAF8FF] p-5">
-            <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+            <h2 className="font-editorial text-lg font-medium text-[#061129]">
               Pending Researcher Identity &amp; Affiliation Queue (
               {queue.researcherVerifications.length})
             </h2>
             {queue.researcherVerifications.map((r) => (
               <div
                 key={r.id}
-                className="border border-[#E2DFD7] bg-white p-4 space-y-2 text-xs"
+                className="border border-[#E5DFD0] bg-white p-4 space-y-2 text-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="font-mono text-[#5B4B8A]">
+                    <p className="font-mono text-[#9A7426]">
                       {r.researcherCategory || 'Researcher'} ·{' '}
                       {r.organizationName || 'Independent Researcher'}
                     </p>
-                    <p className="font-medium text-sm text-[#060B18]">
+                    <p className="font-medium text-sm text-[#061129]">
                       {r.fullName} ({r.email})
                     </p>
                   </div>
@@ -340,7 +340,7 @@ export function UserDirectoryAdminView({
                         href={r.cvUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-[#0891B2] underline"
+                        className="inline-flex items-center gap-1 text-[#1D4F91] underline"
                       >
                         CV <ExternalLink className="h-3 w-3" />
                       </a>
@@ -350,7 +350,7 @@ export function UserDirectoryAdminView({
                         href={r.affiliationProofUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-[#0891B2] underline"
+                        className="inline-flex items-center gap-1 text-[#1D4F91] underline"
                       >
                         Affiliation Proof <ExternalLink className="h-3 w-3" />
                       </a>
@@ -394,9 +394,9 @@ export function UserDirectoryAdminView({
           description="Registered accounts appear here once users sign in or complete registration."
         />
       ) : (
-        <div className="overflow-x-auto border border-[#E2DFD7] bg-white">
+        <div className="overflow-x-auto border border-[#E5DFD0] bg-white">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#E2DFD7] bg-[#F7F5EF] font-mono text-[#475569]">
+            <thead className="border-b border-[#E5DFD0] bg-[#FAF8F2] font-mono text-[#475569]">
               <tr>
                 <th className="px-4 py-3">Account</th>
                 <th className="px-4 py-3">Portal Role</th>
@@ -404,16 +404,16 @@ export function UserDirectoryAdminView({
                 <th className="px-4 py-3">Verification / Consent</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#ECE9E1]">
+            <tbody className="divide-y divide-[#ECE7DA]">
               {filtered.map((u) => (
                 <tr key={u.id}>
                   <td className="px-4 py-3">
-                    <p className="font-medium text-sm text-[#060B18]">
+                    <p className="font-medium text-sm text-[#061129]">
                       {u.fullName}
                     </p>
                     <p className="font-mono text-[#64748B]">{u.email}</p>
                     {u.organizationName && (
-                      <p className="text-[#5B4B8A]">{u.organizationName}</p>
+                      <p className="text-[#9A7426]">{u.organizationName}</p>
                     )}
                     {u.deletionRequestedAt && (
                       <p className="mt-1 font-mono text-[#B91C1C]">
@@ -530,12 +530,12 @@ export function ApplicationsAdminView({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E2DFD7] pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DFD0] pb-4">
         <div>
-          <p className="font-mono text-xs text-[#0891B2]">
+          <p className="font-mono text-xs text-[#1D4F91]">
             Transaction-Safe Seat Capacity &amp; Cohort Enrollment
           </p>
-          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
             Internship Applications ({applications.length})
           </h1>
         </div>
@@ -564,15 +564,15 @@ export function ApplicationsAdminView({
           {filtered.map((app) => (
             <article
               key={app.id}
-              className="border border-[#E2DFD7] bg-white p-5 space-y-3 text-xs"
+              className="border border-[#E5DFD0] bg-white p-5 space-y-3 text-xs"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="font-mono text-[#5B4B8A]">
+                  <p className="font-mono text-[#9A7426]">
                     Status: {app.status} · {app.preferredDuration} ·{' '}
                     {app.projectTitle || 'Custom Research Idea'}
                   </p>
-                  <h3 className="mt-1 font-editorial text-lg font-medium text-[#060B18]">
+                  <h3 className="mt-1 font-editorial text-lg font-medium text-[#061129]">
                     {app.applicantName}{' '}
                     <span className="font-mono text-xs text-[#64748B]">
                       ({app.applicantEmail})
@@ -591,7 +591,7 @@ export function ApplicationsAdminView({
                 {app.statementOfInterest}
               </p>
 
-              <div className="grid gap-3 border-t border-[#ECE9E1] pt-3 md:grid-cols-12">
+              <div className="grid gap-3 border-t border-[#ECE7DA] pt-3 md:grid-cols-12">
                 <div className="md:col-span-4">
                   <Select
                     value={cohortMap[app.id] ?? (app.cohortId ? String(app.cohortId) : '')}
@@ -666,11 +666,11 @@ export function HallOfExcellenceAdminView({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#0891B2]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#1D4F91]">
           Consent-First Merit Selection · Real Contribution, Task &amp; Attendance Data
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Hall of Excellence Governance
         </h1>
         <p className="mt-1 text-sm text-[#475569]">
@@ -693,11 +693,11 @@ export function HallOfExcellenceAdminView({
             return (
               <article
                 key={c.id}
-                className="border border-[#E2DFD7] bg-white p-5 space-y-4 text-xs"
+                className="border border-[#E5DFD0] bg-white p-5 space-y-4 text-xs"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
-                    <p className="font-mono text-[#5B4B8A]">
+                    <p className="font-mono text-[#9A7426]">
                       Status: {c.hallNominationStatus} · Public Consent:{' '}
                       <strong
                         className={
@@ -709,18 +709,18 @@ export function HallOfExcellenceAdminView({
                         {c.publicInternConsent ? 'GRANTED' : 'NOT CONSENTED (LOCKED)'}
                       </strong>
                     </p>
-                    <h3 className="mt-1 font-editorial text-lg font-medium text-[#060B18]">
+                    <h3 className="mt-1 font-editorial text-lg font-medium text-[#061129]">
                       {c.fullName} ({c.email})
                     </h3>
                   </div>
                   <div className="flex flex-wrap gap-3 font-mono text-[11px]">
-                    <span className="border border-[#E2DFD7] bg-[#FAF9F6] px-2.5 py-1">
+                    <span className="border border-[#E5DFD0] bg-[#FAF9F5] px-2.5 py-1">
                       Approved Tasks: {c.approvedTasks}/{c.totalTasks}
                     </span>
-                    <span className="border border-[#E2DFD7] bg-[#FAF9F6] px-2.5 py-1">
+                    <span className="border border-[#E5DFD0] bg-[#FAF9F5] px-2.5 py-1">
                       Contributions: {c.approvedContributions}
                     </span>
-                    <span className="border border-[#E2DFD7] bg-[#FAF9F6] px-2.5 py-1">
+                    <span className="border border-[#E5DFD0] bg-[#FAF9F5] px-2.5 py-1">
                       Attendance: {c.attendanceRate}% ({c.sessionsAttended} sessions)
                     </span>
                   </div>
@@ -768,7 +768,7 @@ export function HallOfExcellenceAdminView({
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 border-t border-[#ECE9E1] pt-3">
+                <div className="flex flex-wrap items-center gap-2 border-t border-[#ECE7DA] pt-3">
                   <Button
                     size="sm"
                     disabled={!c.publicInternConsent}
@@ -862,11 +862,11 @@ export function PublicationsAndCredentialsAdminView({
 
     return (
       <div className="space-y-6">
-        <div className="border-b border-[#E2DFD7] pb-4">
-          <p className="font-mono text-xs text-[#5B4B8A]">
+        <div className="border-b border-[#E5DFD0] pb-4">
+          <p className="font-mono text-xs text-[#9A7426]">
             Editorial Governance · Public, Internal &amp; Hidden Visibility Controls
           </p>
-          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
             Publications and Books ({publications.length})
           </h1>
         </div>
@@ -878,18 +878,18 @@ export function PublicationsAndCredentialsAdminView({
             description="Researcher publications, library briefs, and co-authored books appear here."
           />
         ) : (
-          <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+          <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
             {publications.map((item) => (
               <div
                 key={item.id}
                 className="flex flex-wrap items-center justify-between gap-4 p-5 text-xs"
               >
                 <div className="max-w-2xl">
-                  <p className="font-mono text-[#5B4B8A]">
+                  <p className="font-mono text-[#9A7426]">
                     {item.entryType} · {item.domain} · {item.stage} ·{' '}
                     {item.isVerified ? 'Verified' : 'Unverified'}
                   </p>
-                  <p className="mt-1 font-editorial text-base font-medium text-[#060B18]">
+                  <p className="mt-1 font-editorial text-base font-medium text-[#061129]">
                     {item.title}
                   </p>
                   <p className="mt-0.5 text-[#475569]">{item.summary}</p>
@@ -986,28 +986,28 @@ export function PublicationsAndCredentialsAdminView({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#0891B2]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#1D4F91]">
           QR Public Verification · Expiration Control · Audit History · Fresh Re-Auth for Revocation
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Verifiable Credentials Registry
         </h1>
       </div>
 
       {queue && queue.credentialRecommendations.length > 0 && (
         <div className="border border-[#DDD6FE] bg-[#FAF8FF] p-5 space-y-3">
-          <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+          <h2 className="font-editorial text-lg font-medium text-[#061129]">
             Pending Researcher Credential Recommendations (
             {queue.credentialRecommendations.length})
           </h2>
           {queue.credentialRecommendations.map((rec) => (
             <div
               key={rec.id}
-              className="flex flex-wrap items-center justify-between gap-3 border border-[#E2DFD7] bg-white p-4 text-xs"
+              className="flex flex-wrap items-center justify-between gap-3 border border-[#E5DFD0] bg-white p-4 text-xs"
             >
               <div>
-                <p className="font-mono text-[#0891B2]">
+                <p className="font-mono text-[#1D4F91]">
                   {rec.documentCategory} · {rec.internName || `#${rec.internUserId}`}
                 </p>
                 <p className="mt-1 text-[#334155]">{rec.rationale}</p>
@@ -1053,9 +1053,9 @@ export function PublicationsAndCredentialsAdminView({
       <div className="grid gap-8 lg:grid-cols-12">
         <form
           onSubmit={handleIssueCredential}
-          className="space-y-4 border border-[#E2DFD7] bg-white p-6 lg:col-span-5"
+          className="space-y-4 border border-[#E5DFD0] bg-white p-6 lg:col-span-5"
         >
-          <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+          <h2 className="font-editorial text-xl font-medium text-[#061129]">
             Issue New Credential
           </h2>
           <div>
@@ -1157,7 +1157,7 @@ export function PublicationsAndCredentialsAdminView({
         </form>
 
         <div className="space-y-4 lg:col-span-7">
-          <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+          <h2 className="font-editorial text-xl font-medium text-[#061129]">
             Issued Registry ({credentialsList.length})
           </h2>
           {credentialsList.length === 0 ? (
@@ -1167,7 +1167,7 @@ export function PublicationsAndCredentialsAdminView({
               description="Issued credentials generate a unique code, scannable QR code linked to /verify, and immutable audit history."
             />
           ) : (
-            <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+            <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
               {credentialsList.map((c) => {
                 const verifyUrl =
                   typeof window !== 'undefined'
@@ -1180,17 +1180,17 @@ export function PublicationsAndCredentialsAdminView({
                   <div key={c.id} className="p-5 space-y-3 text-xs">
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div className="flex items-start gap-4">
-                        <div className="border border-[#ECE9E1] bg-[#FAF9F6] p-1.5 shrink-0">
+                        <div className="border border-[#ECE7DA] bg-[#FAF9F5] p-1.5 shrink-0">
                           <QRCodeSVG value={verifyUrl} size={56} />
                         </div>
                         <div>
-                          <p className="font-mono font-medium text-[#0891B2]">
+                          <p className="font-mono font-medium text-[#1D4F91]">
                             {c.verificationCode} · {c.status}
                             {c.expiresAt
                               ? ` · Expires ${new Date(c.expiresAt).toLocaleDateString()}`
                               : ''}
                           </p>
-                          <p className="mt-1 text-sm font-medium text-[#060B18]">
+                          <p className="mt-1 text-sm font-medium text-[#061129]">
                             {c.holderName} — {c.credentialType}
                           </p>
                           <p className="text-[#64748B]">
@@ -1232,7 +1232,7 @@ export function PublicationsAndCredentialsAdminView({
                       </div>
                     </div>
                     {auditEvents.length > 0 && (
-                      <div className="border-t border-[#ECE9E1] pt-2 font-mono text-[11px] text-[#64748B] space-y-1">
+                      <div className="border-t border-[#ECE7DA] pt-2 font-mono text-[11px] text-[#64748B] space-y-1">
                         {auditEvents.map((ev, i) => (
                           <div key={i}>
                             • {ev.action} by {ev.actorEmail} ({new Date(ev.timestamp).toLocaleString()})
@@ -1289,11 +1289,11 @@ export function LiveSessionsAndTasksView({
     const proposals = queue?.sessionProposals ?? [];
     return (
       <div className="space-y-6">
-        <div className="border-b border-[#E2DFD7] pb-4">
-          <p className="font-mono text-xs text-[#0891B2]">
+        <div className="border-b border-[#E5DFD0] pb-4">
+          <p className="font-mono text-xs text-[#1D4F91]">
             Fixed Cohort Schedule · Fridays &amp; Sundays · 7:00 PM – 9:00 PM Asia/Kolkata
           </p>
-          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
             Live Sessions Governance
           </h1>
         </div>
@@ -1304,18 +1304,18 @@ export function LiveSessionsAndTasksView({
             description="Researcher-proposed Friday and Sunday 7:00–9:00 PM IST mentorship sessions awaiting approval appear here."
           />
         ) : (
-          <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+          <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
             {proposals.map((s) => (
               <div
                 key={s.id}
                 className="flex flex-wrap items-center justify-between gap-4 p-5 text-xs"
               >
                 <div>
-                  <p className="font-mono text-[#5B4B8A] inline-flex items-center gap-1.5">
+                  <p className="font-mono text-[#9A7426] inline-flex items-center gap-1.5">
                     <Video className="h-3.5 w-3.5" />
                     {s.sessionDay} · {s.sessionDate} · 7:00–9:00 PM {s.timezone} · Host: {s.hostName}
                   </p>
-                  <p className="mt-1 text-sm font-medium text-[#060B18]">{s.title}</p>
+                  <p className="mt-1 text-sm font-medium text-[#061129]">{s.title}</p>
                   <p className="text-[#475569]">{s.agenda}</p>
                 </div>
                 <div className="flex gap-2">
@@ -1362,8 +1362,8 @@ export function LiveSessionsAndTasksView({
   if (mode === 'tasks-attendance') {
     return (
       <div className="space-y-8">
-        <div className="border-b border-[#E2DFD7] pb-4">
-          <h1 className="font-editorial text-2xl font-medium text-[#060B18]">
+        <div className="border-b border-[#E5DFD0] pb-4">
+          <h1 className="font-editorial text-2xl font-medium text-[#061129]">
             Tasks and Attendance Oversight
           </h1>
           <p className="mt-1 text-sm text-[#475569]">
@@ -1372,15 +1372,15 @@ export function LiveSessionsAndTasksView({
         </div>
 
         <section className="space-y-3">
-          <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+          <h2 className="font-editorial text-lg font-medium text-[#061129]">
             Assigned Research Tasks ({tasksList.length})
           </h2>
           {tasksList.length === 0 ? (
             <p className="text-sm text-[#64748B]">No research tasks assigned yet.</p>
           ) : (
-            <div className="overflow-x-auto border border-[#E2DFD7] bg-white">
+            <div className="overflow-x-auto border border-[#E5DFD0] bg-white">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-[#E2DFD7] bg-[#F7F5EF] font-mono text-[#475569]">
+                <thead className="border-b border-[#E5DFD0] bg-[#FAF8F2] font-mono text-[#475569]">
                   <tr>
                     <th className="px-4 py-2.5">Task</th>
                     <th className="px-4 py-2.5">Intern</th>
@@ -1389,14 +1389,14 @@ export function LiveSessionsAndTasksView({
                     <th className="px-4 py-2.5">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#ECE9E1]">
+                <tbody className="divide-y divide-[#ECE7DA]">
                   {tasksList.map((t) => (
                     <tr key={t.id}>
-                      <td className="px-4 py-2.5 font-medium text-[#060B18]">{t.title}</td>
+                      <td className="px-4 py-2.5 font-medium text-[#061129]">{t.title}</td>
                       <td className="px-4 py-2.5">{t.internName}</td>
                       <td className="px-4 py-2.5 text-[#475569]">{t.projectTitle}</td>
                       <td className="px-4 py-2.5 font-mono">{t.dueDate}</td>
-                      <td className="px-4 py-2.5 font-mono text-[#0891B2]">{t.status}</td>
+                      <td className="px-4 py-2.5 font-mono text-[#1D4F91]">{t.status}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -1406,15 +1406,15 @@ export function LiveSessionsAndTasksView({
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+          <h2 className="font-editorial text-lg font-medium text-[#061129]">
             Session Attendance Records ({attendanceList.length})
           </h2>
           {attendanceList.length === 0 ? (
             <p className="text-sm text-[#64748B]">No attendance records logged yet.</p>
           ) : (
-            <div className="overflow-x-auto border border-[#E2DFD7] bg-white">
+            <div className="overflow-x-auto border border-[#E5DFD0] bg-white">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-[#E2DFD7] bg-[#F7F5EF] font-mono text-[#475569]">
+                <thead className="border-b border-[#E5DFD0] bg-[#FAF8F2] font-mono text-[#475569]">
                   <tr>
                     <th className="px-4 py-2.5">Intern</th>
                     <th className="px-4 py-2.5">Session</th>
@@ -1422,10 +1422,10 @@ export function LiveSessionsAndTasksView({
                     <th className="px-4 py-2.5">Progress Review Note</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#ECE9E1]">
+                <tbody className="divide-y divide-[#ECE7DA]">
                   {attendanceList.map((a) => (
                     <tr key={a.id}>
-                      <td className="px-4 py-2.5 font-medium text-[#060B18]">{a.internName}</td>
+                      <td className="px-4 py-2.5 font-medium text-[#061129]">{a.internName}</td>
                       <td className="px-4 py-2.5">{a.sessionTitle} ({a.sessionDate})</td>
                       <td className="px-4 py-2.5 font-mono text-[#15803D]">{a.attendanceStatus}</td>
                       <td className="px-4 py-2.5 text-[#475569]">{a.individualProgressNote || '—'}</td>
@@ -1442,8 +1442,8 @@ export function LiveSessionsAndTasksView({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <h1 className="font-editorial text-2xl font-medium text-[#060B18]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <h1 className="font-editorial text-2xl font-medium text-[#061129]">
           Research Ideas Governance ({ideasList.length})
         </h1>
         <p className="mt-1 text-sm text-[#475569]">
@@ -1457,15 +1457,15 @@ export function LiveSessionsAndTasksView({
           description="Intern proposals submitted via the Intern Portal appear here."
         />
       ) : (
-        <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+        <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
           {ideasList.map((idea) => (
             <div key={idea.id} className="flex flex-wrap items-center justify-between gap-4 p-5 text-xs">
               <div className="max-w-2xl">
-                <p className="font-mono text-[#5B4B8A]">
+                <p className="font-mono text-[#9A7426]">
                   {idea.authorName || 'Intern'} · Visibility: {idea.visibility} ·{' '}
                   {idea.adminDiscoveryApproved ? 'Discovery Approved' : 'Internal Only'}
                 </p>
-                <p className="mt-1 text-sm font-medium text-[#060B18]">{idea.title}</p>
+                <p className="mt-1 text-sm font-medium text-[#061129]">{idea.title}</p>
                 <p className="mt-1 text-[#475569]">{idea.researchProblem}</p>
               </div>
               <div className="flex flex-wrap gap-2">

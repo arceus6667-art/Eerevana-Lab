@@ -173,12 +173,12 @@ export function PrivacyAndProtectedVaultPanel() {
   };
 
   return (
-    <div className="space-y-8 border-t border-[#E2DFD7] pt-8">
+    <div className="space-y-8 border-t border-[#E5DFD0] pt-8">
       <div>
-        <p className="font-mono text-xs text-[#0891B2]">
+        <p className="font-mono text-xs text-[#1D4F91]">
           Data Rights · Protected Document Vault · Governance Escalation
         </p>
-        <h2 className="mt-1 font-editorial text-xl font-medium text-[#060B18]">
+        <h2 className="mt-1 font-editorial text-xl font-medium text-[#061129]">
           Privacy Controls, Data Export &amp; Protected Documents
         </h2>
       </div>
@@ -198,11 +198,11 @@ export function PrivacyAndProtectedVaultPanel() {
       )}
 
       {/* Protected File Upload & Signed Download Vault */}
-      <section className="border border-[#E2DFD7] bg-white p-6 space-y-4">
+      <section className="border border-[#E5DFD0] bg-white p-6 space-y-4">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h3 className="font-editorial text-lg font-medium text-[#060B18] flex items-center gap-2">
-              <Lock className="h-4 w-4 text-[#0891B2]" />
+            <h3 className="font-editorial text-lg font-medium text-[#061129] flex items-center gap-2">
+              <Lock className="h-4 w-4 text-[#1D4F91]" />
               Protected Document Storage (Signed 120s Downloads)
             </h3>
             <p className="mt-1 text-xs text-[#475569]">
@@ -224,7 +224,7 @@ export function PrivacyAndProtectedVaultPanel() {
               <option value="Portfolio">Portfolio / Reference</option>
             </Select>
           </div>
-          <label className="inline-flex items-center gap-2 border border-[#0C1427] bg-[#0C1427] px-4 py-2 text-xs font-medium text-[#FAF9F6] cursor-pointer hover:bg-[#14203B]">
+          <label className="inline-flex items-center gap-2 border border-[#0B1F4B] bg-[#0B1F4B] px-4 py-2 text-xs font-medium text-[#FAF9F5] cursor-pointer hover:bg-[#132E6B]">
             <FileUp className="h-3.5 w-3.5" />
             {uploading ? 'Uploading…' : 'Upload Protected File'}
             <input
@@ -238,14 +238,14 @@ export function PrivacyAndProtectedVaultPanel() {
         </div>
 
         {docs.length > 0 && (
-          <div className="divide-y divide-[#ECE9E1] border-t border-[#ECE9E1] pt-2">
+          <div className="divide-y divide-[#ECE7DA] border-t border-[#ECE7DA] pt-2">
             {docs.map((d) => (
               <div
                 key={d.id}
                 className="flex flex-wrap items-center justify-between gap-3 py-2.5 text-xs"
               >
                 <div>
-                  <p className="font-medium text-[#060B18]">{d.originalName}</p>
+                  <p className="font-medium text-[#061129]">{d.originalName}</p>
                   <p className="font-mono text-[#64748B]">
                     {d.confidentialityLevel} · {(d.sizeBytes / 1024).toFixed(1)} KB ·{' '}
                     {new Date(d.uploadedAt).toLocaleDateString()}
@@ -267,9 +267,9 @@ export function PrivacyAndProtectedVaultPanel() {
 
       {/* Personal Data Export & Account Deletion */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="border border-[#E2DFD7] bg-white p-6 space-y-4">
-          <h3 className="font-editorial text-lg font-medium text-[#060B18] flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-[#0891B2]" />
+        <section className="border border-[#E5DFD0] bg-white p-6 space-y-4">
+          <h3 className="font-editorial text-lg font-medium text-[#061129] flex items-center gap-2">
+            <ShieldCheck className="h-4 w-4 text-[#1D4F91]" />
             Export My Personal Data
           </h3>
           <p className="text-xs leading-relaxed text-[#475569]">
@@ -290,7 +290,7 @@ export function PrivacyAndProtectedVaultPanel() {
           onSubmit={handleDeletionRequest}
           className="border border-[#FECACA] bg-white p-6 space-y-3"
         >
-          <h3 className="font-editorial text-lg font-medium text-[#060B18] flex items-center gap-2">
+          <h3 className="font-editorial text-lg font-medium text-[#061129] flex items-center gap-2">
             <AlertTriangle className="h-4 w-4 text-[#B91C1C]" />
             Request Account Deletion
           </h3>
@@ -312,9 +312,9 @@ export function PrivacyAndProtectedVaultPanel() {
       {/* Formal Governance Complaint / Ethics Escalation */}
       <form
         onSubmit={handleFormalComplaint}
-        className="border border-[#E2DFD7] bg-white p-6 space-y-4"
+        className="border border-[#E5DFD0] bg-white p-6 space-y-4"
       >
-        <h3 className="font-editorial text-lg font-medium text-[#060B18]">
+        <h3 className="font-editorial text-lg font-medium text-[#061129]">
           File Formal Governance Complaint or Ethics Escalation
         </h3>
         <div className="grid gap-4 sm:grid-cols-2">

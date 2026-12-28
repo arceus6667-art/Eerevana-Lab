@@ -93,13 +93,13 @@ export function ExploreResearchPage() {
 
   return (
     <PublicLayout>
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#070B19] py-16 text-[#F8FAFC]">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#061129] py-16 text-[#F8FAFC]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-cyan-400/15 blur-3xl"
+          className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-[#C9A24B]/18 blur-3xl"
         />
         <div className="relative mx-auto max-w-[1280px] px-6">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8]">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#DFBD69]">
             Research Discovery Catalog
           </p>
           <h1 className="mt-3 font-editorial text-3xl font-semibold tracking-tight md:text-5xl [text-wrap:balance]">
@@ -118,7 +118,7 @@ export function ExploreResearchPage() {
         <div
           role="tablist"
           aria-label="Filter projects by research domain"
-          className="flex flex-wrap items-center gap-1.5 border-b border-[#E2DFD7] pb-5"
+          className="flex flex-wrap items-center gap-1.5 border-b border-[#E5DFD0] pb-5"
         >
           {['All', ...RESEARCH_DOMAINS].map((d) => (
             <button
@@ -130,8 +130,8 @@ export function ExploreResearchPage() {
               className={cn(
                 'px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer',
                 domain === d
-                  ? 'bg-[#0C1427] text-[#FAF9F6]'
-                  : 'bg-[#F3F0E8] text-[#475569] hover:bg-[#E6E2D8] hover:text-[#060B18]',
+                  ? 'bg-[#0B1F4B] text-[#FAF9F5]'
+                  : 'bg-[#F3EFE6] text-[#475569] hover:bg-[#E6E2D8] hover:text-[#061129]',
               )}
             >
               {d}
@@ -206,7 +206,7 @@ export function ExploreResearchPage() {
             <button
               type="button"
               onClick={resetFilters}
-              className="font-medium text-[#0891B2] hover:underline cursor-pointer"
+              className="font-medium text-[#1D4F91] hover:underline cursor-pointer"
             >
               Clear active filters
             </button>

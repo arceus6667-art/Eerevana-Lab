@@ -38,9 +38,9 @@ export function AboutPage() {
   const { navigate } = useRouter();
   return (
     <PublicLayout>
-      <section className="border-b border-[#E2DFD7] bg-[#0C1427] py-16 text-[#FAF9F6] pattern-grid-dark">
+      <section className="border-b border-[#E5DFD0] bg-[#0B1F4B] py-16 text-[#FAF9F5] pattern-grid-dark">
         <div className="mx-auto max-w-[1280px] px-6">
-          <p className="font-mono text-xs text-[#38BDF8]">
+          <p className="font-mono text-xs text-[#DFBD69]">
             Institutional Mission
           </p>
           <h1 className="mt-2 max-w-3xl font-editorial text-3xl font-medium tracking-tight md:text-5xl [text-wrap:balance]">
@@ -77,11 +77,11 @@ export function AboutPage() {
             </p>
 
             <div className="grid gap-5 pt-4 sm:grid-cols-2">
-              <div className="border border-[#E2DFD7] bg-white p-5">
-                <p className="font-mono text-xs text-[#5B4B8A]">
+              <div className="border border-[#E5DFD0] bg-white p-5">
+                <p className="font-mono text-xs text-[#9A7426]">
                   Editorial Honesty
                 </p>
-                <h3 className="mt-1.5 font-editorial text-lg font-medium text-[#060B18]">
+                <h3 className="mt-1.5 font-editorial text-lg font-medium text-[#061129]">
                   Zero Dummy Records
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#475569]">
@@ -90,11 +90,11 @@ export function AboutPage() {
                   placeholder vacancies or synthetic profiles.
                 </p>
               </div>
-              <div className="border border-[#E2DFD7] bg-white p-5">
-                <p className="font-mono text-xs text-[#0891B2]">
+              <div className="border border-[#E5DFD0] bg-white p-5">
+                <p className="font-mono text-xs text-[#1D4F91]">
                   Role Governance
                 </p>
-                <h3 className="mt-1.5 font-editorial text-lg font-medium text-[#060B18]">
+                <h3 className="mt-1.5 font-editorial text-lg font-medium text-[#061129]">
                   Three Dedicated Portals
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#475569]">
@@ -174,9 +174,9 @@ export function ContactPage() {
 
   return (
     <PublicLayout>
-      <section className="border-b border-[#E2DFD7] bg-[#0C1427] py-14 text-[#FAF9F6] pattern-grid-dark">
+      <section className="border-b border-[#E5DFD0] bg-[#0B1F4B] py-14 text-[#FAF9F5] pattern-grid-dark">
         <div className="mx-auto max-w-[1280px] px-6">
-          <p className="font-mono text-xs text-[#38BDF8]">
+          <p className="font-mono text-xs text-[#DFBD69]">
             Institutional Desk
           </p>
           <h1 className="mt-2 font-editorial text-3xl font-medium md:text-4xl">
@@ -193,16 +193,16 @@ export function ContactPage() {
       <section className="mx-auto max-w-[1280px] px-6 py-14">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-5">
-            <h2 className="font-editorial text-2xl font-medium text-[#060B18]">
+            <h2 className="font-editorial text-2xl font-medium text-[#061129]">
               Direct Channels
             </h2>
             <p className="text-sm leading-relaxed text-[#475569]">
               Every submitted inquiry is logged directly in our Administrator
               Portal for structured review and response.
             </p>
-            <div className="space-y-4 border-t border-[#E2DFD7] pt-6 text-sm">
+            <div className="space-y-4 border-t border-[#E5DFD0] pt-6 text-sm">
               <div>
-                <p className="font-mono text-xs text-[#5B4B8A]">
+                <p className="font-mono text-xs text-[#9A7426]">
                   Research Organizations & Labs
                 </p>
                 <p className="mt-1 text-[#334155]">
@@ -211,7 +211,7 @@ export function ContactPage() {
                 </p>
               </div>
               <div>
-                <p className="font-mono text-xs text-[#5B4B8A]">
+                <p className="font-mono text-xs text-[#9A7426]">
                   Publishers & Editorial Boards
                 </p>
                 <p className="mt-1 text-[#334155]">
@@ -220,7 +220,7 @@ export function ContactPage() {
                 </p>
               </div>
               <div>
-                <p className="font-mono text-xs text-[#5B4B8A]">
+                <p className="font-mono text-xs text-[#9A7426]">
                   Prospective Research Interns
                 </p>
                 <p className="mt-1 text-[#334155]">
@@ -232,7 +232,7 @@ export function ContactPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="border border-[#E2DFD7] bg-white p-6 md:p-8">
+            <div className="border border-[#E5DFD0] bg-white p-6 md:p-8">
               {submittedId ? (
                 <div className="space-y-4 py-6">
                   <div className="flex items-center gap-2.5 text-[#15803D]">
@@ -243,7 +243,7 @@ export function ContactPage() {
                   </div>
                   <p className="text-sm leading-relaxed text-[#475569]">
                     Your message has been logged with reference number{' '}
-                    <span className="font-mono font-medium text-[#060B18]">
+                    <span className="font-mono font-medium text-[#061129]">
                       INQ-{String(submittedId).padStart(4, '0')}
                     </span>
                     . Our coordination desk will respond to your email address.
@@ -406,9 +406,9 @@ export function VerifyCredentialsPage() {
 
   return (
     <PublicLayout>
-      <section className="border-b border-[#E2DFD7] bg-[#0C1427] py-14 text-[#FAF9F6] pattern-grid-dark">
+      <section className="border-b border-[#E5DFD0] bg-[#0B1F4B] py-14 text-[#FAF9F5] pattern-grid-dark">
         <div className="mx-auto max-w-[1280px] px-6">
-          <p className="font-mono text-xs text-[#38BDF8]">
+          <p className="font-mono text-xs text-[#DFBD69]">
             Public QR & Code Registry Audit
           </p>
           <h1 className="mt-2 font-editorial text-3xl font-medium md:text-4xl">
@@ -428,7 +428,7 @@ export function VerifyCredentialsPage() {
           <div className="lg:col-span-7">
             <form
               onSubmit={handleVerify}
-              className="border border-[#E2DFD7] bg-white p-6 md:p-8"
+              className="border border-[#E5DFD0] bg-white p-6 md:p-8"
             >
               <Label htmlFor="credential-code">
                 Credential Verification Code
@@ -472,16 +472,16 @@ export function VerifyCredentialsPage() {
             {result && (
               <div
                 role="status"
-                className="mt-6 border border-[#0C1427] bg-white p-6 md:p-8"
+                className="mt-6 border border-[#0B1F4B] bg-white p-6 md:p-8"
               >
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2DFD7] pb-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5DFD0] pb-4">
                   <div className="flex items-center gap-2 text-sm font-medium text-[#15803D]">
                     <ShieldCheck className="h-5 w-5" />
                     {result.status === 'Verified'
                       ? 'Authentic Verified Credential'
                       : 'Credential Revoked'}
                   </div>
-                  <span className="font-mono text-xs text-[#060B18]">
+                  <span className="font-mono text-xs text-[#061129]">
                     {result.verificationCode}
                   </span>
                 </div>
@@ -492,7 +492,7 @@ export function VerifyCredentialsPage() {
                       <dt className="font-mono text-xs text-[#64748B]">
                         Recipient
                       </dt>
-                      <dd className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+                      <dd className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
                         {result.holderName}
                       </dd>
                     </div>
@@ -500,7 +500,7 @@ export function VerifyCredentialsPage() {
                       <dt className="font-mono text-xs text-[#64748B]">
                         Document Category
                       </dt>
-                      <dd className="mt-1 text-sm font-medium text-[#5B4B8A]">
+                      <dd className="mt-1 text-sm font-medium text-[#9A7426]">
                         {result.documentCategory || result.credentialType}
                       </dd>
                     </div>
@@ -508,7 +508,7 @@ export function VerifyCredentialsPage() {
                       <dt className="font-mono text-xs text-[#64748B]">
                         Domain
                       </dt>
-                      <dd className="mt-1 font-mono text-xs text-[#060B18]">
+                      <dd className="mt-1 font-mono text-xs text-[#061129]">
                         {result.domain}
                       </dd>
                     </div>
@@ -516,7 +516,7 @@ export function VerifyCredentialsPage() {
                       <dt className="font-mono text-xs text-[#64748B]">
                         Research Project / Track
                       </dt>
-                      <dd className="mt-1 text-sm font-medium text-[#060B18]">
+                      <dd className="mt-1 text-sm font-medium text-[#061129]">
                         {result.projectTitle}
                       </dd>
                     </div>
@@ -534,12 +534,12 @@ export function VerifyCredentialsPage() {
                     </div>
                   </dl>
 
-                  <div className="flex flex-col items-center justify-center border border-[#E2DFD7] bg-[#FAF9F6] p-4 sm:col-span-4">
+                  <div className="flex flex-col items-center justify-center border border-[#E5DFD0] bg-[#FAF9F5] p-4 sm:col-span-4">
                     <QRCodeSVG
                       value={verificationUrl}
                       size={112}
-                      bgColor="#FAF9F6"
-                      fgColor="#060B18"
+                      bgColor="#FAF9F5"
+                      fgColor="#061129"
                     />
                     <span className="mt-2 text-center font-mono text-[10px] text-[#475569]">
                       Scan to Re-Verify
@@ -548,7 +548,7 @@ export function VerifyCredentialsPage() {
                 </div>
 
                 {result.notes && (
-                  <p className="mt-5 border-t border-[#ECE9E1] pt-4 text-xs leading-relaxed text-[#475569]">
+                  <p className="mt-5 border-t border-[#ECE7DA] pt-4 text-xs leading-relaxed text-[#475569]">
                     {result.notes}
                   </p>
                 )}
@@ -720,9 +720,9 @@ export function AuthAndApplyPage({
 
   return (
     <PublicLayout>
-      <section className="border-b border-[#E2DFD7] bg-[#0C1427] py-14 text-[#FAF9F6] pattern-grid-dark">
+      <section className="border-b border-[#E5DFD0] bg-[#0B1F4B] py-14 text-[#FAF9F5] pattern-grid-dark">
         <div className="mx-auto max-w-[1280px] px-6">
-          <p className="font-mono text-xs text-[#38BDF8]">
+          <p className="font-mono text-xs text-[#DFBD69]">
             {mode === 'staff'
               ? 'Staff & Editorial Access'
               : activeFormTab === 'researcher'
@@ -754,8 +754,8 @@ export function AuthAndApplyPage({
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Authentication & Portal Launcher Column */}
           <div className="lg:col-span-4">
-            <div className="border border-[#E2DFD7] bg-white p-6 md:p-7">
-              <div className="flex items-center gap-2 font-mono text-xs text-[#5B4B8A]">
+            <div className="border border-[#E5DFD0] bg-white p-6 md:p-7">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#9A7426]">
                 <Lock className="h-3.5 w-3.5" />
                 Firebase Verified Identity
               </div>
@@ -766,7 +766,7 @@ export function AuthAndApplyPage({
                 </p>
               ) : !profile ? (
                 <div className="mt-4 space-y-5">
-                  <h2 className="font-editorial text-2xl font-medium text-[#060B18]">
+                  <h2 className="font-editorial text-2xl font-medium text-[#061129]">
                     {mode === 'staff'
                       ? 'Staff Authentication'
                       : 'Sign In with Google'}
@@ -788,7 +788,7 @@ export function AuthAndApplyPage({
                     type="button"
                     size="lg"
                     variant="outline"
-                    className="w-full gap-2.5 border-slate-300 bg-white text-[#060B18] font-semibold shadow-sm hover:bg-slate-50 hover:border-slate-400 hover:-translate-y-0.5 transition-all"
+                    className="w-full gap-2.5 border-slate-300 bg-white text-[#061129] font-semibold shadow-sm hover:bg-slate-50 hover:border-slate-400 hover:-translate-y-0.5 transition-all"
                     onClick={() => {
                       void signIn();
                     }}
@@ -802,7 +802,7 @@ export function AuthAndApplyPage({
                 <div className="mt-4 space-y-6">
                   <div>
                     <p className="text-xs text-[#64748B]">Signed in as</p>
-                    <h2 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+                    <h2 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
                       {profile.fullName}
                     </h2>
                     <p className="font-mono text-xs text-[#475569]">
@@ -810,8 +810,8 @@ export function AuthAndApplyPage({
                     </p>
                   </div>
 
-                  <div className="space-y-2.5 border-t border-[#E2DFD7] pt-5">
-                    <p className="font-mono text-xs text-[#5B4B8A]">
+                  <div className="space-y-2.5 border-t border-[#E5DFD0] pt-5">
+                    <p className="font-mono text-xs text-[#9A7426]">
                       Available Protected Portals
                     </p>
                     <Button
@@ -845,7 +845,7 @@ export function AuthAndApplyPage({
                     )}
                   </div>
 
-                  <div className="border-t border-[#E2DFD7] pt-4">
+                  <div className="border-t border-[#E5DFD0] pt-4">
                     <Button
                       variant="ghost"
                       size="sm"
@@ -862,8 +862,8 @@ export function AuthAndApplyPage({
             </div>
 
             {mode !== 'staff' && (
-              <div className="mt-6 border border-[#E2DFD7] bg-[#F7F5EF] p-6 text-xs space-y-2.5 text-[#334155]">
-                <p className="font-mono text-[#0891B2]">Programme Schedule</p>
+              <div className="mt-6 border border-[#E5DFD0] bg-[#FAF8F2] p-6 text-xs space-y-2.5 text-[#334155]">
+                <p className="font-mono text-[#1D4F91]">Programme Schedule</p>
                 <p>
                   <strong>Duration:</strong> 3 Months or 6 Months (Remote)
                 </p>
@@ -885,16 +885,16 @@ export function AuthAndApplyPage({
           {/* Application / Researcher Registration Column */}
           {mode !== 'staff' && (
             <div className="lg:col-span-8">
-              <div className="border border-[#E2DFD7] bg-white p-6 md:p-8">
+              <div className="border border-[#E5DFD0] bg-white p-6 md:p-8">
                 {/* Form Track Switcher */}
-                <div className="mb-6 flex flex-wrap gap-2 border-b border-[#E2DFD7] pb-5">
+                <div className="mb-6 flex flex-wrap gap-2 border-b border-[#E5DFD0] pb-5">
                   <button
                     type="button"
                     onClick={() => setActiveFormTab('intern')}
                     className={`px-4 py-2 text-xs font-medium border transition-colors cursor-pointer ${
                       activeFormTab === 'intern'
-                        ? 'border-[#0C1427] bg-[#0C1427] text-[#FAF9F6]'
-                        : 'border-[#D4CFC3] bg-[#FAF9F6] text-[#475569] hover:text-[#060B18]'
+                        ? 'border-[#0B1F4B] bg-[#0B1F4B] text-[#FAF9F5]'
+                        : 'border-[#D9D1BF] bg-[#FAF9F5] text-[#475569] hover:text-[#061129]'
                     }`}
                   >
                     Internship Enrollment (Interns)
@@ -904,8 +904,8 @@ export function AuthAndApplyPage({
                     onClick={() => setActiveFormTab('researcher')}
                     className={`px-4 py-2 text-xs font-medium border transition-colors cursor-pointer ${
                       activeFormTab === 'researcher'
-                        ? 'border-[#0C1427] bg-[#0C1427] text-[#FAF9F6]'
-                        : 'border-[#D4CFC3] bg-[#FAF9F6] text-[#475569] hover:text-[#060B18]'
+                        ? 'border-[#0B1F4B] bg-[#0B1F4B] text-[#FAF9F5]'
+                        : 'border-[#D9D1BF] bg-[#FAF9F5] text-[#475569] hover:text-[#061129]'
                     }`}
                   >
                     Researcher Registration (11 Categories)
@@ -914,20 +914,20 @@ export function AuthAndApplyPage({
 
                 {activeFormTab === 'researcher' ? (
                   <div>
-                    <p className="font-mono text-xs text-[#5B4B8A]">
+                    <p className="font-mono text-xs text-[#9A7426]">
                       Scholarly Identity & Affiliation Verification
                     </p>
-                    <h2 className="mt-1.5 mb-5 font-editorial text-2xl font-medium text-[#060B18]">
+                    <h2 className="mt-1.5 mb-5 font-editorial text-2xl font-medium text-[#061129]">
                       Researcher Registration
                     </h2>
                     <ResearcherRegistrationForm />
                   </div>
                 ) : (
                   <>
-                <p className="font-mono text-xs text-[#0891B2]">
+                <p className="font-mono text-xs text-[#1D4F91]">
                   Structured Internship Enrollment Form
                 </p>
-                <h2 className="mt-1.5 font-editorial text-2xl font-medium text-[#060B18]">
+                <h2 className="mt-1.5 font-editorial text-2xl font-medium text-[#061129]">
                   Research Internship Application
                 </h2>
 
@@ -1053,7 +1053,7 @@ export function AuthAndApplyPage({
                     </div>
 
                     {/* Existing Project vs Own Research Idea Toggle */}
-                    <div className="border border-[#E2DFD7] bg-[#FAF9F6] p-5 space-y-4">
+                    <div className="border border-[#E5DFD0] bg-[#FAF9F5] p-5 space-y-4">
                       <Label>Research Track Selection *</Label>
                       <div className="flex flex-wrap gap-2">
                         <button
@@ -1061,8 +1061,8 @@ export function AuthAndApplyPage({
                           onClick={() => setSubmissionMode('existing_project')}
                           className={`px-4 py-2 text-xs font-medium border transition-colors cursor-pointer ${
                             submissionMode === 'existing_project'
-                              ? 'border-[#0C1427] bg-[#0C1427] text-[#FAF9F6]'
-                              : 'border-[#D4CFC3] bg-white text-[#475569]'
+                              ? 'border-[#0B1F4B] bg-[#0B1F4B] text-[#FAF9F5]'
+                              : 'border-[#D9D1BF] bg-white text-[#475569]'
                           }`}
                         >
                           Select an Existing Research Project
@@ -1072,8 +1072,8 @@ export function AuthAndApplyPage({
                           onClick={() => setSubmissionMode('own_idea')}
                           className={`px-4 py-2 text-xs font-medium border transition-colors cursor-pointer ${
                             submissionMode === 'own_idea'
-                              ? 'border-[#0C1427] bg-[#0C1427] text-[#FAF9F6]'
-                              : 'border-[#D4CFC3] bg-white text-[#475569]'
+                              ? 'border-[#0B1F4B] bg-[#0B1F4B] text-[#FAF9F5]'
+                              : 'border-[#D9D1BF] bg-white text-[#475569]'
                           }`}
                         >
                           Submit My Own Research Idea
@@ -1237,13 +1237,13 @@ export function AuthAndApplyPage({
                     </div>
 
                     {/* Programme Policy Consent */}
-                    <div className="border border-[#E2DFD7] bg-[#F7F5EF] p-4">
+                    <div className="border border-[#E5DFD0] bg-[#FAF8F2] p-4">
                       <label className="flex items-start gap-3 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={policyConsent}
                           onChange={(e) => setPolicyConsent(e.target.checked)}
-                          className="mt-1 h-4 w-4 accent-[#0C1427]"
+                          className="mt-1 h-4 w-4 accent-[#0B1F4B]"
                         />
                         <span className="text-xs leading-relaxed text-[#334155]">
                           I consent to the Eerevna Labs Research Integrity

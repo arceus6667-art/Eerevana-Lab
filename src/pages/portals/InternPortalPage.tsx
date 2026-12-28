@@ -350,12 +350,12 @@ export function InternPortalPage() {
           {/* 1. OVERVIEW */}
           {activeTab === 'overview' && (
             <div className="space-y-8">
-              <div className="border-b border-[#E2DFD7] pb-4">
-                <p className="font-mono text-xs text-[#0891B2]">
+              <div className="border-b border-[#E5DFD0] pb-4">
+                <p className="font-mono text-xs text-[#1D4F91]">
                   Remote Research Cohort · Friday & Sunday · 7:00 PM – 9:00 PM
                   Asia/Kolkata
                 </p>
-                <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+                <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
                   Welcome, {profile?.fullName}
                 </h1>
                 <p className="mt-1 text-sm text-[#475569]">
@@ -366,17 +366,17 @@ export function InternPortalPage() {
 
               {/* Active Project & Mentor Banner */}
               {overview?.activeApplication ? (
-                <div className="border border-[#0C1427] bg-white p-6 space-y-5">
+                <div className="border border-[#0B1F4B] bg-white p-6 space-y-5">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                      <p className="font-mono text-xs text-[#5B4B8A]">
+                      <p className="font-mono text-xs text-[#9A7426]">
                         Assigned Research Track ·{' '}
                         {overview.activeApplication.projectDomain} · Status:{' '}
-                        <span className="text-[#0891B2] font-medium">
+                        <span className="text-[#1D4F91] font-medium">
                           {overview.activeApplication.status}
                         </span>
                       </p>
-                      <h2 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+                      <h2 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
                         {overview.activeApplication.projectTitle}
                       </h2>
                     </div>
@@ -384,7 +384,7 @@ export function InternPortalPage() {
                       <p>
                         Duration: {overview.activeApplication.preferredDuration}
                       </p>
-                      <p className="mt-1 text-[#060B18] tabular-nums">
+                      <p className="mt-1 text-[#061129] tabular-nums">
                         {overview.activeApplication.remainingDays !== null
                           ? `${overview.activeApplication.remainingDays} days remaining`
                           : 'Remaining duration starts upon Enrolled status'}
@@ -396,10 +396,10 @@ export function InternPortalPage() {
                     stage={overview.activeApplication.projectStage}
                   />
 
-                  <div className="grid gap-4 border-t border-[#ECE9E1] pt-4 text-xs sm:grid-cols-2">
+                  <div className="grid gap-4 border-t border-[#ECE7DA] pt-4 text-xs sm:grid-cols-2">
                     <div>
                       <p className="font-mono text-[#64748B]">Assigned Mentor</p>
-                      <p className="mt-1 text-sm font-medium text-[#060B18]">
+                      <p className="mt-1 text-sm font-medium text-[#061129]">
                         {overview.mentor
                           ? `${overview.mentor.fullName} (${overview.mentor.email})`
                           : 'Awaiting mentor assignment'}
@@ -430,11 +430,11 @@ export function InternPortalPage() {
 
               {/* Live Metric Strip (strictly genuine DB data, never fabricated) */}
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="border border-[#E2DFD7] bg-white p-5">
+                <div className="border border-[#E5DFD0] bg-white p-5">
                   <p className="font-mono text-xs text-[#64748B]">
                     Task Progress
                   </p>
-                  <p className="mt-2 font-mono text-2xl font-medium text-[#060B18] tabular-nums">
+                  <p className="mt-2 font-mono text-2xl font-medium text-[#061129] tabular-nums">
                     {overview?.taskStats.completionPct !== null &&
                     overview?.taskStats.completionPct !== undefined
                       ? `${overview.taskStats.completionPct}%`
@@ -446,27 +446,27 @@ export function InternPortalPage() {
                   </p>
                 </div>
 
-                <div className="border border-[#E2DFD7] bg-white p-5">
+                <div className="border border-[#E5DFD0] bg-white p-5">
                   <p className="font-mono text-xs text-[#64748B]">
                     Pending Tasks
                   </p>
-                  <p className="mt-2 font-mono text-2xl font-medium text-[#060B18] tabular-nums">
+                  <p className="mt-2 font-mono text-2xl font-medium text-[#061129] tabular-nums">
                     {overview?.taskStats.pending ?? 0}
                   </p>
                   <button
                     type="button"
                     onClick={() => setActiveTab('tasks')}
-                    className="mt-1 text-xs font-medium text-[#0891B2] hover:underline cursor-pointer"
+                    className="mt-1 text-xs font-medium text-[#1D4F91] hover:underline cursor-pointer"
                   >
                     Open Assigned Tasks
                   </button>
                 </div>
 
-                <div className="border border-[#E2DFD7] bg-white p-5">
+                <div className="border border-[#E5DFD0] bg-white p-5">
                   <p className="font-mono text-xs text-[#64748B]">
                     Live Session Attendance
                   </p>
-                  <p className="mt-2 font-mono text-2xl font-medium text-[#060B18] tabular-nums">
+                  <p className="mt-2 font-mono text-2xl font-medium text-[#061129] tabular-nums">
                     {overview?.attendanceStats.ratePct !== null &&
                     overview?.attendanceStats.ratePct !== undefined
                       ? `${overview.attendanceStats.ratePct}%`
@@ -478,11 +478,11 @@ export function InternPortalPage() {
                   </p>
                 </div>
 
-                <div className="border border-[#E2DFD7] bg-white p-5">
+                <div className="border border-[#E5DFD0] bg-white p-5">
                   <p className="font-mono text-xs text-[#64748B]">
                     Approved Milestones & Credentials
                   </p>
-                  <p className="mt-2 font-mono text-2xl font-medium text-[#060B18] tabular-nums">
+                  <p className="mt-2 font-mono text-2xl font-medium text-[#061129] tabular-nums">
                     {overview?.approvedContributions ?? 0} /{' '}
                     {overview?.verifiedCredentialsCount ?? 0}
                   </p>
@@ -494,15 +494,15 @@ export function InternPortalPage() {
 
               {/* Upcoming Live Sessions & Recent Mentor Feedback */}
               <div className="grid gap-6 lg:grid-cols-2">
-                <div className="border border-[#E2DFD7] bg-white p-6 space-y-4">
+                <div className="border border-[#E5DFD0] bg-white p-6 space-y-4">
                   <div className="flex items-center justify-between">
-                    <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+                    <h2 className="font-editorial text-lg font-medium text-[#061129]">
                       Upcoming Live Sessions (IST)
                     </h2>
                     <button
                       type="button"
                       onClick={() => setActiveTab('sessions')}
-                      className="font-mono text-xs text-[#0891B2] hover:underline cursor-pointer"
+                      className="font-mono text-xs text-[#1D4F91] hover:underline cursor-pointer"
                     >
                       View All
                     </button>
@@ -513,14 +513,14 @@ export function InternPortalPage() {
                       yet.
                     </p>
                   ) : (
-                    <div className="divide-y divide-[#ECE9E1]">
+                    <div className="divide-y divide-[#ECE7DA]">
                       {overview.upcomingSessions.map((s) => (
                         <div key={s.id} className="py-3 first:pt-0 last:pb-0">
-                          <p className="font-mono text-xs text-[#5B4B8A]">
+                          <p className="font-mono text-xs text-[#9A7426]">
                             {s.sessionDay} · {s.sessionDate} · 7:00 PM – 9:00 PM
                             Asia/Kolkata
                           </p>
-                          <p className="mt-0.5 font-medium text-sm text-[#060B18]">
+                          <p className="mt-0.5 font-medium text-sm text-[#061129]">
                             {s.title}
                           </p>
                           <p className="text-xs text-[#64748B]">
@@ -532,15 +532,15 @@ export function InternPortalPage() {
                   )}
                 </div>
 
-                <div className="border border-[#E2DFD7] bg-white p-6 space-y-4">
+                <div className="border border-[#E5DFD0] bg-white p-6 space-y-4">
                   <div className="flex items-center justify-between">
-                    <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+                    <h2 className="font-editorial text-lg font-medium text-[#061129]">
                       Recent Mentor Feedback
                     </h2>
                     <button
                       type="button"
                       onClick={() => setActiveTab('tasks')}
-                      className="font-mono text-xs text-[#0891B2] hover:underline cursor-pointer"
+                      className="font-mono text-xs text-[#1D4F91] hover:underline cursor-pointer"
                     >
                       Task Reviews
                     </button>
@@ -552,10 +552,10 @@ export function InternPortalPage() {
                       here once recorded.
                     </p>
                   ) : (
-                    <div className="divide-y divide-[#ECE9E1]">
+                    <div className="divide-y divide-[#ECE7DA]">
                       {overview.recentFeedback.map((fb, idx) => (
                         <div key={idx} className="py-3 first:pt-0 last:pb-0">
-                          <p className="font-mono text-xs text-[#0891B2]">
+                          <p className="font-mono text-xs text-[#1D4F91]">
                             {fb.source} · {fb.title}
                           </p>
                           <p className="mt-1 text-sm text-[#334155]">
@@ -573,14 +573,14 @@ export function InternPortalPage() {
           {/* 2. MY RESEARCH */}
           {activeTab === 'my-research' && (
             <div className="space-y-6">
-              <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E2DFD7] pb-4">
+              <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DFD0] pb-4">
                 <div>
-                  <p className="font-mono text-xs text-[#5B4B8A]">
+                  <p className="font-mono text-xs text-[#9A7426]">
                     Enrollment States: Draft · Submitted · Under Review ·
                     Interview Requested · Accepted · Waitlisted · Rejected ·
                     Enrolled
                   </p>
-                  <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+                  <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
                     My Research & Applications
                   </h1>
                 </div>
@@ -605,17 +605,17 @@ export function InternPortalPage() {
                   {applications.map((app) => (
                     <article
                       key={app.id}
-                      className="border border-[#E2DFD7] bg-white p-6 space-y-4"
+                      className="border border-[#E5DFD0] bg-white p-6 space-y-4"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-4">
                         <div>
-                          <p className="font-mono text-xs text-[#5B4B8A]">
+                          <p className="font-mono text-xs text-[#9A7426]">
                             {app.submissionMode === 'own_idea'
                               ? 'Original Research Idea Track'
                               : app.projectDomain}{' '}
                             · {app.preferredDuration} · Remote
                           </p>
-                          <h2 className="mt-1 font-editorial text-xl font-medium text-[#060B18]">
+                          <h2 className="mt-1 font-editorial text-xl font-medium text-[#061129]">
                             {app.projectTitle}
                           </h2>
                           <p className="mt-1 font-mono text-xs text-[#64748B]">
@@ -627,7 +627,7 @@ export function InternPortalPage() {
                           </p>
                         </div>
                         <div className="text-right">
-                          <span className="font-mono text-xs font-medium text-[#0891B2]">
+                          <span className="font-mono text-xs font-medium text-[#1D4F91]">
                             Status: {app.status}
                           </span>
                           {app.status === 'Draft' && (
@@ -649,19 +649,19 @@ export function InternPortalPage() {
                         <StageProgressBar stage={app.projectStage} />
                       )}
 
-                      <div className="grid gap-3 border-t border-[#ECE9E1] pt-3 text-xs text-[#475569] sm:grid-cols-3">
+                      <div className="grid gap-3 border-t border-[#ECE7DA] pt-3 text-xs text-[#475569] sm:grid-cols-3">
                         <p>
-                          <strong className="text-[#060B18]">Institution:</strong>{' '}
+                          <strong className="text-[#061129]">Institution:</strong>{' '}
                           {app.institution || app.academicBackground}
                         </p>
                         <p>
-                          <strong className="text-[#060B18]">
+                          <strong className="text-[#061129]">
                             Availability:
                           </strong>{' '}
                           {app.weeklyAvailability || 'Fri & Sun 7–9 PM IST'}
                         </p>
                         <p>
-                          <strong className="text-[#060B18]">
+                          <strong className="text-[#061129]">
                             Target Window:
                           </strong>{' '}
                           {app.enrolledAt && app.targetEndDate
@@ -671,8 +671,8 @@ export function InternPortalPage() {
                       </div>
 
                       {app.reviewerNote && (
-                        <div className="border border-[#ECE9E1] bg-[#FAF9F6] p-3.5 text-xs text-[#334155]">
-                          <strong className="font-mono text-[#5B4B8A]">
+                        <div className="border border-[#ECE7DA] bg-[#FAF9F5] p-3.5 text-xs text-[#334155]">
+                          <strong className="font-mono text-[#9A7426]">
                             Review Note:
                           </strong>{' '}
                           {app.reviewerNote}

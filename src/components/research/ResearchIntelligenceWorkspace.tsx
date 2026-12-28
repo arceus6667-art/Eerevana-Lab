@@ -128,20 +128,20 @@ export function ResearchIntelligenceWorkspace({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#E2DFD7] pb-4 flex flex-wrap items-end justify-between gap-4">
+      <div className="border-b border-[#E5DFD0] pb-4 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-xs text-[#5B4B8A]">
+          <p className="font-mono text-xs text-[#9A7426]">
             Optional AI-Assisted Research Structuring · Strict Source-Validation Charter
           </p>
-          <h2 className="mt-1 font-editorial text-2xl font-medium text-[#060B18] flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-[#5B4B8A]" />
+          <h2 className="mt-1 font-editorial text-2xl font-medium text-[#061129] flex items-center gap-2">
+            <Sparkles className="h-5 w-5 text-[#9A7426]" />
             Eerevna Research Intelligence
           </h2>
         </div>
         <span
           className={`border px-3 py-1 font-mono text-xs ${
             statusLoading
-              ? 'border-[#E2DFD7] bg-white text-[#64748B]'
+              ? 'border-[#E5DFD0] bg-white text-[#64748B]'
               : aiConfigured
                 ? 'border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]'
                 : 'border-[#FDE68A] bg-[#FFFBEB] text-[#92400E]'
@@ -156,9 +156,9 @@ export function ResearchIntelligenceWorkspace({
       </div>
 
       {/* Scientific Integrity & Confidentiality Notice */}
-      <div className="border border-[#E2DFD7] bg-[#F7F5EF] p-4 text-xs text-[#334155] space-y-1.5">
-        <p className="font-medium text-[#060B18] flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-[#0891B2]" />
+      <div className="border border-[#E5DFD0] bg-[#FAF8F2] p-4 text-xs text-[#334155] space-y-1.5">
+        <p className="font-medium text-[#061129] flex items-center gap-2">
+          <ShieldCheck className="h-4 w-4 text-[#1D4F91]" />
           Epistemic Integrity &amp; Data Boundary Controls
         </p>
         <p>
@@ -184,7 +184,7 @@ export function ResearchIntelligenceWorkspace({
 
       <form
         onSubmit={handleRun}
-        className="border border-[#E2DFD7] bg-white p-6 space-y-5"
+        className="border border-[#E5DFD0] bg-white p-6 space-y-5"
       >
         <div className="grid gap-4 md:grid-cols-2">
           <div>
@@ -245,12 +245,12 @@ export function ResearchIntelligenceWorkspace({
           />
         </div>
 
-        <div className="space-y-2 border-t border-[#ECE9E1] pt-4">
+        <div className="space-y-2 border-t border-[#ECE7DA] pt-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Label htmlFor="ri-doc">
               Optional Excerpt / Paper Text (Treated Strictly as Untrusted Data)
             </Label>
-            <label className="inline-flex items-center gap-1.5 border border-[#D4CFC3] bg-[#FAF9F6] px-3 py-1 text-xs font-medium text-[#060B18] cursor-pointer hover:bg-[#F3F0E8]">
+            <label className="inline-flex items-center gap-1.5 border border-[#D9D1BF] bg-[#FAF9F5] px-3 py-1 text-xs font-medium text-[#061129] cursor-pointer hover:bg-[#F3EFE6]">
               <FileText className="h-3.5 w-3.5" />
               Load .txt / .md Excerpt
               <input
@@ -275,7 +275,7 @@ export function ResearchIntelligenceWorkspace({
             type="checkbox"
             checked={consentConfirmed}
             onChange={(e) => setConsentConfirmed(e.target.checked)}
-            className="mt-0.5 h-4 w-4 accent-[#0C1427]"
+            className="mt-0.5 h-4 w-4 accent-[#0B1F4B]"
           />
           <span>
             I confirm this submission contains no unauthorized confidential or human-subject restricted data, authorize transmission to the server-side AI provider (<code>store: false</code>), and understand that all outputs are unverified suggestions requiring source validation.
@@ -301,7 +301,7 @@ export function ResearchIntelligenceWorkspace({
       </form>
 
       {result && (
-        <section className="border border-[#5B4B8A]/40 bg-white p-6 space-y-6">
+        <section className="border border-[#9A7426]/40 bg-white p-6 space-y-6">
           <div className="border border-[#FDE68A] bg-[#FFFBEB] p-4 text-xs text-[#92400E] space-y-1">
             <p className="font-mono font-semibold tracking-wide">
               {result.classificationBanner}
@@ -315,10 +315,10 @@ export function ResearchIntelligenceWorkspace({
           </div>
 
           <div>
-            <p className="font-mono text-xs text-[#5B4B8A]">
+            <p className="font-mono text-xs text-[#9A7426]">
               Mode: {result.mode} · Model: {result.model} · Logged {new Date(result.loggedAt).toLocaleString()}
             </p>
-            <h3 className="mt-1 font-editorial text-xl font-medium text-[#060B18]">
+            <h3 className="mt-1 font-editorial text-xl font-medium text-[#061129]">
               Draft Research Synthesis
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#334155]">
@@ -335,13 +335,13 @@ export function ResearchIntelligenceWorkspace({
                 {result.structuredSuggestions.map((item, idx) => (
                   <div
                     key={idx}
-                    className="border border-[#E2DFD7] bg-[#FAF9F6] p-4 space-y-2 text-xs"
+                    className="border border-[#E5DFD0] bg-[#FAF9F5] p-4 space-y-2 text-xs"
                   >
-                    <p className="font-medium text-sm text-[#060B18]">
+                    <p className="font-medium text-sm text-[#061129]">
                       {item.heading}
                     </p>
                     <p className="text-[#334155] leading-relaxed">{item.detail}</p>
-                    <p className="border-t border-[#E2DFD7] pt-2 font-mono text-[11px] text-[#0891B2]">
+                    <p className="border-t border-[#E5DFD0] pt-2 font-mono text-[11px] text-[#1D4F91]">
                       Verification Step: {item.verificationStep}
                     </p>
                   </div>
@@ -351,7 +351,7 @@ export function ResearchIntelligenceWorkspace({
           )}
 
           {result.unverifiedReferenceLeads.length > 0 && (
-            <div className="space-y-2 border-t border-[#E2DFD7] pt-4">
+            <div className="space-y-2 border-t border-[#E5DFD0] pt-4">
               <h4 className="font-mono text-xs uppercase tracking-wider text-[#B45309]">
                 Unverified Literature Leads (NOT Verified Citations)
               </h4>
@@ -361,7 +361,7 @@ export function ResearchIntelligenceWorkspace({
                     key={idx}
                     className="border border-[#FDE68A] bg-[#FFFBEB]/60 p-3 flex flex-wrap items-center justify-between gap-2"
                   >
-                    <span className="text-[#060B18]">{lead.citationDraft}</span>
+                    <span className="text-[#061129]">{lead.citationDraft}</span>
                     <span className="font-mono text-[10px] text-[#92400E]">
                       {lead.verificationStatus}
                     </span>
@@ -372,7 +372,7 @@ export function ResearchIntelligenceWorkspace({
           )}
 
           {result.nextHumanReviewChecklist.length > 0 && (
-            <div className="border-t border-[#E2DFD7] pt-4 space-y-2">
+            <div className="border-t border-[#E5DFD0] pt-4 space-y-2">
               <h4 className="font-mono text-xs uppercase tracking-wider text-[#15803D]">
                 Human Validation Checklist Before Adoption
               </h4>

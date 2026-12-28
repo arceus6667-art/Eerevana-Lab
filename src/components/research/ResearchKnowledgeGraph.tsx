@@ -9,9 +9,9 @@ const KIND_STYLES: Record<
   KnowledgeGraphNode['kind'],
   { fill: string; stroke: string; label: string }
 > = {
-  domain: { fill: '#0C1427', stroke: '#38BDF8', label: 'Research Domain' },
-  project: { fill: '#5B4B8A', stroke: '#C4B5FD', label: 'Research Project' },
-  researcher: { fill: '#0891B2', stroke: '#A5F3FC', label: 'Researcher' },
+  domain: { fill: '#0B1F4B', stroke: '#DFBD69', label: 'Research Domain' },
+  project: { fill: '#9A7426', stroke: '#C4B5FD', label: 'Research Project' },
+  researcher: { fill: '#1D4F91', stroke: '#A5F3FC', label: 'Researcher' },
   publication: { fill: '#1E293B', stroke: '#94A3B8', label: 'Publication / Book' },
   contribution: { fill: '#15803D', stroke: '#86EFAC', label: 'CRediT Contribution' },
   reference: { fill: '#B45309', stroke: '#FDE68A', label: 'Reference' },
@@ -133,15 +133,15 @@ export function ResearchKnowledgeGraph({
     : [];
 
   return (
-    <section className="border border-[#E2DFD7] bg-white">
-      <div className="border-b border-[#E2DFD7] bg-[#0C1427] px-6 py-4 text-[#FAF9F6] flex flex-wrap items-center justify-between gap-4">
+    <section className="border border-[#E5DFD0] bg-white">
+      <div className="border-b border-[#E5DFD0] bg-[#0B1F4B] px-6 py-4 text-[#FAF9F5] flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="font-mono text-[11px] text-[#38BDF8] flex items-center gap-1.5">
+          <p className="font-mono text-[11px] text-[#DFBD69] flex items-center gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5" />
             {scope}
           </p>
           <h2 className="mt-0.5 font-editorial text-xl font-medium flex items-center gap-2">
-            <GitBranch className="h-4 w-4 text-[#38BDF8]" />
+            <GitBranch className="h-4 w-4 text-[#DFBD69]" />
             Interactive Research Knowledge Graph
           </h2>
         </div>
@@ -150,7 +150,7 @@ export function ResearchKnowledgeGraph({
             type="button"
             onClick={() => setZoom((z) => Math.max(0.7, Number((z - 0.15).toFixed(2))))}
             aria-label="Zoom out graph"
-            className="border border-[#253559] p-1.5 text-[#CBD5E1] hover:bg-[#14203B] cursor-pointer"
+            className="border border-[#234582] p-1.5 text-[#CBD5E1] hover:bg-[#132E6B] cursor-pointer"
           >
             <ZoomOut className="h-4 w-4" />
           </button>
@@ -158,7 +158,7 @@ export function ResearchKnowledgeGraph({
             type="button"
             onClick={() => setZoom((z) => Math.min(1.5, Number((z + 0.15).toFixed(2))))}
             aria-label="Zoom in graph"
-            className="border border-[#253559] p-1.5 text-[#CBD5E1] hover:bg-[#14203B] cursor-pointer"
+            className="border border-[#234582] p-1.5 text-[#CBD5E1] hover:bg-[#132E6B] cursor-pointer"
           >
             <ZoomIn className="h-4 w-4" />
           </button>
@@ -170,7 +170,7 @@ export function ResearchKnowledgeGraph({
       </div>
 
       {/* Controls */}
-      <div className="border-b border-[#E2DFD7] bg-[#FAF9F6] px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="border-b border-[#E5DFD0] bg-[#FAF9F5] px-6 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-1.5">
           {domains.map((d) => (
             <button
@@ -179,8 +179,8 @@ export function ResearchKnowledgeGraph({
               onClick={() => setDomainFilter(d)}
               className={`px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors ${
                 domainFilter === d
-                  ? 'bg-[#0C1427] text-[#FAF9F6]'
-                  : 'bg-white border border-[#E2DFD7] text-[#475569] hover:text-[#060B18]'
+                  ? 'bg-[#0B1F4B] text-[#FAF9F5]'
+                  : 'bg-white border border-[#E5DFD0] text-[#475569] hover:text-[#061129]'
               }`}
             >
               {d}
@@ -199,7 +199,7 @@ export function ResearchKnowledgeGraph({
       </div>
 
       <div className="grid lg:grid-cols-12">
-        <div className="lg:col-span-8 overflow-auto bg-[#060B18] p-4 relative">
+        <div className="lg:col-span-8 overflow-auto bg-[#061129] p-4 relative">
           {loading ? (
             <div className="flex h-[360px] items-center justify-center font-mono text-xs text-[#94A3B8]">
               Building authorization-scoped research graph...
@@ -230,7 +230,7 @@ export function ResearchKnowledgeGraph({
                     y1={a.y}
                     x2={b.x}
                     y2={b.y}
-                    stroke={isHighlighted ? '#38BDF8' : '#334155'}
+                    stroke={isHighlighted ? '#DFBD69' : '#334155'}
                     strokeOpacity={isHighlighted ? 0.95 : 0.45}
                     strokeWidth={isHighlighted ? 2 : 1}
                   />
@@ -254,7 +254,7 @@ export function ResearchKnowledgeGraph({
                     <circle
                       r={isSelected ? r + 4 : r}
                       fill={style.fill}
-                      stroke={isSelected ? '#FAF9F6' : style.stroke}
+                      stroke={isSelected ? '#FAF9F5' : style.stroke}
                       strokeWidth={isSelected ? 2.5 : 1.5}
                     />
                     <text
@@ -276,16 +276,16 @@ export function ResearchKnowledgeGraph({
         </div>
 
         {/* Inspector & Legend */}
-        <aside className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-[#E2DFD7] p-5 space-y-5 text-xs">
+        <aside className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-[#E5DFD0] p-5 space-y-5 text-xs">
           <div>
-            <p className="font-mono text-[11px] text-[#5B4B8A]">
+            <p className="font-mono text-[11px] text-[#9A7426]">
               Graph Summary ({filteredNodes.length} Nodes · {filteredEdges.length} Relations)
             </p>
             <div className="mt-2.5 flex flex-wrap gap-2">
               {(Object.keys(KIND_STYLES) as Array<KnowledgeGraphNode['kind']>).map((k) => (
                 <span
                   key={k}
-                  className="inline-flex items-center gap-1.5 border border-[#E2DFD7] bg-[#FAF9F6] px-2 py-0.5 font-mono text-[10px] text-[#334155]"
+                  className="inline-flex items-center gap-1.5 border border-[#E5DFD0] bg-[#FAF9F5] px-2 py-0.5 font-mono text-[10px] text-[#334155]"
                 >
                   <span
                     className="h-2 w-2 inline-block"
@@ -298,16 +298,16 @@ export function ResearchKnowledgeGraph({
           </div>
 
           {selectedNode ? (
-            <div className="border border-[#E2DFD7] bg-[#FAF9F6] p-4 space-y-2">
-              <p className="font-mono text-[11px] text-[#0891B2]">
+            <div className="border border-[#E5DFD0] bg-[#FAF9F5] p-4 space-y-2">
+              <p className="font-mono text-[11px] text-[#1D4F91]">
                 {KIND_STYLES[selectedNode.kind].label} · {selectedNode.visibility}
               </p>
-              <h3 className="font-editorial text-base font-medium text-[#060B18]">
+              <h3 className="font-editorial text-base font-medium text-[#061129]">
                 {selectedNode.label}
               </h3>
               <p className="text-[#475569]">{selectedNode.subtitle}</p>
               {connectedEdges.length > 0 && (
-                <div className="border-t border-[#E2DFD7] pt-2 space-y-1">
+                <div className="border-t border-[#E5DFD0] pt-2 space-y-1">
                   <p className="font-mono text-[10px] text-[#64748B]">
                     Connected Relationships ({connectedEdges.length})
                   </p>
@@ -319,7 +319,7 @@ export function ResearchKnowledgeGraph({
                         key={e.id}
                         type="button"
                         onClick={() => setSelectedId(peerId)}
-                        className="block w-full text-left font-mono text-[11px] text-[#060B18] hover:text-[#0891B2] truncate cursor-pointer"
+                        className="block w-full text-left font-mono text-[11px] text-[#061129] hover:text-[#1D4F91] truncate cursor-pointer"
                       >
                         → [{e.relation}] {peer?.label || peerId}
                       </button>
@@ -329,7 +329,7 @@ export function ResearchKnowledgeGraph({
               )}
             </div>
           ) : (
-            <div className="border border-[#E2DFD7] bg-[#FAF9F6] p-4 text-[#475569]">
+            <div className="border border-[#E5DFD0] bg-[#FAF9F5] p-4 text-[#475569]">
               Select any node in the graph to inspect verified relationships across domains, projects, researchers, publications, and authorized CRediT contributions.
             </div>
           )}

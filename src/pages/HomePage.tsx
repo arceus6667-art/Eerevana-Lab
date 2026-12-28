@@ -6,9 +6,9 @@ import {
   ShieldCheck,
   Calendar,
   BookOpen,
-  Sparkles,
   Layers,
-  Cpu,
+  Award,
+  Globe,
 } from 'lucide-react';
 import { PublicLayout } from '../components/layout/PublicLayout.tsx';
 import { ParticleLogoCanvas } from '../components/hero/ParticleLogoCanvas.tsx';
@@ -67,64 +67,64 @@ const DOMAIN_DESCRIPTIONS: Record<string, string> = {
 };
 
 const DOMAIN_ACCENTS: Record<string, string> = {
-  AI: 'from-cyan-400 to-blue-500',
-  'Digital Forensics': 'from-emerald-400 to-teal-500',
-  Finance: 'from-amber-400 to-orange-500',
-  'Computer Science': 'from-sky-400 to-indigo-500',
-  Engineering: 'from-teal-400 to-cyan-500',
-  Interdisciplinary: 'from-rose-400 to-amber-500',
+  AI: 'from-[#0B1F4B] to-[#1D4F91]',
+  'Digital Forensics': 'from-[#1D4F91] to-[#C9A24B]',
+  Finance: 'from-[#9A7426] to-[#DFBD69]',
+  'Computer Science': 'from-[#0B1F4B] to-[#2864AB]',
+  Engineering: 'from-[#132E6B] to-[#B98D32]',
+  Interdisciplinary: 'from-[#7C4A27] to-[#C9A24B]',
 };
 
 const STAGE_SUMMARIES: Record<string, string> = {
-  Proposed: 'Problem statement, hypothesis, and scope locked in.',
+  Proposed: 'Problem statement, research hypothesis, and cohort scope formally defined.',
   'Literature Review':
-    'Deep synthesis of prior art, baseline datasets, and open gaps.',
+    'Systematic synthesis of prior art, baseline datasets, and open inquiry gaps.',
   Experimentation:
-    'Controlled protocol runs, instrumentation, and reproducible code.',
+    'Controlled protocol execution, instrumentation, and reproducible test runs.',
   Analysis:
-    'Quantitative validation, sensitivity checks, and empirical proof.',
+    'Quantitative validation, sensitivity checks, and empirical verification.',
   'Manuscript Preparation':
-    'Paper or monograph drafting with transparent contributor credit.',
+    'Structured paper or monograph drafting with transparent contributor credit.',
   'Under Review':
-    'Internal methodological audit and external peer review.',
+    'Internal methodological audit and external editorial or peer review.',
   Completed:
-    'Archived findings, open artifacts, and QR-verifiable credentials.',
+    'Archived findings, open artifacts, and QR-verifiable completion credentials.',
 };
 
 const INTEGRITY_PRINCIPLES = [
   {
     index: '01',
-    title: 'Zero Dummy Listings or Fake Proof',
-    body: 'Every project, vacancy, researcher, and credential on Eerevna Labs is a real, verified record. Zero placeholder slots, zero fabricated profiles.',
+    title: 'Zero Synthetic Records or Listings',
+    body: 'Every published project, internship opening, researcher profile, and credential on Eerevna Labs represents a verified record—never placeholders or fabricated data.',
   },
   {
     index: '02',
-    title: 'Consent-First Intern Attribution',
-    body: 'You own your public footprint. Hall of Excellence spotlights appear strictly when interns opt in—and can be revoked anytime.',
+    title: 'Consent-Governed Attribution',
+    body: 'Research interns retain control over their public visibility. Hall of Excellence listings appear strictly with explicit, revocable opt-in consent.',
   },
   {
     index: '03',
-    title: '7-Stage Open Traceability',
-    body: 'Track every research sprint transparently from Proposal through Literature Review, Experimentation, Analysis, Manuscript, Review, and Archive.',
+    title: 'Seven-Stage Methodological Rigor',
+    body: 'Each initiative advances openly from Proposal through Literature Review, Experimentation, Analysis, Manuscript Preparation, Under Review, and Archived Completion.',
   },
   {
     index: '04',
-    title: 'QR-Verifiable Receipts',
-    body: 'Completed fellowships issue unique alphanumeric + QR codes that universities, labs, and recruiters can verify in seconds.',
+    title: 'Independently Verifiable Credentials',
+    body: 'Completed fellowships and contributions issue unique alphanumeric and QR codes verifiable directly by universities, laboratories, and publishers.',
   },
 ];
 
 const MARQUEE_ITEMS = [
-  'AI & Interpretability',
+  'Artificial Intelligence',
   'Digital Forensics',
   'Quantitative Finance',
   'Computer Science',
   'Systems Engineering',
-  'Interdisciplinary Science',
-  'Zero Dummy Listings',
-  '7-Stage Research Pipeline',
-  'QR-Verified Credentials',
-  'Remote Fri & Sun Sessions',
+  'Interdisciplinary Inquiry',
+  'Verified Credentials',
+  'Seven-Stage Methodology',
+  'Independent Scholarship',
+  'eerevna.world',
 ];
 
 export function HomePage() {
@@ -190,16 +190,30 @@ export function HomePage() {
 
   return (
     <PublicLayout darkHeader>
-      {/* SECTION 1: Interactive 3D Deep Obsidian Hero */}
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#050816] text-[#F8FAFC] pattern-grid-dark">
-        {/* Ambient radial light orbs for spatial 3D depth */}
+      {/* SECTION 1: Executive Royal Sapphire & Gold 3D Hero */}
+      <section className="relative overflow-hidden border-b border-[#DFBD69]/20 bg-[#061129] text-[#FAF9F5] pattern-grid-dark">
+        {/* Subtle observatory background plate blending seamlessly into sapphire */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-32 -left-24 h-96 w-96 rounded-full bg-cyan-500/20 blur-[120px]"
+          className="pointer-events-none absolute inset-0 opacity-15"
+        >
+          <img
+            src={EDITORIAL_ASSETS.heroObservatory}
+            alt=""
+            referrerPolicy="no-referrer"
+            className="h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#061129] via-[#0B1F4B]/90 to-[#061129]/85" />
+        </div>
+
+        {/* Soft ambient gold and cerulean light blooms */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-28 -left-24 h-96 w-96 rounded-full bg-[#1D4F91]/35 blur-[130px]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-emerald-400/15 blur-[120px]"
+          className="pointer-events-none absolute -bottom-28 right-8 h-96 w-96 rounded-full bg-[#C9A24B]/18 blur-[130px]"
         />
 
         <div className="relative mx-auto grid max-w-[1280px] items-center gap-12 px-6 py-16 lg:grid-cols-12 lg:py-24">
@@ -209,25 +223,27 @@ export function HomePage() {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-[#22D3EE]">
-              Eerevna Labs · Next-Gen Scientific Collaboration
-            </p>
-            <h1 className="mt-4 font-editorial text-4xl font-bold leading-[1.06] tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-[3.75rem] [text-wrap:balance]">
+            <div className="inline-flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-[0.22em] text-[#DFBD69]">
+              <span className="h-px w-8 bg-[#C9A24B]" aria-hidden="true" />
+              Eerevna Labs · Independent Scientific Institution
+            </div>
+
+            <h1 className="mt-5 font-editorial text-4xl font-semibold leading-[1.08] tracking-tight text-[#FAF9F5] sm:text-5xl lg:text-[3.75rem] [text-wrap:balance]">
               Research Without Boundaries. Innovation Without Limits.
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 md:text-lg">
-              Skip the institutional gatekeeping. Connect with independent
-              researchers, join structured 7-stage research sprints, co-author
-              monographs, and earn QR-verifiable credentials—built for the new
-              wave of builders and scientists.
+
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 md:text-[17px]">
+              Connecting independent researchers, academic institutions,
+              publishers, and research fellows through structured seven-stage
+              research programmes, collaborative monographs, and independently
+              verifiable credentials.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Button
                 type="button"
-                variant="ivory"
+                variant="gold"
                 size="lg"
-                className="bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#050816] border-0 font-bold hover:brightness-105 shadow-[0_12px_30px_-8px_rgba(34,211,238,0.55)]"
                 onClick={() => navigate('/explore')}
               >
                 Explore Research
@@ -239,91 +255,98 @@ export function HomePage() {
                 size="lg"
                 onClick={() => navigate('/apply')}
               >
-                Apply / Pitch Your Idea
-                <ArrowUpRight className="h-4 w-4 text-cyan-300" />
+                Apply or Propose Research
+                <ArrowUpRight className="h-4 w-4 text-[#DFBD69]" />
               </Button>
             </div>
 
-            <div className="mt-10 grid grid-cols-3 gap-3 border-t border-white/10 pt-6 sm:max-w-lg">
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-3 backdrop-blur-sm">
-                <p className="font-editorial text-xl font-bold text-[#22D3EE]">
+            <div className="mt-10 grid grid-cols-3 gap-3 border-t border-[#DFBD69]/20 pt-6 sm:max-w-lg">
+              <div className="rounded-xl border border-[#DFBD69]/20 bg-[#0B1F4B]/55 px-4 py-3 backdrop-blur-sm">
+                <p className="font-editorial text-2xl font-semibold text-[#DFBD69] tabular-nums">
                   06
                 </p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-300">
                   Core Domains
                 </p>
               </div>
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-3 backdrop-blur-sm">
-                <p className="font-editorial text-xl font-bold text-[#34D399]">
+              <div className="rounded-xl border border-[#DFBD69]/20 bg-[#0B1F4B]/55 px-4 py-3 backdrop-blur-sm">
+                <p className="font-editorial text-2xl font-semibold text-[#FAF9F5] tabular-nums">
                   07
                 </p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                  Stage Pipeline
+                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-300">
+                  Lifecycle Stages
                 </p>
               </div>
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-3 backdrop-blur-sm">
-                <p className="font-editorial text-xl font-bold text-[#F8FAFC]">
+              <div className="rounded-xl border border-[#DFBD69]/20 bg-[#0B1F4B]/55 px-4 py-3 backdrop-blur-sm">
+                <p className="font-editorial text-2xl font-semibold text-[#DFBD69] tabular-nums">
                   100%
                 </p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                  Real Records
+                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-300">
+                  Verified Records
                 </p>
               </div>
             </div>
           </motion.div>
 
-          {/* Right Column: Interactive 3D WebGL Sculpture Stage */}
+          {/* Right Column: Official Final Logo inside Interactive 3D Sapphire-Gold Constellation */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="perspective-stage relative lg:col-span-5"
           >
             <Tilt3DCard
               dark
-              maxTilt={6}
-              className="p-3 border border-white/15 bg-[#090F24]/90 backdrop-blur-xl"
+              maxTilt={5}
+              className="border border-[#DFBD69]/30 bg-[#071533]/85 p-2.5 backdrop-blur-xl"
             >
               <ParticleLogoCanvas />
             </Tilt3DCard>
 
-            {/* Floating 3D Glass Telemetry Chips */}
-            <div className="animate-float-slow pointer-events-none absolute -top-4 -left-3 hidden items-center gap-2 rounded-xl border border-cyan-400/25 bg-[#0A1128]/90 px-3.5 py-2 text-xs text-cyan-200 shadow-xl backdrop-blur-md sm:flex">
-              <Cpu className="h-3.5 w-3.5 text-cyan-400" />
-              <span className="font-mono text-[11px]">Zero Dummy Data</span>
+            {/* Refined Institutional Floating Plates */}
+            <div className="animate-float-slow pointer-events-none absolute -top-3.5 -left-3 hidden items-center gap-2 rounded-xl border border-[#DFBD69]/35 bg-[#08183A]/95 px-3.5 py-2 text-xs text-[#F5E5B8] shadow-xl backdrop-blur-md sm:flex">
+              <Award className="h-3.5 w-3.5 text-[#DFBD69]" />
+              <span className="font-mono text-[10px] uppercase tracking-wider">
+                Peer-Standard Rigor
+              </span>
             </div>
-            <div className="animate-float-delayed pointer-events-none absolute -bottom-4 -right-2 hidden items-center gap-2 rounded-xl border border-emerald-400/25 bg-[#0A1128]/90 px-3.5 py-2 text-xs text-emerald-200 shadow-xl backdrop-blur-md sm:flex">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-              <span className="font-mono text-[11px]">QR-Verified Proof</span>
+            <div className="animate-float-delayed pointer-events-none absolute -bottom-3.5 -right-2 hidden items-center gap-2 rounded-xl border border-[#DFBD69]/35 bg-[#08183A]/95 px-3.5 py-2 text-xs text-[#F5E5B8] shadow-xl backdrop-blur-md sm:flex">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#DFBD69]" />
+              <span className="font-mono text-[10px] uppercase tracking-wider">
+                QR-Verified Credentials
+              </span>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* KINETIC MARQUEE STRIP */}
-      <div className="overflow-hidden border-b border-slate-200 bg-[#0A1024] py-3 text-xs font-mono uppercase tracking-[0.18em] text-slate-300">
-        <div className="animate-marquee flex items-center gap-8">
+      {/* Subtle Sapphire & Gold Discipline Ticker */}
+      <div className="overflow-hidden border-b border-[#DFBD69]/25 bg-[#0B1F4B] py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#E5DFD0]">
+        <div className="animate-marquee flex items-center gap-9">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
-            <span key={`${item}-${i}`} className="flex items-center gap-8 whitespace-nowrap">
-              <span className="hover:text-cyan-300 transition-colors">{item}</span>
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-cyan-400/70" />
+            <span key={`${item}-${i}`} className="flex items-center gap-9 whitespace-nowrap">
+              <span className="hover:text-[#DFBD69] transition-colors">{item}</span>
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rotate-45 bg-[#C9A24B]"
+              />
             </span>
           ))}
         </div>
       </div>
 
-      {/* SECTION 2: Active Research Projects */}
+      {/* SECTION 2: Ongoing Research Projects */}
       <section className="mx-auto max-w-[1280px] px-6 py-20">
         <SectionHeading
-          kicker="01. Live Research Catalog"
+          kicker="01 · Active Research Catalog"
           title="Ongoing Research Projects"
-          description="Real, administrator-verified research tracks across AI, Digital Forensics, Finance, Computer Science, Engineering, and Interdisciplinary science. Zero placeholder entries."
+          description="Administrator-verified research programmes spanning AI, Digital Forensics, Finance, Computer Science, Engineering, and Interdisciplinary inquiry. Zero placeholder listings."
           action={
             <AppLink
               to="/explore"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#050816] hover:text-[#0891B2] transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B1F4B] hover:text-[#9A7426] transition-colors"
             >
-              Search All Projects
+              Browse Full Catalog
               <ArrowRight className="h-4 w-4" />
             </AppLink>
           }
@@ -334,7 +357,7 @@ export function HomePage() {
             {[1, 2, 3].map((n) => (
               <div
                 key={n}
-                className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4"
+                className="rounded-2xl border border-[#E5DFD0] bg-white p-6 space-y-4"
               >
                 <Skeleton className="h-4 w-40" />
                 <Skeleton className="h-7 w-full" />
@@ -345,16 +368,19 @@ export function HomePage() {
           </div>
         ) : featuredProjects.length === 0 ? (
           <div className="mt-10">
-            <Tilt3DCard maxTilt={3}>
+            <Tilt3DCard maxTilt={2.5}>
               <EmptyState
-                kicker="Fresh Slate · Zero Dummy Listings"
+                kicker="Verified Catalog · No Synthetic Listings"
                 title="No research projects published yet"
-                description="We keep it 100% real—no dummy projects or fake seats. Verified researchers can launch new tracks from the Researcher Portal, or you can pitch your own original research idea right now."
+                description="Eerevna Labs lists only approved, active research programmes. Verified researchers may initiate new projects from the Researcher Portal, or prospective fellows may submit an original research proposal."
                 action={
                   <div className="flex flex-wrap gap-3">
-                    <Button onClick={() => navigate('/apply?mode=own_idea')}>
-                      <Sparkles className="h-4 w-4" />
-                      Pitch Your Own Research Idea
+                    <Button
+                      variant="primary"
+                      onClick={() => navigate('/apply?mode=own_idea')}
+                    >
+                      Submit a Research Proposal
+                      <ArrowUpRight className="h-4 w-4" />
                     </Button>
                     <Button variant="outline" onClick={() => navigate('/auth')}>
                       Sign In as Researcher
@@ -367,7 +393,7 @@ export function HomePage() {
         ) : (
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {featuredProjects.map((project) => (
-              <Tilt3DCard key={project.id} maxTilt={5}>
+              <Tilt3DCard key={project.id} maxTilt={4.5}>
                 <ResearchCard
                   project={project}
                   onInspect={(p) => setSelectedProject(p)}
@@ -380,15 +406,15 @@ export function HomePage() {
       </section>
 
       {/* SECTION 3: Research Internship Opportunities */}
-      <section className="border-y border-slate-200 bg-slate-100/70 py-20">
+      <section className="border-y border-[#E5DFD0] bg-[#F3EFE6] py-20">
         <div className="mx-auto max-w-[1280px] px-6">
           <SectionHeading
-            kicker="02. Structured Mentorship & Enrollment"
+            kicker="02 · Structured Mentorship & Fellowships"
             title="Research Internship Opportunities"
-            description="Duration-bound 3-month and 6-month remote cohorts with live Friday & Sunday mentored sessions, real deliverables, and QR-verified credentials."
+            description="Duration-bound 3-month and 6-month remote cohorts featuring live Friday & Sunday mentored sessions, structured milestones, and verifiable credentials."
             action={
               <Button variant="primary" onClick={() => navigate('/internships')}>
-                Explore Internships
+                View Internship Programmes
                 <ArrowRight className="h-4 w-4" />
               </Button>
             }
@@ -396,29 +422,29 @@ export function HomePage() {
 
           <div className="mt-10">
             {loading ? (
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
+              <div className="rounded-2xl border border-[#E5DFD0] bg-white p-6 space-y-4">
                 <Skeleton className="h-12 w-full" />
                 <Skeleton className="h-12 w-full" />
               </div>
             ) : openInternships.length === 0 ? (
-              <Tilt3DCard maxTilt={3}>
+              <Tilt3DCard maxTilt={2.5}>
                 <EmptyState
-                  kicker="Live Vacancy Board"
-                  title="No open internship vacancies right now"
-                  description="All dummy vacancies have been removed. Real cohort openings appear here the moment verified research leads publish them—or you can apply with your own research pitch anytime."
+                  kicker="Cohort Intake Registry"
+                  title="No open internship positions at this time"
+                  description="We do not display placeholder vacancies. Verified cohort openings appear here directly once announced by administration. Applicants may still submit an original research proposal for review."
                   action={
                     <Button
                       variant="primary"
                       onClick={() => navigate('/apply?mode=own_idea')}
                     >
-                      Apply with Your Own Idea
+                      Propose Your Own Research
                       <ArrowUpRight className="h-4 w-4" />
                     </Button>
                   }
                 />
               </Tilt3DCard>
             ) : (
-              <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <div className="divide-y divide-[#E5DFD0] overflow-hidden rounded-2xl border border-[#E5DFD0] bg-white shadow-sm">
                 {openInternships.map((track) => {
                   const seatsLeft = Math.max(
                     0,
@@ -427,35 +453,35 @@ export function HomePage() {
                   return (
                     <div
                       key={track.id}
-                      className="grid items-center gap-6 p-6 transition-colors hover:bg-slate-50/80 md:grid-cols-12"
+                      className="grid items-center gap-6 p-6 transition-colors hover:bg-[#FAF9F5] md:grid-cols-12"
                     >
                       <div className="md:col-span-6">
-                        <p className="font-mono text-xs font-medium text-[#0891B2]">
+                        <p className="font-mono text-xs font-medium text-[#1D4F91]">
                           {track.domain} · {track.stage}
                         </p>
-                        <h3 className="mt-1.5 font-editorial text-lg font-bold text-[#050816]">
+                        <h3 className="mt-1.5 font-editorial text-lg font-semibold text-[#0B1F4B]">
                           {track.title}
                         </h3>
-                        <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
                           {track.eligibility}
                         </p>
                       </div>
                       <div className="flex flex-wrap gap-6 font-mono text-xs text-slate-700 tabular-nums md:col-span-4">
                         <div>
                           <span className="block text-slate-400">Duration</span>
-                          <span className="font-semibold text-[#050816]">
+                          <span className="font-semibold text-[#0B1F4B]">
                             {track.internshipDuration}
                           </span>
                         </div>
                         <div>
                           <span className="block text-slate-400">Seats</span>
-                          <span className="font-semibold text-[#050816]">
+                          <span className="font-semibold text-[#0B1F4B]">
                             {seatsLeft} / {track.capacity} open
                           </span>
                         </div>
                         <div>
                           <span className="block text-slate-400">Status</span>
-                          <span className="font-semibold text-emerald-600">
+                          <span className="font-semibold text-[#9A7426]">
                             {track.applicationStatus}
                           </span>
                         </div>
@@ -466,7 +492,7 @@ export function HomePage() {
                           variant="primary"
                           onClick={() => navigate(`/apply?project=${track.id}`)}
                         >
-                          Apply Now
+                          Apply
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </Button>
                       </div>
@@ -479,24 +505,24 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 4: Upcoming Books and Publications */}
+      {/* SECTION 4: Books & Publications */}
       <section className="mx-auto max-w-[1280px] px-6 py-20">
         <SectionHeading
-          kicker="03. Monograph Development & Editorial Desk"
+          kicker="03 · Monograph Development & Editorial Desk"
           title="Books & Publications"
-          description="Connecting independent authors, subject-matter editors, and academic publishers. Only verified manuscripts and real publishing tracks appear here."
+          description="Connecting independent authors, subject-matter editors, and academic publishers. Only verified manuscripts and approved publishing tracks appear in our archive."
           action={
             <div className="flex items-center gap-4">
               <AppLink
                 to="/books"
-                className="text-sm font-semibold text-[#050816] hover:text-[#0891B2]"
+                className="text-sm font-semibold text-[#0B1F4B] hover:text-[#9A7426]"
               >
                 Books
               </AppLink>
-              <span className="text-slate-300">/</span>
+              <span className="text-[#D9D1BF]">/</span>
               <AppLink
                 to="/publications"
-                className="text-sm font-semibold text-[#050816] hover:text-[#0891B2]"
+                className="text-sm font-semibold text-[#0B1F4B] hover:text-[#9A7426]"
               >
                 Publications
               </AppLink>
@@ -506,7 +532,7 @@ export function HomePage() {
 
         <div className="mt-10 grid items-stretch gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Tilt3DCard maxTilt={5} className="overflow-hidden p-2">
+            <Tilt3DCard maxTilt={4} className="overflow-hidden p-2">
               <EditorialImage
                 src={EDITORIAL_ASSETS.monographBooks}
                 alt="Linen-bound scientific research monographs and drafting instruments"
@@ -522,8 +548,8 @@ export function HomePage() {
             ) : booksAndPubs.length === 0 ? (
               <EmptyState
                 kicker="Editorial Pipeline"
-                title="No books or publications released yet"
-                description="Verified researchers and academic publishers can initiate collaborative book tracks and submit peer-reviewed papers directly inside the Researcher Portal."
+                title="No publications or monographs released yet"
+                description="Verified researchers and academic publishers may initiate collaborative book tracks and submit peer-reviewed papers directly inside the Researcher Portal."
                 action={
                   <Button
                     variant="outline"
@@ -535,9 +561,9 @@ export function HomePage() {
               />
             ) : (
               booksAndPubs.slice(0, 3).map((item) => (
-                <Tilt3DCard key={item.id} maxTilt={4} className="p-6">
+                <Tilt3DCard key={item.id} maxTilt={3.5} className="p-6">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500">
-                    <span className="font-semibold text-[#0891B2]">
+                    <span className="font-semibold text-[#9A7426]">
                       {item.entryType}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -545,13 +571,13 @@ export function HomePage() {
                     <span aria-hidden="true">·</span>
                     <span>{item.stage}</span>
                   </div>
-                  <h3 className="mt-2 font-editorial text-xl font-bold text-[#050816]">
+                  <h3 className="mt-2 font-editorial text-xl font-semibold text-[#0B1F4B]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-2 text-sm leading-relaxed text-[#475569]">
                     {item.summary}
                   </p>
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#ECE7DA] pt-3 text-xs text-slate-500">
                     <span>{item.contributorLabel}</span>
                     {item.targetRelease && (
                       <span className="font-mono">{item.targetRelease}</span>
@@ -564,13 +590,13 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 5: 3D Interactive Research Domains */}
-      <section className="border-y border-slate-200 bg-white py-20 pattern-grid-ivory">
+      {/* SECTION 5: Research Domains */}
+      <section className="border-y border-[#E5DFD0] bg-white py-20 pattern-grid-ivory">
         <div className="mx-auto max-w-[1280px] px-6">
           <SectionHeading
-            kicker="04. Scientific Taxonomy"
-            title="Research Domains & Tracks"
-            description="Pick your arena—or remix multiple disciplines into one cross-domain breakthrough."
+            kicker="04 · Scientific Taxonomy"
+            title="Research Domains & Disciplines"
+            description="Structured research tracks organized across six core scientific disciplines and cross-disciplinary collaborations."
           />
 
           <div className="perspective-stage mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -579,11 +605,11 @@ export function HomePage() {
                 (p) => p.domain === domain,
               ).length;
               const accentGrad =
-                DOMAIN_ACCENTS[domain] || 'from-cyan-400 to-blue-500';
+                DOMAIN_ACCENTS[domain] || 'from-[#0B1F4B] to-[#C9A24B]';
               return (
                 <Tilt3DCard
                   key={domain}
-                  maxTilt={7}
+                  maxTilt={5.5}
                   className="group overflow-hidden"
                 >
                   <button
@@ -595,10 +621,10 @@ export function HomePage() {
                   >
                     <div>
                       <div
-                        className={`mb-5 h-1.5 w-14 rounded-full bg-gradient-to-r ${accentGrad} transition-all duration-300 group-hover:w-24`}
+                        className={`mb-5 h-1 w-14 rounded-full bg-gradient-to-r ${accentGrad} transition-all duration-300 group-hover:w-24`}
                       />
                       <div className="flex items-center justify-between font-mono text-xs text-slate-400">
-                        <span className="font-semibold text-[#0891B2]">
+                        <span className="font-semibold text-[#9A7426]">
                           0{idx + 1}
                         </span>
                         {domainCount > 0 && (
@@ -608,15 +634,15 @@ export function HomePage() {
                           </span>
                         )}
                       </div>
-                      <h3 className="mt-3 font-editorial text-xl font-bold text-[#050816] transition-colors group-hover:text-[#0891B2]">
+                      <h3 className="mt-3 font-editorial text-xl font-semibold text-[#0B1F4B] transition-colors group-hover:text-[#1D4F91]">
                         {domain}
                       </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
                         {DOMAIN_DESCRIPTIONS[domain]}
                       </p>
                     </div>
-                    <div className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#050816] group-hover:text-[#0891B2]">
-                      Explore domain
+                    <div className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B1F4B] group-hover:text-[#9A7426]">
+                      Explore discipline
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>
                   </button>
@@ -627,36 +653,36 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 6: 3D 7-Stage Research Pipeline */}
+      {/* SECTION 6: Seven-Stage Research Lifecycle */}
       <section className="mx-auto max-w-[1280px] px-6 py-20">
         <SectionHeading
-          kicker="05. Seven-Stage Architecture"
+          kicker="05 · Seven-Stage Architecture"
           title="How Research Collaboration Works"
-          description="Zero guesswork. Every project moves cleanly through 7 transparent milestones from raw idea to archived, verifiable proof."
+          description="Every project follows a transparent seven-stage progression so research leads, fellows, and reviewers share exact milestone accountability."
         />
 
         <ol className="perspective-stage mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-7">
           {RESEARCH_STAGES.map((stage, idx) => (
             <li key={stage} className="h-full">
               <Tilt3DCard
-                maxTilt={8}
+                maxTilt={6}
                 className="flex h-full flex-col justify-between p-5"
               >
                 <div>
-                  <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#0891B2] tabular-nums">
+                  <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#9A7426] tabular-nums">
                     <Layers className="h-3 w-3" />
                     0{idx + 1}
                   </span>
-                  <h3 className="mt-2.5 font-editorial text-base font-bold text-[#050816]">
+                  <h3 className="mt-2.5 font-editorial text-base font-semibold text-[#0B1F4B]">
                     {stage}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                  <p className="mt-2 text-xs leading-relaxed text-[#475569]">
                     {STAGE_SUMMARIES[stage]}
                   </p>
                 </div>
-                <div className="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                <div className="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-[#EFEAE0]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-emerald-400"
+                    className="h-full rounded-full bg-gradient-to-r from-[#0B1F4B] via-[#1D4F91] to-[#C9A24B]"
                     style={{ width: `${Math.round(((idx + 1) / 7) * 100)}%` }}
                   />
                 </div>
@@ -666,18 +692,18 @@ export function HomePage() {
         </ol>
       </section>
 
-      {/* SECTION 7 & 8: Verified Researchers & Top Research Interns */}
-      <section className="border-y border-slate-200 bg-slate-100/70 py-20">
+      {/* SECTION 7 & 8: Verified Researchers & Hall of Excellence */}
+      <section className="border-y border-[#E5DFD0] bg-[#F3EFE6] py-20">
         <div className="mx-auto max-w-[1280px] space-y-20 px-6">
           <div>
             <SectionHeading
-              kicker="06. Verified Faculty & Independent Leads"
+              kicker="06 · Verified Faculty & Independent Leads"
               title="Featured Verified Researchers"
-              description="Only real, admin-verified researchers appear here. Zero placeholder profiles."
+              description="Only administrator-verified researchers appear in our public directory. No placeholder profiles or unverified affiliations."
               action={
                 <AppLink
                   to="/researchers"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#050816] hover:text-[#0891B2]"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B1F4B] hover:text-[#9A7426]"
                 >
                   Researcher Directory
                   <ArrowRight className="h-4 w-4" />
@@ -690,9 +716,9 @@ export function HomePage() {
                 <Skeleton className="h-36 w-full" />
               ) : researchers.length === 0 ? (
                 <EmptyState
-                  kicker="Founding Cohort Open"
-                  title="Verified researcher directory is open for founding leads"
-                  description="We never fabricate researcher profiles. Independent researchers, faculty, and lab leads can sign in, get verified, and launch cohorts."
+                  kicker="Founding Verification Open"
+                  title="Verified researcher directory is accepting founding leads"
+                  description="In accordance with our integrity charter, we never display fabricated profiles. Independent researchers, faculty, and institutional leads may apply for verification."
                   action={
                     <Button
                       variant="primary"
@@ -705,11 +731,11 @@ export function HomePage() {
               ) : (
                 <div className="grid gap-6 md:grid-cols-3">
                   {researchers.slice(0, 6).map((r) => (
-                    <Tilt3DCard key={r.id} maxTilt={5} className="p-6">
-                      <p className="font-mono text-xs font-semibold text-emerald-600">
+                    <Tilt3DCard key={r.id} maxTilt={4} className="p-6">
+                      <p className="font-mono text-xs font-semibold text-[#9A7426]">
                         Verified Researcher
                       </p>
-                      <h3 className="mt-2 font-editorial text-xl font-bold text-[#050816]">
+                      <h3 className="mt-2 font-editorial text-xl font-semibold text-[#0B1F4B]">
                         {r.fullName}
                       </h3>
                       {r.affiliationNote && (
@@ -718,12 +744,12 @@ export function HomePage() {
                         </p>
                       )}
                       {r.bio && (
-                        <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                        <p className="mt-3 text-sm leading-relaxed text-[#475569]">
                           {r.bio}
                         </p>
                       )}
                       {r.domains.length > 0 && (
-                        <p className="mt-4 font-mono text-xs text-[#0891B2]">
+                        <p className="mt-4 font-mono text-xs text-[#1D4F91]">
                           {r.domains.join(' · ')}
                         </p>
                       )}
@@ -736,13 +762,13 @@ export function HomePage() {
 
           <div>
             <SectionHeading
-              kicker="07. Hall of Excellence · Consent-Governed"
-              title="Top Research Interns"
-              description="Interns are spotlighted strictly when they enable public attribution consent inside their Intern Portal."
+              kicker="07 · Hall of Excellence · Consent-Governed"
+              title="Commended Research Fellows"
+              description="Interns and fellows are recognized publicly strictly when they enable opt-in attribution consent inside their portal."
               action={
                 <AppLink
                   to="/hall-of-excellence"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#050816] hover:text-[#0891B2]"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B1F4B] hover:text-[#9A7426]"
                 >
                   Hall of Excellence
                   <ArrowRight className="h-4 w-4" />
@@ -756,8 +782,8 @@ export function HomePage() {
               ) : interns.length === 0 ? (
                 <EmptyState
                   kicker="Consent-First Recognition"
-                  title="No intern profiles publicly listed yet"
-                  description="We never publish fake intern names or placeholder awards. Enrolled fellows can toggle public showcase consent anytime inside their portal."
+                  title="No public honorees listed yet"
+                  description="We never publish placeholder names or fabricated distinctions. Enrolled fellows may manage public recognition consent inside their Intern Portal."
                   action={
                     <Button
                       variant="outline"
@@ -770,12 +796,12 @@ export function HomePage() {
               ) : (
                 <div className="grid gap-6 md:grid-cols-3">
                   {interns.slice(0, 6).map((intern) => (
-                    <Tilt3DCard key={intern.id} maxTilt={5} className="p-6">
-                      <p className="font-mono text-xs font-semibold text-[#0891B2]">
+                    <Tilt3DCard key={intern.id} maxTilt={4} className="p-6">
+                      <p className="font-mono text-xs font-semibold text-[#1D4F91]">
                         {intern.internDistinction ||
-                          'Research Intern · Consent Verified'}
+                          'Research Fellow · Consent Verified'}
                       </p>
-                      <h3 className="mt-2 font-editorial text-xl font-bold text-[#050816]">
+                      <h3 className="mt-2 font-editorial text-xl font-semibold text-[#0B1F4B]">
                         {intern.fullName}
                       </h3>
                       {intern.affiliationNote && (
@@ -784,7 +810,7 @@ export function HomePage() {
                         </p>
                       )}
                       {intern.bio && (
-                        <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                        <p className="mt-3 text-sm leading-relaxed text-[#475569]">
                           {intern.bio}
                         </p>
                       )}
@@ -800,9 +826,9 @@ export function HomePage() {
       {/* SECTION 9: Live Research Discussions */}
       <section className="mx-auto max-w-[1280px] px-6 py-20">
         <SectionHeading
-          kicker="08. Scientific Colloquia & Working Groups"
+          kicker="08 · Scientific Colloquia & Working Groups"
           title="Upcoming Live Research Discussions"
-          description="Open interdisciplinary seminars and live working sessions hosted by verified research leads."
+          description="Open interdisciplinary seminars and working sessions hosted by verified research leads."
           action={
             <Button variant="outline" onClick={() => navigate('/contact')}>
               Propose a Session Topic
@@ -817,37 +843,37 @@ export function HomePage() {
             <div className="md:col-span-2">
               <EmptyState
                 kicker="Colloquium Calendar"
-                title="No live sessions scheduled yet"
-                description="Verified researchers and administrators publish upcoming live seminars directly from their portals—check back soon or pitch a colloquium topic."
+                title="No live discussions scheduled yet"
+                description="Verified researchers and administrators publish upcoming seminars directly from their portals. You may propose a colloquium topic through our contact desk."
               />
             </div>
           ) : (
             discussions.map((session) => (
               <Tilt3DCard
                 key={session.id}
-                maxTilt={5}
+                maxTilt={4}
                 className="flex flex-col justify-between p-6"
               >
                 <div>
                   <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500">
-                    <span className="font-semibold text-[#0891B2]">
+                    <span className="font-semibold text-[#9A7426]">
                       {session.domain}
                     </span>
                     <span aria-hidden="true">·</span>
                     <span>{session.format}</span>
                   </div>
-                  <h3 className="mt-2.5 font-editorial text-xl font-bold text-[#050816]">
+                  <h3 className="mt-2.5 font-editorial text-xl font-semibold text-[#0B1F4B]">
                     {session.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
                     {session.topicSummary}
                   </p>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-4 text-xs">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#ECE7DA] pt-4 text-xs">
                   <div className="space-y-1 text-slate-600">
-                    <div className="flex items-center gap-1.5 font-mono text-[#050816]">
-                      <Calendar className="h-3.5 w-3.5 text-[#0891B2]" />
+                    <div className="flex items-center gap-1.5 font-mono text-[#0B1F4B]">
+                      <Calendar className="h-3.5 w-3.5 text-[#9A7426]" />
                       {session.scheduledAt}
                     </div>
                     <div>{session.hostLabel}</div>
@@ -866,26 +892,26 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 10: Research Integrity & Principles (Dark 3D Stage) */}
-      <section className="relative overflow-hidden border-t border-white/10 bg-[#050816] py-20 text-[#F8FAFC] pattern-grid-dark">
+      {/* SECTION 10: Institutional Charter & Integrity (Deep Sapphire + Gold) */}
+      <section className="relative overflow-hidden border-t border-[#DFBD69]/25 bg-[#061129] py-20 text-[#FAF9F5] pattern-grid-dark">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-1/3 h-80 w-80 rounded-full bg-cyan-500/15 blur-[110px]"
+          className="pointer-events-none absolute -bottom-24 left-1/3 h-80 w-80 rounded-full bg-[#C9A24B]/14 blur-[120px]"
         />
         <div className="relative mx-auto max-w-[1280px] px-6">
-          <div className="grid items-stretch gap-12 lg:grid-cols-12">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="flex flex-col justify-between lg:col-span-7">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#22D3EE]">
-                  09. Institutional Charter
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#DFBD69]">
+                  09 · Institutional Charter
                 </p>
-                <h2 className="mt-2 font-editorial text-3xl font-bold tracking-tight text-[#F8FAFC] md:text-4xl [text-wrap:balance]">
+                <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-[#FAF9F5] md:text-4xl [text-wrap:balance]">
                   Research Integrity & Collaboration Principles
                 </h2>
                 <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300">
-                  Real science needs real receipts. Eerevna Labs enforces
-                  transparent authorship, reproducible documentation, and zero
-                  synthetic credentials across every cohort.
+                  Credible scholarship demands transparent governance. Eerevna
+                  Labs enforces clear authorship, reproducible documentation,
+                  and independently verifiable credentials across every cohort.
                 </p>
 
                 <div className="perspective-stage mt-8 grid gap-5 sm:grid-cols-2">
@@ -893,13 +919,13 @@ export function HomePage() {
                     <Tilt3DCard
                       key={item.index}
                       dark
-                      maxTilt={6}
+                      maxTilt={5}
                       className="p-5"
                     >
-                      <span className="font-mono text-xs font-semibold text-[#22D3EE]">
+                      <span className="font-mono text-xs font-semibold text-[#DFBD69]">
                         {item.index}.
                       </span>
-                      <h3 className="mt-2 font-editorial text-lg font-bold text-[#F8FAFC]">
+                      <h3 className="mt-2 font-editorial text-lg font-semibold text-[#FAF9F5]">
                         {item.title}
                       </h3>
                       <p className="mt-2 text-xs leading-relaxed text-slate-300">
@@ -912,8 +938,7 @@ export function HomePage() {
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Button
-                  variant="ivory"
-                  className="bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#050816] border-0 font-bold"
+                  variant="gold"
                   onClick={() => navigate('/verify')}
                 >
                   <ShieldCheck className="h-4 w-4" />
@@ -926,16 +951,20 @@ export function HomePage() {
                   <BookOpen className="h-4 w-4" />
                   Read Full Charter
                 </Button>
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#DFBD69]/80">
+                  <Globe className="h-3.5 w-3.5" />
+                  eerevna.world
+                </span>
               </div>
             </div>
 
             <div className="lg:col-span-5">
-              <Tilt3DCard dark maxTilt={5} className="h-full p-2.5">
+              <Tilt3DCard dark maxTilt={4} className="p-3">
                 <EditorialImage
                   src={EDITORIAL_ASSETS.interdisciplinaryGeometry}
-                  alt="Precision optical interferometry and computational lattice model illustrating empirical rigor"
+                  alt="Translucent royal sapphire polyhedron intertwined with champagne gold orbital rings"
                   caption="Fig. 02 — Reproducible experimental calibration and interdisciplinary evidence architecture."
-                  aspectClass="aspect-[4/3] lg:h-full"
+                  aspectClass="aspect-[4/3]"
                   dark
                 />
               </Tilt3DCard>

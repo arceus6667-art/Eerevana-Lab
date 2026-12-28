@@ -36,9 +36,9 @@ function statusAccent(status: string): string {
       return 'text-[#B91C1C]';
     case 'Under Review':
     case 'Submitted':
-      return 'text-[#0891B2]';
+      return 'text-[#1D4F91]';
     default:
-      return 'text-[#5B4B8A]';
+      return 'text-[#9A7426]';
   }
 }
 
@@ -109,13 +109,13 @@ export function AssignedTasksView({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E2DFD7] pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DFD0] pb-4">
         <div>
-          <p className="font-mono text-xs text-[#5B4B8A]">
+          <p className="font-mono text-xs text-[#9A7426]">
             Lifecycle: Assigned → In Progress → Submitted → Under Review →
             Revision Required / Approved
           </p>
-          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
             Assigned Research Tasks & Evaluation Rubrics
           </h1>
         </div>
@@ -155,7 +155,7 @@ export function AssignedTasksView({
             return (
               <article
                 key={task.id}
-                className="border border-[#E2DFD7] bg-white p-6 space-y-4"
+                className="border border-[#E5DFD0] bg-white p-6 space-y-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="max-w-2xl">
@@ -166,7 +166,7 @@ export function AssignedTasksView({
                       · Priority: {task.priority} · Due {task.deadline}
                       {task.projectTitle ? ` · ${task.projectTitle}` : ''}
                     </p>
-                    <h2 className="mt-1.5 font-editorial text-xl font-medium text-[#060B18]">
+                    <h2 className="mt-1.5 font-editorial text-xl font-medium text-[#061129]">
                       {task.title}
                     </h2>
                     <p className="mt-1 text-xs text-[#64748B]">
@@ -205,7 +205,7 @@ export function AssignedTasksView({
                   </div>
                 </div>
 
-                <div className="grid gap-4 border-t border-[#ECE9E1] pt-4 md:grid-cols-2">
+                <div className="grid gap-4 border-t border-[#ECE7DA] pt-4 md:grid-cols-2">
                   <div>
                     <p className="font-mono text-[11px] text-[#64748B]">
                       Description
@@ -225,15 +225,15 @@ export function AssignedTasksView({
                 </div>
 
                 {(task.attachmentUrl || task.submissionLink) && (
-                  <div className="flex flex-wrap gap-6 border-t border-[#ECE9E1] pt-3 text-xs">
+                  <div className="flex flex-wrap gap-6 border-t border-[#ECE7DA] pt-3 text-xs">
                     {task.attachmentUrl && (
                       <a
                         href={task.attachmentUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 font-medium text-[#0C1427] underline underline-offset-2"
+                        className="inline-flex items-center gap-1.5 font-medium text-[#0B1F4B] underline underline-offset-2"
                       >
-                        <FileText className="h-3.5 w-3.5 text-[#5B4B8A]" />
+                        <FileText className="h-3.5 w-3.5 text-[#9A7426]" />
                         Mentor Reference Attachment
                         <ExternalLink className="h-3 w-3" />
                       </a>
@@ -243,7 +243,7 @@ export function AssignedTasksView({
                         href={task.submissionLink}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 font-medium text-[#0891B2] underline underline-offset-2"
+                        className="inline-flex items-center gap-1.5 font-medium text-[#1D4F91] underline underline-offset-2"
                       >
                         Latest Submission Link
                         <ExternalLink className="h-3 w-3" />
@@ -253,8 +253,8 @@ export function AssignedTasksView({
                 )}
 
                 {task.mentorComments && (
-                  <div className="border border-[#E2DFD7] bg-[#FAF9F6] p-4">
-                    <p className="font-mono text-[11px] text-[#5B4B8A]">
+                  <div className="border border-[#E5DFD0] bg-[#FAF9F5] p-4">
+                    <p className="font-mono text-[11px] text-[#9A7426]">
                       Mentor Evaluation & Feedback
                     </p>
                     <p className="mt-1 text-sm leading-relaxed text-[#0F172A]">
@@ -264,30 +264,30 @@ export function AssignedTasksView({
                 )}
 
                 {task.rubric.length > 0 && (
-                  <div className="border-t border-[#ECE9E1] pt-4">
+                  <div className="border-t border-[#ECE7DA] pt-4">
                     <div className="flex items-center justify-between">
                       <p className="font-mono text-xs text-[#475569]">
                         Evaluation Rubric
                       </p>
                       {scoredItems.length > 0 && (
-                        <p className="font-mono text-xs font-medium text-[#060B18] tabular-nums">
+                        <p className="font-mono text-xs font-medium text-[#061129] tabular-nums">
                           Score: {totalScore} / {totalMax}
                         </p>
                       )}
                     </div>
-                    <div className="mt-2 overflow-x-auto border border-[#ECE9E1]">
+                    <div className="mt-2 overflow-x-auto border border-[#ECE7DA]">
                       <table className="w-full text-left text-xs">
-                        <thead className="border-b border-[#ECE9E1] bg-[#FAF9F6] font-mono text-[11px] text-[#64748B]">
+                        <thead className="border-b border-[#ECE7DA] bg-[#FAF9F5] font-mono text-[11px] text-[#64748B]">
                           <tr>
                             <th className="px-3 py-2">Criterion</th>
                             <th className="px-3 py-2">Score</th>
                             <th className="px-3 py-2">Evaluator Note</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#ECE9E1]">
+                        <tbody className="divide-y divide-[#ECE7DA]">
                           {task.rubric.map((r, i) => (
                             <tr key={`${task.id}-rubric-${i}`}>
-                              <td className="px-3 py-2 font-medium text-[#060B18]">
+                              <td className="px-3 py-2 font-medium text-[#061129]">
                                 {r.criterion}
                               </td>
                               <td className="px-3 py-2 font-mono tabular-nums text-[#334155]">
@@ -309,9 +309,9 @@ export function AssignedTasksView({
                 {activeSubmitId === task.id && (
                   <form
                     onSubmit={(e) => void handleSubmit(e, task.id)}
-                    className="space-y-4 border border-[#0C1427] bg-[#FAF9F6] p-5"
+                    className="space-y-4 border border-[#0B1F4B] bg-[#FAF9F5] p-5"
                   >
-                    <p className="font-mono text-xs text-[#0891B2]">
+                    <p className="font-mono text-xs text-[#1D4F91]">
                       Record Deliverable Version {task.versionHistory.length + 1}
                     </p>
                     <div>
@@ -362,7 +362,7 @@ export function AssignedTasksView({
                 )}
 
                 {task.versionHistory.length > 0 && (
-                  <div className="border-t border-[#ECE9E1] pt-3">
+                  <div className="border-t border-[#ECE7DA] pt-3">
                     <button
                       type="button"
                       onClick={() =>
@@ -370,7 +370,7 @@ export function AssignedTasksView({
                           expandedHistoryId === task.id ? null : task.id,
                         )
                       }
-                      className="inline-flex items-center gap-1.5 font-mono text-xs text-[#5B4B8A] hover:text-[#060B18] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs text-[#9A7426] hover:text-[#061129] cursor-pointer"
                     >
                       <History className="h-3.5 w-3.5" />
                       {expandedHistoryId === task.id ? 'Hide' : 'View'} Version
@@ -380,7 +380,7 @@ export function AssignedTasksView({
                       <div className="mt-3 space-y-2 border-l border-[#CBD5E1] pl-4">
                         {task.versionHistory.map((v) => (
                           <div key={v.version} className="text-xs">
-                            <p className="font-mono text-[#060B18]">
+                            <p className="font-mono text-[#061129]">
                               Version {v.version} ·{' '}
                               {new Date(v.submittedAt).toLocaleString()}
                             </p>
@@ -389,7 +389,7 @@ export function AssignedTasksView({
                               href={v.submissionLink}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-[#0891B2] underline"
+                              className="text-[#1D4F91] underline"
                             >
                               {v.submissionLink}
                             </a>
@@ -411,11 +411,11 @@ export function AssignedTasksView({
 export function LiveSessionsView({ sessions }: { sessions: CohortSession[] }) {
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#0891B2]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#1D4F91]">
           Remote · Every Friday & Sunday · 7:00 PM – 9:00 PM Asia/Kolkata
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Weekly Live Research Sessions & Individual Reviews
         </h1>
         <p className="mt-1 text-sm text-[#475569]">
@@ -437,15 +437,15 @@ export function LiveSessionsView({ sessions }: { sessions: CohortSession[] }) {
           {sessions.map((s) => (
             <article
               key={s.id}
-              className="border border-[#E2DFD7] bg-white p-6 space-y-3"
+              className="border border-[#E5DFD0] bg-white p-6 space-y-3"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <p className="font-mono text-xs text-[#5B4B8A]">
+                  <p className="font-mono text-xs text-[#9A7426]">
                     {s.sessionDay} · {s.sessionDate} · 7:00 PM – 9:00 PM{' '}
                     {s.timezone} · {s.activityType}
                   </p>
-                  <h2 className="mt-1 font-editorial text-xl font-medium text-[#060B18]">
+                  <h2 className="mt-1 font-editorial text-xl font-medium text-[#061129]">
                     {s.title}
                   </h2>
                   <p className="mt-0.5 text-xs text-[#64748B]">
@@ -472,7 +472,7 @@ export function LiveSessionsView({ sessions }: { sessions: CohortSession[] }) {
                       href={s.meetingLink}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 border border-[#0C1427] bg-[#0C1427] px-3 py-1.5 text-xs font-medium text-[#FAF9F6] hover:bg-[#14203B]"
+                      className="inline-flex items-center gap-1.5 border border-[#0B1F4B] bg-[#0B1F4B] px-3 py-1.5 text-xs font-medium text-[#FAF9F5] hover:bg-[#132E6B]"
                     >
                       <Video className="h-3.5 w-3.5" />
                       Join Live Session
@@ -486,8 +486,8 @@ export function LiveSessionsView({ sessions }: { sessions: CohortSession[] }) {
               </p>
 
               {s.myReviewNote && (
-                <div className="border-t border-[#ECE9E1] pt-3 text-xs text-[#334155]">
-                  <strong className="font-mono text-[#5B4B8A]">
+                <div className="border-t border-[#ECE7DA] pt-3 text-xs text-[#334155]">
+                  <strong className="font-mono text-[#9A7426]">
                     Individual Mentor Review Note:
                   </strong>{' '}
                   {s.myReviewNote}
@@ -569,12 +569,12 @@ export function CalendarView({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E2DFD7] pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DFD0] pb-4">
         <div>
-          <p className="font-mono text-xs text-[#5B4B8A]">
+          <p className="font-mono text-xs text-[#9A7426]">
             Synchronized Research Timeline
           </p>
-          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
             Programme Calendar
           </h1>
           <p className="mt-1 text-sm text-[#475569]">
@@ -609,23 +609,23 @@ export function CalendarView({
           description="Scheduled Friday/Sunday live sessions and assigned task deadlines will populate your timeline automatically."
         />
       ) : (
-        <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+        <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
           {events.map((ev) => (
             <div
               key={ev.id}
               className="grid gap-3 p-5 sm:grid-cols-12 sm:items-center"
             >
-              <div className="flex items-center gap-2 font-mono text-xs text-[#060B18] tabular-nums sm:col-span-3">
-                <CalendarIcon className="h-3.5 w-3.5 text-[#0891B2]" />
+              <div className="flex items-center gap-2 font-mono text-xs text-[#061129] tabular-nums sm:col-span-3">
+                <CalendarIcon className="h-3.5 w-3.5 text-[#1D4F91]" />
                 {ev.date}
               </div>
               <div className="sm:col-span-2">
-                <span className="font-mono text-xs text-[#5B4B8A]">
+                <span className="font-mono text-xs text-[#9A7426]">
                   {ev.kind}
                 </span>
               </div>
               <div className="sm:col-span-7">
-                <p className="font-medium text-[#060B18]">{ev.title}</p>
+                <p className="font-medium text-[#061129]">{ev.title}</p>
                 <p className="mt-0.5 text-xs text-[#64748B]">{ev.detail}</p>
               </div>
             </div>
@@ -698,11 +698,11 @@ export function ResourcesView({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#0891B2]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#1D4F91]">
           Authorized Two-Way Research Exchange
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Shared Research Resources
         </h1>
         <p className="mt-1 text-sm text-[#475569]">
@@ -713,9 +713,9 @@ export function ResourcesView({
 
       <form
         onSubmit={(e) => void handleShare(e)}
-        className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+        className="space-y-4 border border-[#E5DFD0] bg-white p-6"
       >
-        <div className="flex items-center gap-2 font-mono text-xs text-[#5B4B8A]">
+        <div className="flex items-center gap-2 font-mono text-xs text-[#9A7426]">
           <Upload className="h-3.5 w-3.5" />
           Share Resource with Research Mentor (Intern to Researcher)
         </div>
@@ -774,7 +774,7 @@ export function ResourcesView({
 
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+          <h2 className="font-editorial text-xl font-medium text-[#061129]">
             Shared Library ({filtered.length})
           </h2>
           <div className="flex gap-2">
@@ -798,17 +798,17 @@ export function ResourcesView({
             description="Resources shared by your mentor or uploaded by you will appear here immediately."
           />
         ) : (
-          <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+          <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
             {filtered.map((r) => (
               <article
                 key={r.id}
                 className="flex flex-wrap items-start justify-between gap-4 p-5"
               >
                 <div className="max-w-2xl space-y-1">
-                  <p className="font-mono text-xs text-[#0891B2]">
+                  <p className="font-mono text-xs text-[#1D4F91]">
                     {r.direction} · {r.category} · Shared by {r.uploaderName}
                   </p>
-                  <h3 className="font-medium text-[#060B18]">{r.title}</h3>
+                  <h3 className="font-medium text-[#061129]">{r.title}</h3>
                   <p className="text-sm text-[#475569]">{r.description}</p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -816,7 +816,7 @@ export function ResourcesView({
                     href={r.resourceUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 border border-[#E2DFD7] px-3 py-1.5 text-xs font-medium text-[#060B18] hover:border-[#0C1427]"
+                    className="inline-flex items-center gap-1.5 border border-[#E5DFD0] px-3 py-1.5 text-xs font-medium text-[#061129] hover:border-[#0B1F4B]"
                   >
                     Open Resource
                     <ExternalLink className="h-3.5 w-3.5" />

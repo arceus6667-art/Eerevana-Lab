@@ -155,11 +155,11 @@ export function ContributionsView({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#5B4B8A]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#9A7426]">
           Auditable Research Record
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Contributions & Approved Milestones
         </h1>
         <p className="mt-1 text-sm text-[#475569]">
@@ -171,7 +171,7 @@ export function ContributionsView({
 
       <form
         onSubmit={(e) => void handleCreate(e)}
-        className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+        className="space-y-4 border border-[#E5DFD0] bg-white p-6"
       >
         <div className="grid gap-4 md:grid-cols-2">
           <div>
@@ -233,11 +233,11 @@ export function ContributionsView({
           description="Record verifiable milestones above for mentor review and approval."
         />
       ) : (
-        <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+        <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
           {contributions.map((c) => (
             <article key={c.id} className="p-5 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="font-mono text-xs text-[#5B4B8A]">
+                <p className="font-mono text-xs text-[#9A7426]">
                   {c.contributionType} ·{' '}
                   {new Date(c.createdAt).toLocaleDateString()}
                 </p>
@@ -253,7 +253,7 @@ export function ContributionsView({
                     : 'Logged · Pending Approval'}
                 </span>
               </div>
-              <h3 className="font-editorial text-lg font-medium text-[#060B18]">
+              <h3 className="font-editorial text-lg font-medium text-[#061129]">
                 {c.title}
               </h3>
               <p className="text-sm leading-relaxed text-[#475569]">
@@ -264,7 +264,7 @@ export function ContributionsView({
                   href={c.artifactUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0891B2] underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1D4F91] underline"
                 >
                   View Evidence Artifact
                   <ExternalLink className="h-3 w-3" />
@@ -277,12 +277,12 @@ export function ContributionsView({
 
       {/* CRediT Dual-Acknowledgment Authorship Ledger */}
       {creditRecords.length > 0 && (
-        <div className="space-y-4 border-t border-[#E2DFD7] pt-6">
+        <div className="space-y-4 border-t border-[#E5DFD0] pt-6">
           <div>
-            <p className="font-mono text-xs text-[#0891B2]">
+            <p className="font-mono text-xs text-[#1D4F91]">
               CRediT Authorship & Dual Acknowledgment Ledger
             </p>
-            <h2 className="mt-1 font-editorial text-xl font-medium text-[#060B18]">
+            <h2 className="mt-1 font-editorial text-xl font-medium text-[#061129]">
               Verified CRediT Contribution Records ({creditRecords.length})
             </h2>
           </div>
@@ -290,19 +290,19 @@ export function ContributionsView({
             {creditRecords.map((rec) => (
               <article
                 key={rec.id}
-                className="border border-[#E2DFD7] bg-white p-5 space-y-3 text-xs"
+                className="border border-[#E5DFD0] bg-white p-5 space-y-3 text-xs"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="font-mono text-[#5B4B8A]">
+                    <p className="font-mono text-[#9A7426]">
                       {rec.projectTitle || `Project #${rec.projectId}`} ·{' '}
                       {rec.creditRoles.join(' · ')}
                     </p>
-                    <p className="mt-1 text-sm text-[#060B18]">
+                    <p className="mt-1 text-sm text-[#061129]">
                       {rec.contributionSummary}
                     </p>
                   </div>
-                  <span className="font-mono font-medium text-[#0891B2]">
+                  <span className="font-mono font-medium text-[#1D4F91]">
                     {rec.authorshipAgreementStatus}
                   </span>
                 </div>
@@ -312,7 +312,7 @@ export function ContributionsView({
                     {rec.authorshipOrderNote}
                   </p>
                 )}
-                <div className="flex flex-wrap items-center gap-2 border-t border-[#ECE9E1] pt-3">
+                <div className="flex flex-wrap items-center gap-2 border-t border-[#ECE7DA] pt-3">
                   {!rec.internAcknowledged ? (
                     <Button
                       size="sm"
@@ -357,7 +357,7 @@ export function ContributionsView({
                 )}
 
                 {disputeId === rec.id && (
-                  <div className="border border-[#0C1427] bg-[#FAF9F6] p-3 space-y-2">
+                  <div className="border border-[#0B1F4B] bg-[#FAF9F5] p-3 space-y-2">
                     <Textarea
                       rows={2}
                       value={disputeReason}
@@ -449,11 +449,11 @@ export function ResearchJournalView({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#5B4B8A]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#9A7426]">
           Chronological Scientific Log
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Research Journal
         </h1>
         <p className="mt-1 text-sm text-[#475569]">
@@ -464,7 +464,7 @@ export function ResearchJournalView({
 
       <form
         onSubmit={(e) => void handleSave(e)}
-        className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+        className="space-y-4 border border-[#E5DFD0] bg-white p-6"
       >
         <div className="grid gap-4 md:grid-cols-3">
           <div>
@@ -524,7 +524,7 @@ export function ResearchJournalView({
                 type="checkbox"
                 checked={mentorShared}
                 onChange={(e) => setMentorShared(e.target.checked)}
-                className="h-4 w-4 accent-[#0C1427]"
+                className="h-4 w-4 accent-[#0B1F4B]"
               />
               Mark entry as ready for mentor discussion during weekly live
               review
@@ -547,29 +547,29 @@ export function ResearchJournalView({
           {entries.map((entry) => (
             <article
               key={entry.id}
-              className="border border-[#E2DFD7] bg-white p-5 space-y-2.5"
+              className="border border-[#E5DFD0] bg-white p-5 space-y-2.5"
             >
-              <p className="font-mono text-xs text-[#0891B2]">
+              <p className="font-mono text-xs text-[#1D4F91]">
                 {entry.entryDate}
                 {entry.mentorShared ? ' · Flagged for Mentor Review' : ''}
               </p>
-              <h3 className="font-editorial text-lg font-medium text-[#060B18]">
+              <h3 className="font-editorial text-lg font-medium text-[#061129]">
                 {entry.title}
               </h3>
               <p className="whitespace-pre-line text-sm leading-relaxed text-[#334155]">
                 {entry.reflections}
               </p>
               {(entry.blockers || entry.nextSteps) && (
-                <div className="grid gap-3 border-t border-[#ECE9E1] pt-3 text-xs md:grid-cols-2">
+                <div className="grid gap-3 border-t border-[#ECE7DA] pt-3 text-xs md:grid-cols-2">
                   {entry.blockers && (
                     <p className="text-[#475569]">
-                      <strong className="text-[#060B18]">Blockers:</strong>{' '}
+                      <strong className="text-[#061129]">Blockers:</strong>{' '}
                       {entry.blockers}
                     </p>
                   )}
                   {entry.nextSteps && (
                     <p className="text-[#475569]">
-                      <strong className="text-[#060B18]">Next Steps:</strong>{' '}
+                      <strong className="text-[#061129]">Next Steps:</strong>{' '}
                       {entry.nextSteps}
                     </p>
                   )}
@@ -590,11 +590,11 @@ export function PublicationsView({
 }) {
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#5B4B8A]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#9A7426]">
           Verified Editorial & Manuscript Catalog
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Publications & Book Tracks
         </h1>
         <p className="mt-1 text-sm text-[#475569]">
@@ -620,9 +620,9 @@ export function PublicationsView({
           {publications.map((pub) => (
             <article
               key={pub.id}
-              className="border border-[#E2DFD7] bg-white p-5 space-y-2"
+              className="border border-[#E5DFD0] bg-white p-5 space-y-2"
             >
-              <p className="font-mono text-xs text-[#5B4B8A]">
+              <p className="font-mono text-xs text-[#9A7426]">
                 {pub.entryType} · {pub.domain} · {pub.stage} ·{' '}
                 {pub.isVerified
                   ? 'Verified Record'
@@ -630,7 +630,7 @@ export function PublicationsView({
                     ? 'Editorial Draft'
                     : 'In Progress'}
               </p>
-              <h3 className="font-editorial text-xl font-medium text-[#060B18]">
+              <h3 className="font-editorial text-xl font-medium text-[#061129]">
                 {pub.title}
               </h3>
               <p className="text-xs text-[#64748B]">{pub.contributorLabel}</p>
@@ -668,11 +668,11 @@ export function CertificatesView({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#0891B2]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#1D4F91]">
           Authorized Governance · QR-Based Public Verification
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Certificates, Letters & Credentials
         </h1>
         <p className="mt-1 text-sm text-[#475569]">
@@ -700,7 +700,7 @@ export function CertificatesView({
             return (
               <article
                 key={c.id}
-                className="grid gap-6 border border-[#E2DFD7] bg-white p-6 md:grid-cols-12 md:items-center"
+                className="grid gap-6 border border-[#E5DFD0] bg-white p-6 md:grid-cols-12 md:items-center"
               >
                 <div className="space-y-2 md:col-span-9">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
@@ -709,13 +709,13 @@ export function CertificatesView({
                       {c.status}
                     </span>
                     <span className="text-[#CBD5E1]">·</span>
-                    <span className="text-[#5B4B8A]">
+                    <span className="text-[#9A7426]">
                       {c.documentCategory || 'Completion Certificate'}
                     </span>
                     <span className="text-[#CBD5E1]">·</span>
-                    <span className="text-[#0891B2]">{c.verificationCode}</span>
+                    <span className="text-[#1D4F91]">{c.verificationCode}</span>
                   </div>
-                  <h2 className="font-editorial text-2xl font-medium text-[#060B18]">
+                  <h2 className="font-editorial text-2xl font-medium text-[#061129]">
                     {c.credentialType}
                   </h2>
                   <p className="text-sm text-[#334155]">
@@ -754,12 +754,12 @@ export function CertificatesView({
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center justify-center border border-[#ECE9E1] bg-[#FAF9F6] p-4 md:col-span-3">
+                <div className="flex flex-col items-center justify-center border border-[#ECE7DA] bg-[#FAF9F5] p-4 md:col-span-3">
                   <QRCodeSVG
                     value={verifyUrl}
                     size={112}
-                    bgColor="#FAF9F6"
-                    fgColor="#060B18"
+                    bgColor="#FAF9F5"
+                    fgColor="#061129"
                     level="M"
                   />
                   <p className="mt-2 text-center font-mono text-[10px] text-[#64748B]">
@@ -863,11 +863,11 @@ export function ResearchProfileView({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#5B4B8A]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#9A7426]">
           Academic Identity & Consent Controls
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Research Profile & External Identifiers
         </h1>
         <p className="mt-1 text-sm text-[#475569]">
@@ -879,7 +879,7 @@ export function ResearchProfileView({
 
       <form
         onSubmit={(e) => void handleSave(e)}
-        className="space-y-6 border border-[#E2DFD7] bg-white p-6"
+        className="space-y-6 border border-[#E5DFD0] bg-white p-6"
       >
         <div className="grid gap-4 md:grid-cols-2">
           <div>
@@ -923,9 +923,9 @@ export function ResearchProfileView({
         </div>
 
         {/* Academic Identity Links */}
-        <div className="space-y-4 border-t border-[#ECE9E1] pt-5">
+        <div className="space-y-4 border-t border-[#ECE7DA] pt-5">
           <div>
-            <p className="font-mono text-xs text-[#0891B2]">
+            <p className="font-mono text-xs text-[#1D4F91]">
               External Academic Identity Links
             </p>
             <p className="mt-1 text-xs text-[#475569]">
@@ -957,8 +957,8 @@ export function ResearchProfileView({
         </div>
 
         {/* Consent & Hall of Excellence Nomination */}
-        <div className="space-y-4 border-t border-[#ECE9E1] pt-5">
-          <p className="font-mono text-xs text-[#5B4B8A]">
+        <div className="space-y-4 border-t border-[#ECE7DA] pt-5">
+          <p className="font-mono text-xs text-[#9A7426]">
             Consent-Based Public Visibility & Hall of Excellence
           </p>
           <label className="flex items-start gap-3 text-sm text-[#334155] cursor-pointer">
@@ -966,7 +966,7 @@ export function ResearchProfileView({
               type="checkbox"
               checked={publicInternConsent}
               onChange={(e) => setPublicInternConsent(e.target.checked)}
-              className="mt-1 h-4 w-4 accent-[#0C1427]"
+              className="mt-1 h-4 w-4 accent-[#0B1F4B]"
             />
             <span>
               <strong>Consent to Public Intern Directory & Recognition:</strong>{' '}
@@ -980,7 +980,7 @@ export function ResearchProfileView({
               type="checkbox"
               checked={publicResearcherConsent}
               onChange={(e) => setPublicResearcherConsent(e.target.checked)}
-              className="mt-1 h-4 w-4 accent-[#0C1427]"
+              className="mt-1 h-4 w-4 accent-[#0B1F4B]"
             />
             <span>
               <strong>Consent to Public Researcher Profile:</strong> Allow my
@@ -989,12 +989,12 @@ export function ResearchProfileView({
             </span>
           </label>
 
-          <div className="border border-[#ECE9E1] bg-[#FAF9F6] p-4 space-y-3">
+          <div className="border border-[#ECE7DA] bg-[#FAF9F5] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-medium text-sm text-[#060B18]">
+              <p className="font-medium text-sm text-[#061129]">
                 Hall of Excellence Nomination Status
               </p>
-              <span className="font-mono text-xs font-medium text-[#0891B2]">
+              <span className="font-mono text-xs font-medium text-[#1D4F91]">
                 {profile.hallNominationStatus}
               </span>
             </div>
@@ -1029,12 +1029,12 @@ export function ResearchProfileView({
       </form>
 
       {/* Official Academic Identity Creation Guide */}
-      <div className="border border-[#E2DFD7] bg-white p-6 space-y-4">
+      <div className="border border-[#E5DFD0] bg-white p-6 space-y-4">
         <div>
-          <p className="font-mono text-xs text-[#5B4B8A]">
+          <p className="font-mono text-xs text-[#9A7426]">
             Official External Account Setup Guide
           </p>
-          <h2 className="mt-1 font-editorial text-xl font-medium text-[#060B18]">
+          <h2 className="mt-1 font-editorial text-xl font-medium text-[#061129]">
             Create Verified Academic Identifiers
           </h2>
           <p className="mt-1 text-xs text-[#475569]">
@@ -1047,17 +1047,17 @@ export function ResearchProfileView({
           {ACADEMIC_IDENTITY_PLATFORMS.map((p) => (
             <div
               key={p.key}
-              className="flex items-start justify-between gap-3 border border-[#ECE9E1] bg-[#FAF9F6] p-3.5"
+              className="flex items-start justify-between gap-3 border border-[#ECE7DA] bg-[#FAF9F5] p-3.5"
             >
               <div>
-                <p className="text-sm font-medium text-[#060B18]">{p.label}</p>
+                <p className="text-sm font-medium text-[#061129]">{p.label}</p>
                 <p className="mt-0.5 text-xs text-[#64748B]">{p.guidance}</p>
               </div>
               <a
                 href={p.registerUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-[#0891B2] hover:underline"
+                className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-[#1D4F91] hover:underline"
               >
                 Official Site
                 <ExternalLink className="h-3 w-3" />
@@ -1093,12 +1093,12 @@ export function NotificationsView({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E2DFD7] pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DFD0] pb-4">
         <div>
-          <p className="font-mono text-xs text-[#0891B2]">
+          <p className="font-mono text-xs text-[#1D4F91]">
             Portal Activity & Mentor Alerts
           </p>
-          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
             Notifications ({unreadCount} Unread)
           </h1>
         </div>
@@ -1116,20 +1116,20 @@ export function NotificationsView({
           description="Updates on applications, assigned tasks, mentor feedback, live session attendance, and issued credentials will appear here."
         />
       ) : (
-        <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+        <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
           {notifications.map((n) => (
             <div
               key={n.id}
               className={`flex flex-wrap items-start justify-between gap-4 p-5 ${
-                n.isRead ? 'bg-white' : 'bg-[#F7F5EF]'
+                n.isRead ? 'bg-white' : 'bg-[#FAF8F2]'
               }`}
             >
               <div className="space-y-1">
-                <p className="font-mono text-xs text-[#5B4B8A]">
+                <p className="font-mono text-xs text-[#9A7426]">
                   {n.category} · {new Date(n.createdAt).toLocaleString()}
                   {!n.isRead ? ' · Unread' : ''}
                 </p>
-                <h3 className="font-medium text-[#060B18]">{n.title}</h3>
+                <h3 className="font-medium text-[#061129]">{n.title}</h3>
                 <p className="text-sm text-[#475569]">{n.message}</p>
               </div>
               <div className="flex items-center gap-2">
@@ -1206,32 +1206,32 @@ export function SupportSettingsView({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#5B4B8A]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#9A7426]">
           Intern Support Desk & Programme Settings
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Support & Settings
         </h1>
       </div>
 
       {/* Programme Policy Summary */}
-      <div className="grid gap-4 border border-[#E2DFD7] bg-[#F7F5EF] p-5 text-xs text-[#334155] md:grid-cols-3">
+      <div className="grid gap-4 border border-[#E5DFD0] bg-[#FAF8F2] p-5 text-xs text-[#334155] md:grid-cols-3">
         <div>
-          <p className="font-mono text-[#5B4B8A]">Standard Schedule</p>
-          <p className="mt-1 font-medium text-[#060B18]">
+          <p className="font-mono text-[#9A7426]">Standard Schedule</p>
+          <p className="mt-1 font-medium text-[#061129]">
             Remote · Friday & Sunday · 7:00 PM – 9:00 PM Asia/Kolkata
           </p>
         </div>
         <div>
-          <p className="font-mono text-[#5B4B8A]">Credential Policy</p>
+          <p className="font-mono text-[#9A7426]">Credential Policy</p>
           <p className="mt-1">
             Certificates and letters are generated strictly upon mentor and
             administrator approval with QR public verification.
           </p>
         </div>
         <div>
-          <p className="font-mono text-[#5B4B8A]">Privacy & Ideas</p>
+          <p className="font-mono text-[#9A7426]">Privacy & Ideas</p>
           <p className="mt-1">
             Original ideas remain private by default. Profile listing and Hall
             of Excellence visibility require explicit consent.
@@ -1241,9 +1241,9 @@ export function SupportSettingsView({
 
       <form
         onSubmit={(e) => void handleSubmit(e)}
-        className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+        className="space-y-4 border border-[#E5DFD0] bg-white p-6"
       >
-        <div className="flex items-center gap-2 font-mono text-xs text-[#0891B2]">
+        <div className="flex items-center gap-2 font-mono text-xs text-[#1D4F91]">
           <HelpCircle className="h-3.5 w-3.5" />
           Open a Support Ticket
         </div>
@@ -1291,7 +1291,7 @@ export function SupportSettingsView({
       </form>
 
       <div className="space-y-3">
-        <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+        <h2 className="font-editorial text-xl font-medium text-[#061129]">
           Your Support Requests ({tickets.length})
         </h2>
         {tickets.length === 0 ? (
@@ -1301,21 +1301,21 @@ export function SupportSettingsView({
             description="Use the form above whenever you need assistance with cohort sessions, mentorship, or documentation."
           />
         ) : (
-          <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+          <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
             {tickets.map((t) => (
               <article key={t.id} className="p-5 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-xs text-[#5B4B8A]">
+                  <span className="font-mono text-xs text-[#9A7426]">
                     {t.category} · {new Date(t.createdAt).toLocaleDateString()}
                   </span>
-                  <span className="font-mono text-xs font-medium text-[#0891B2]">
+                  <span className="font-mono text-xs font-medium text-[#1D4F91]">
                     {t.status}
                   </span>
                 </div>
-                <h3 className="font-medium text-[#060B18]">{t.subject}</h3>
+                <h3 className="font-medium text-[#061129]">{t.subject}</h3>
                 <p className="text-sm text-[#475569]">{t.message}</p>
                 {t.adminReply && (
-                  <div className="border border-[#ECE9E1] bg-[#FAF9F6] p-3 text-xs text-[#334155]">
+                  <div className="border border-[#ECE7DA] bg-[#FAF9F5] p-3 text-xs text-[#334155]">
                     <strong className="font-mono text-[#15803D]">
                       Coordinator Reply:
                     </strong>{' '}

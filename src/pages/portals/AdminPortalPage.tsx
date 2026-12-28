@@ -441,11 +441,11 @@ export function AdminPortalPage() {
 
           {activeTab === 'internship-cohorts' && (
             <div className="space-y-8">
-              <div className="border-b border-[#E2DFD7] pb-4">
-                <p className="font-mono text-xs text-[#0891B2]">
+              <div className="border-b border-[#E5DFD0] pb-4">
+                <p className="font-mono text-xs text-[#1D4F91]">
                   Remote Mode · Friday &amp; Sunday · 7:00 PM – 9:00 PM Asia/Kolkata
                 </p>
-                <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+                <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
                   Internship Cohorts, Capacity, Fees &amp; Stipends
                 </h1>
               </div>
@@ -462,9 +462,9 @@ export function AdminPortalPage() {
 
               <form
                 onSubmit={(e) => void handleCreateCohort(e)}
-                className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+                className="space-y-4 border border-[#E5DFD0] bg-white p-6"
               >
-                <p className="font-mono text-xs text-[#5B4B8A]">
+                <p className="font-mono text-xs text-[#9A7426]">
                   Add New Cohort Track
                 </p>
                 <div className="grid gap-4 md:grid-cols-3">
@@ -678,9 +678,9 @@ function CohortConfigRow({
   const [saving, setSaving] = useState(false);
 
   return (
-    <div className="border border-[#E2DFD7] bg-white p-5 space-y-4">
+    <div className="border border-[#E5DFD0] bg-white p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-xs text-[#5B4B8A]">
+        <p className="font-mono text-xs text-[#9A7426]">
           {cohort.durationMonths} Months · {cohort.mode} · {cohort.sessionDays}{' '}
           · {cohort.sessionTime}
         </p>
@@ -689,7 +689,7 @@ function CohortConfigRow({
             type="checkbox"
             checked={isActive}
             onChange={(e) => setIsActive(e.target.checked)}
-            className="h-4 w-4 accent-[#0C1427]"
+            className="h-4 w-4 accent-[#0B1F4B]"
           />
           Active on Public Internships Page
         </label>

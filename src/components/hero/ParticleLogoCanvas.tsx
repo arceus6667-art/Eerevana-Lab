@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { BRAND_ASSETS } from '../../lib/assets.ts';
 
 /**
- * Interactive 3D WebGL Research Core for Eerevna Labs:
- * - Faceted crystalline icosahedron core with physical-style metallic sheen
- * - Outer geodesic wireframe shell
- * - Three tilted 3D orbital torus rings with orbiting telemetry nodes
- * - 3D constellation particle cloud
- * - Pointer-reactive parallax + click-drag 3D spin
+ * Interactive 3D Sapphire & Gold Neural Constellation Stage:
+ * - Faceted sapphire geodesic shell echoing the official Eerevna Labs brain emblem
+ * - Connected luminous champagne-gold neural constellation nodes
+ * - Two tilted burnished-gold orbital rings with precision satellite nodes
+ * - Official final Eerevna Labs logo suspended cleanly at the focal center
+ * - Pointer-reactive parallax + click-drag 3D orbit
  */
 export function ParticleLogoCanvas() {
   const mountRef = useRef<HTMLDivElement | null>(null);
@@ -62,7 +63,7 @@ export function ParticleLogoCanvas() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 0.15, 6.4);
+    camera.position.set(0, 0, 6.4);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: !isSoftwareGl,
@@ -71,7 +72,7 @@ export function ParticleLogoCanvas() {
     });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.1;
     renderer.setPixelRatio(
       isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2),
     );
@@ -79,93 +80,90 @@ export function ParticleLogoCanvas() {
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
 
-    // Three-point + rim studio lighting for crisp 3D depth
-    const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.75);
-    scene.add(ambientLight);
+    // Warm champagne-gold + cerulean studio lighting
+    scene.add(new THREE.AmbientLight(0xf5e5b8, 0.7));
 
-    const keyLight = new THREE.DirectionalLight(0x22d3ee, 2.6);
+    const keyLight = new THREE.DirectionalLight(0xdfbd69, 2.2);
     keyLight.position.set(4.5, 5.5, 5.5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight(0x34d399, 14, 18);
-    rimLight.position.set(-4.2, -2.8, 3.2);
-    scene.add(rimLight);
+    const sapphireRim = new THREE.PointLight(0x2864ab, 16, 20);
+    sapphireRim.position.set(-4.2, -2.5, 3.4);
+    scene.add(sapphireRim);
 
-    const accentLight = new THREE.PointLight(0x3b82f6, 12, 18);
-    accentLight.position.set(3.8, -3.5, -2.5);
-    scene.add(accentLight);
+    const warmAccent = new THREE.PointLight(0xc9a24b, 12, 18);
+    warmAccent.position.set(3.8, -3.2, -2.5);
+    scene.add(warmAccent);
 
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
-    // 1. Central Faceted 3D Crystal Core
-    const coreGeo = new THREE.IcosahedronGeometry(1.05, 0);
-    const coreMat = new THREE.MeshStandardMaterial({
-      color: 0x0ea5e9,
-      emissive: 0x083344,
-      emissiveIntensity: 0.65,
-      metalness: 0.72,
-      roughness: 0.18,
-      flatShading: true,
-    });
-    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-    rootGroup.add(coreMesh);
+    const disposableGeos: THREE.BufferGeometry[] = [];
+    const disposableMats: THREE.Material[] = [];
 
-    // 2. Inner Glowing Octahedron Heart
-    const heartGeo = new THREE.OctahedronGeometry(0.55, 0);
-    const heartMat = new THREE.MeshBasicMaterial({
-      color: 0x67e8f9,
-      wireframe: true,
+    // 1. Subtle Faceted Sapphire Geodesic Aura behind the logo
+    const shellGeo = new THREE.IcosahedronGeometry(2.08, 1);
+    const shellEdges = new THREE.EdgesGeometry(shellGeo);
+    const shellMat = new THREE.LineBasicMaterial({
+      color: 0xc9a24b,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.2,
     });
-    const heartMesh = new THREE.Mesh(heartGeo, heartMat);
-    rootGroup.add(heartMesh);
+    const shellWire = new THREE.LineSegments(shellEdges, shellMat);
+    rootGroup.add(shellWire);
+    disposableGeos.push(shellGeo, shellEdges);
+    disposableMats.push(shellMat);
 
-    // 3. Outer Geodesic Wireframe Cage
-    const cageGeo = new THREE.IcosahedronGeometry(1.42, 1);
-    const cageEdges = new THREE.EdgesGeometry(cageGeo);
-    const cageMat = new THREE.LineBasicMaterial({
-      color: 0x38bdf8,
-      transparent: true,
-      opacity: 0.38,
-    });
-    const cageMesh = new THREE.LineSegments(cageEdges, cageMat);
-    rootGroup.add(cageMesh);
-
-    // 4. Three Tilted 3D Orbital Rings + Orbiting Satellites
+    // 2. Two Tilted Burnished-Gold Orbital Rings with Satellites
     const orbitConfigs = [
-      { radius: 1.92, tube: 0.018, color: 0x22d3ee, rx: 1.15, ry: 0.35, speed: 0.55, satColor: 0x67e8f9 },
-      { radius: 2.22, tube: 0.014, color: 0x34d399, rx: -0.92, ry: 0.78, speed: -0.42, satColor: 0x6ee7b7 },
-      { radius: 2.52, tube: 0.012, color: 0x3b82f6, rx: 0.45, ry: -1.1, speed: 0.31, satColor: 0x93c5fd },
+      {
+        radius: 2.38,
+        tube: 0.014,
+        color: 0xdfbd69,
+        rx: 1.18,
+        ry: 0.36,
+        speed: 0.42,
+        satColor: 0xf5e5b8,
+      },
+      {
+        radius: 2.66,
+        tube: 0.011,
+        color: 0x2864ab,
+        rx: -0.96,
+        ry: 0.72,
+        speed: -0.32,
+        satColor: 0xdfbd69,
+      },
     ];
 
-    const orbitPivots: { pivot: THREE.Group; speed: number; radius: number; sat: THREE.Mesh }[] = [];
-    const disposableGeos: THREE.BufferGeometry[] = [coreGeo, heartGeo, cageGeo, cageEdges];
-    const disposableMats: THREE.Material[] = [coreMat, heartMat, cageMat];
+    const orbitPivots: {
+      pivot: THREE.Group;
+      speed: number;
+      radius: number;
+      sat: THREE.Mesh;
+    }[] = [];
 
     orbitConfigs.forEach((cfg, idx) => {
       const pivot = new THREE.Group();
-      pivot.rotation.set(cfg.rx, cfg.ry, idx * 0.4);
+      pivot.rotation.set(cfg.rx, cfg.ry, idx * 0.45);
 
-      const torusGeo = new THREE.TorusGeometry(cfg.radius, cfg.tube, 16, 96);
+      const torusGeo = new THREE.TorusGeometry(cfg.radius, cfg.tube, 16, 112);
       const torusMat = new THREE.MeshStandardMaterial({
         color: cfg.color,
         emissive: cfg.color,
-        emissiveIntensity: 0.45,
-        metalness: 0.5,
-        roughness: 0.25,
+        emissiveIntensity: 0.35,
+        metalness: 0.78,
+        roughness: 0.24,
         transparent: true,
-        opacity: 0.72,
+        opacity: 0.65,
       });
-      const torus = new THREE.Mesh(torusGeo, torusMat);
-      pivot.add(torus);
+      pivot.add(new THREE.Mesh(torusGeo, torusMat));
 
-      const satGeo = new THREE.SphereGeometry(0.085, 16, 16);
+      const satGeo = new THREE.SphereGeometry(0.068, 16, 16);
       const satMat = new THREE.MeshStandardMaterial({
         color: cfg.satColor,
         emissive: cfg.satColor,
-        emissiveIntensity: 0.9,
+        emissiveIntensity: 0.95,
         roughness: 0.15,
       });
       const sat = new THREE.Mesh(satGeo, satMat);
@@ -178,24 +176,23 @@ export function ParticleLogoCanvas() {
       disposableMats.push(torusMat, satMat);
     });
 
-    // 5. 3D Constellation Starfield Cloud
-    const PARTICLE_COUNT = isMobile ? 90 : 160;
-    const positions = new Float32Array(PARTICLE_COUNT * 3);
-    const colors = new Float32Array(PARTICLE_COUNT * 3);
-    const cCyan = new THREE.Color('#22D3EE');
-    const cMint = new THREE.Color('#34D399');
-    const cWhite = new THREE.Color('#F8FAFC');
+    // 3. 3D Gold & Sapphire Neural Constellation Cloud
+    const NODE_COUNT = isMobile ? 54 : 88;
+    const positions = new Float32Array(NODE_COUNT * 3);
+    const colors = new Float32Array(NODE_COUNT * 3);
+    const cGold = new THREE.Color('#EBD18D');
+    const cWarmGold = new THREE.Color('#C9A24B');
+    const cSapphire = new THREE.Color('#60A5FA');
 
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      // Fibonacci sphere distribution in 3D space
-      const phi = Math.acos(1 - (2 * (i + 0.5)) / PARTICLE_COUNT);
+    for (let i = 0; i < NODE_COUNT; i++) {
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / NODE_COUNT);
       const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      const r = 2.65 + (i % 5) * 0.28;
+      const r = 2.15 + (i % 5) * 0.24;
       positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
       positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
       positions[i * 3 + 2] = r * Math.cos(phi);
 
-      const c = i % 3 === 0 ? cCyan : i % 4 === 0 ? cMint : cWhite;
+      const c = i % 3 === 0 ? cGold : i % 4 === 0 ? cSapphire : cWarmGold;
       colors[i * 3] = c.r;
       colors[i * 3 + 1] = c.g;
       colors[i * 3 + 2] = c.b;
@@ -205,10 +202,10 @@ export function ParticleLogoCanvas() {
     starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     starGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     const starMat = new THREE.PointsMaterial({
-      size: isMobile ? 0.06 : 0.055,
+      size: isMobile ? 0.068 : 0.062,
       vertexColors: true,
       transparent: true,
-      opacity: 0.8,
+      opacity: 0.88,
       sizeAttenuation: true,
     });
     const stars = new THREE.Points(starGeo, starMat);
@@ -216,8 +213,45 @@ export function ParticleLogoCanvas() {
     disposableGeos.push(starGeo);
     disposableMats.push(starMat);
 
-    // Interactive pointer parallax + drag-to-rotate
-    let targetRotX = 0.12;
+    // Subtle connecting gold synaptic lines between nearby outer nodes
+    const lineCoords: number[] = [];
+    const maxDistSq = 1.45 * 1.45;
+    for (let i = 0; i < NODE_COUNT; i++) {
+      let links = 0;
+      for (let j = i + 1; j < NODE_COUNT && links < 2; j++) {
+        const dx = positions[i * 3] - positions[j * 3];
+        const dy = positions[i * 3 + 1] - positions[j * 3 + 1];
+        const dz = positions[i * 3 + 2] - positions[j * 3 + 2];
+        if (dx * dx + dy * dy + dz * dz < maxDistSq) {
+          lineCoords.push(
+            positions[i * 3],
+            positions[i * 3 + 1],
+            positions[i * 3 + 2],
+            positions[j * 3],
+            positions[j * 3 + 1],
+            positions[j * 3 + 2],
+          );
+          links++;
+        }
+      }
+    }
+    const lineGeo = new THREE.BufferGeometry();
+    lineGeo.setAttribute(
+      'position',
+      new THREE.Float32BufferAttribute(lineCoords, 3),
+    );
+    const lineMat = new THREE.LineBasicMaterial({
+      color: 0xdfbd69,
+      transparent: true,
+      opacity: 0.22,
+    });
+    const lines = new THREE.LineSegments(lineGeo, lineMat);
+    rootGroup.add(lines);
+    disposableGeos.push(lineGeo);
+    disposableMats.push(lineMat);
+
+    // Interactive pointer parallax + drag-to-orbit
+    let targetRotX = 0.08;
     let targetRotY = 0;
     let isDragging = false;
     let lastX = 0;
@@ -244,8 +278,8 @@ export function ParticleLogoCanvas() {
         lastX = e.clientX;
         lastY = e.clientY;
       } else {
-        targetRotY = ((e.clientX - rect.left) / rect.width - 0.5) * 0.65;
-        targetRotX = ((e.clientY - rect.top) / rect.height - 0.5) * 0.45;
+        targetRotY = ((e.clientX - rect.left) / rect.width - 0.5) * 0.48;
+        targetRotX = ((e.clientY - rect.top) / rect.height - 0.5) * 0.34;
       }
     };
 
@@ -270,16 +304,11 @@ export function ParticleLogoCanvas() {
       rafId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
 
-      // Smooth float + rotation
-      rootGroup.position.y = Math.sin(t * 1.1) * 0.12;
-      rootGroup.rotation.y += (targetRotY + dragOffsetY + t * 0.14 - rootGroup.rotation.y) * 0.06;
-      rootGroup.rotation.x += (targetRotX + dragOffsetX - rootGroup.rotation.x) * 0.06;
-
-      coreMesh.rotation.y = t * 0.32;
-      coreMesh.rotation.x = t * 0.18;
-      heartMesh.rotation.y = -t * 0.55;
-      cageMesh.rotation.y = -t * 0.16;
-      cageMesh.rotation.z = t * 0.1;
+      rootGroup.rotation.y +=
+        (targetRotY + dragOffsetY + t * 0.09 - rootGroup.rotation.y) * 0.05;
+      rootGroup.rotation.x += (targetRotX + dragOffsetX - rootGroup.rotation.x) * 0.05;
+      shellWire.rotation.y = -t * 0.08;
+      shellWire.rotation.z = t * 0.05;
 
       orbitPivots.forEach((item, idx) => {
         const angle = t * item.speed + idx * 2.1;
@@ -288,10 +317,8 @@ export function ParticleLogoCanvas() {
           Math.sin(angle) * item.radius,
           0,
         );
-        item.pivot.rotation.z += 0.0022 * (idx % 2 === 0 ? 1 : -1);
+        item.pivot.rotation.z += 0.0018 * (idx % 2 === 0 ? 1 : -1);
       });
-
-      stars.rotation.y = t * 0.04;
 
       renderer.render(scene, camera);
     };
@@ -313,38 +340,34 @@ export function ParticleLogoCanvas() {
     };
   }, [reducedMotion]);
 
-  if (reducedMotion || webglUnavailable) {
-    return (
-      <div
-        aria-label="Eerevna Labs 3D Research Emblem"
-        className="relative flex h-[380px] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#070B19] sm:h-[430px]"
-      >
-        <svg viewBox="0 0 260 260" className="h-64 w-64" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="eerevna-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#22D3EE" />
-              <stop offset="100%" stopColor="#34D399" />
-            </linearGradient>
-          </defs>
-          <ellipse cx="130" cy="130" rx="108" ry="44" transform="rotate(-24 130 130)" stroke="#22D3EE" strokeOpacity="0.55" strokeWidth="1.5" />
-          <ellipse cx="130" cy="130" rx="108" ry="44" transform="rotate(34 130 130)" stroke="#34D399" strokeOpacity="0.5" strokeWidth="1.5" />
-          <polygon points="130,52 194,90 194,170 130,208 66,170 66,90" stroke="url(#eerevna-grad)" strokeWidth="2" fill="#0EA5E9" fillOpacity="0.14" />
-          <circle cx="130" cy="130" r="28" fill="#22D3EE" fillOpacity="0.25" stroke="#67E8F9" strokeWidth="1.5" />
-        </svg>
-      </div>
-    );
-  }
-
   return (
-    <div className="relative h-[380px] w-full select-none overflow-hidden rounded-2xl sm:h-[440px]">
-      <div
-        ref={mountRef}
-        aria-label="Interactive 3D Eerevna Labs Research Core — drag to rotate"
-        className="h-full w-full cursor-grab active:cursor-grabbing"
-      />
-      <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-200/70">
-        <span>3D Interactive Core</span>
-        <span>Drag to orbit</span>
+    <div className="relative flex h-[380px] w-full select-none items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_center,rgba(29,79,145,0.45)_0%,rgba(6,17,41,0.98)_72%)] sm:h-[440px]">
+      {!reducedMotion && !webglUnavailable && (
+        <div
+          ref={mountRef}
+          aria-label="Interactive 3D Sapphire and Gold Constellation — drag to rotate"
+          className="absolute inset-0 h-full w-full cursor-grab active:cursor-grabbing"
+        />
+      )}
+
+      {/* Official Final Eerevna Labs Emblem suspended at center */}
+      <div className="pointer-events-none relative z-10 flex flex-col items-center justify-center">
+        <div className="animate-float-slow relative flex items-center justify-center">
+          <div
+            aria-hidden="true"
+            className="absolute h-52 w-52 rounded-full bg-[#DFBD69]/18 blur-3xl sm:h-60 sm:w-60"
+          />
+          <img
+            src={BRAND_ASSETS.logo}
+            alt="Eerevna Labs Official Logo"
+            className="relative h-56 w-56 object-contain drop-shadow-[0_18px_36px_rgba(6,17,41,0.85)] sm:h-64 sm:w-64"
+          />
+        </div>
+      </div>
+
+      <div className="pointer-events-none absolute bottom-3 left-4 right-4 z-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#DFBD69]/80">
+        <span>Eerevna Labs</span>
+        <span>{reducedMotion || webglUnavailable ? 'eerevna.world' : 'Drag to orbit'}</span>
       </div>
     </div>
   );

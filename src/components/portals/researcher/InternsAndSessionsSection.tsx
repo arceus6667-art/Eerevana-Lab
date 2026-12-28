@@ -59,12 +59,12 @@ export function ScopedApplicationsView({
 }) {
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#5B4B8A]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#9A7426]">
           Scoped to Your Authorized Projects · Shortlist · Interview · Request
           Admin Enrollment
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Internship Applications ({applications.length})
         </h1>
       </div>
@@ -150,20 +150,20 @@ function ScopedApplicationCard({
   };
 
   return (
-    <article className="border border-[#E2DFD7] bg-white p-6 space-y-4">
+    <article className="border border-[#E5DFD0] bg-white p-6 space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="font-mono text-xs text-[#5B4B8A]">
+          <p className="font-mono text-xs text-[#9A7426]">
             {application.projectTitle || 'General Track'} ·{' '}
             {application.preferredDuration} ·{' '}
             {application.submissionMode === 'own_idea'
               ? 'Original Research Idea'
               : 'Existing Project'}
           </p>
-          <h3 className="mt-1 font-editorial text-xl font-medium text-[#060B18]">
+          <h3 className="mt-1 font-editorial text-xl font-medium text-[#061129]">
             {application.applicantName}
             {shortlisted && (
-              <span className="ml-2 font-mono text-xs text-[#0891B2]">
+              <span className="ml-2 font-mono text-xs text-[#1D4F91]">
                 · Shortlisted
               </span>
             )}
@@ -174,11 +174,11 @@ function ScopedApplicationCard({
           </p>
         </div>
         <div className="text-right font-mono text-xs">
-          <span className="font-medium text-[#0891B2]">
+          <span className="font-medium text-[#1D4F91]">
             {application.status}
           </span>
           {application.enrollmentApprovalRequested && (
-            <p className="mt-1 text-[11px] text-[#5B4B8A]">
+            <p className="mt-1 text-[11px] text-[#9A7426]">
               Admin Enrollment Approval Pending
             </p>
           )}
@@ -205,9 +205,9 @@ function ScopedApplicationCard({
       </div>
 
       {application.customIdeaTitle && (
-        <div className="border border-[#ECE9E1] bg-[#FAF9F6] p-3 text-xs space-y-1">
-          <p className="font-mono text-[#5B4B8A]">Applicant Proposed Idea</p>
-          <p className="font-medium text-[#060B18]">
+        <div className="border border-[#ECE7DA] bg-[#FAF9F5] p-3 text-xs space-y-1">
+          <p className="font-mono text-[#9A7426]">Applicant Proposed Idea</p>
+          <p className="font-medium text-[#061129]">
             {application.customIdeaTitle}
           </p>
           {application.customIdeaAbstract && (
@@ -227,7 +227,7 @@ function ScopedApplicationCard({
               href={application.cvUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 font-medium text-[#0891B2] underline"
+              className="inline-flex items-center gap-1 font-medium text-[#1D4F91] underline"
             >
               Inspect CV <ExternalLink className="h-3 w-3" />
             </a>
@@ -237,7 +237,7 @@ function ScopedApplicationCard({
               href={application.portfolioUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 font-medium text-[#0891B2] underline"
+              className="inline-flex items-center gap-1 font-medium text-[#1D4F91] underline"
             >
               Inspect Portfolio <ExternalLink className="h-3 w-3" />
             </a>
@@ -245,7 +245,7 @@ function ScopedApplicationCard({
         </div>
       )}
 
-      <div className="grid gap-3 border-t border-[#ECE9E1] pt-4 md:grid-cols-12">
+      <div className="grid gap-3 border-t border-[#ECE7DA] pt-4 md:grid-cols-12">
         <div className="md:col-span-3">
           <Label>Review Status</Label>
           <Select
@@ -287,9 +287,9 @@ function ScopedApplicationCard({
             type="checkbox"
             checked={shortlisted}
             onChange={(e) => setShortlisted(e.target.checked)}
-            className="h-4 w-4 accent-[#0C1427]"
+            className="h-4 w-4 accent-[#0B1F4B]"
           />
-          <Star className="h-3.5 w-3.5 text-[#5B4B8A]" />
+          <Star className="h-3.5 w-3.5 text-[#9A7426]" />
           Shortlist Candidate
         </label>
 
@@ -372,12 +372,12 @@ export function MyResearchInternsView({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#0891B2]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#1D4F91]">
           Active Mentorship Roster · Progress Tracking · Credential
           Recommendations
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           My Research Interns ({interns.length})
         </h1>
       </div>
@@ -393,14 +393,14 @@ export function MyResearchInternsView({
           {interns.map((intern) => (
             <article
               key={`${intern.applicationId}-${intern.userId}`}
-              className="border border-[#E2DFD7] bg-white p-5 space-y-3"
+              className="border border-[#E5DFD0] bg-white p-5 space-y-3"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="font-mono text-xs text-[#5B4B8A]">
+                  <p className="font-mono text-xs text-[#9A7426]">
                     {intern.projectTitle} · {intern.duration}
                   </p>
-                  <h3 className="mt-0.5 font-editorial text-lg font-medium text-[#060B18]">
+                  <h3 className="mt-0.5 font-editorial text-lg font-medium text-[#061129]">
                     {intern.fullName}
                   </h3>
                   <p className="font-mono text-xs text-[#64748B]">
@@ -412,10 +412,10 @@ export function MyResearchInternsView({
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 border-t border-[#ECE9E1] pt-3 text-xs">
+              <div className="grid grid-cols-2 gap-3 border-t border-[#ECE7DA] pt-3 text-xs">
                 <div>
                   <span className="font-mono text-[#64748B]">Tasks Approved</span>
-                  <p className="mt-0.5 font-mono text-sm font-medium text-[#060B18] tabular-nums">
+                  <p className="mt-0.5 font-mono text-sm font-medium text-[#061129] tabular-nums">
                     {intern.tasksApproved} / {intern.tasksTotal}
                   </p>
                 </div>
@@ -423,7 +423,7 @@ export function MyResearchInternsView({
                   <span className="font-mono text-[#64748B]">
                     Fri/Sun Attendance
                   </span>
-                  <p className="mt-0.5 font-mono text-sm font-medium text-[#060B18] tabular-nums">
+                  <p className="mt-0.5 font-mono text-sm font-medium text-[#061129] tabular-nums">
                     {intern.attendancePresent} / {intern.attendanceRecorded}{' '}
                     sessions
                   </p>
@@ -437,9 +437,9 @@ export function MyResearchInternsView({
       {/* Recommend Official Credential */}
       <form
         onSubmit={(e) => void handleRecommend(e)}
-        className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+        className="space-y-4 border border-[#E5DFD0] bg-white p-6"
       >
-        <div className="flex items-center gap-2 font-mono text-xs text-[#5B4B8A]">
+        <div className="flex items-center gap-2 font-mono text-xs text-[#9A7426]">
           <Award className="h-4 w-4" />
           Recommend Official QR-Verified Credential (Administrator Authorization
           Required)
@@ -512,23 +512,23 @@ export function MyResearchInternsView({
 
       {recommendations.length > 0 && (
         <div className="space-y-3">
-          <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+          <h2 className="font-editorial text-xl font-medium text-[#061129]">
             Submitted Credential Recommendations ({recommendations.length})
           </h2>
-          <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+          <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
             {recommendations.map((r) => (
               <div
                 key={r.id}
                 className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs"
               >
                 <div>
-                  <p className="font-mono text-[#5B4B8A]">
+                  <p className="font-mono text-[#9A7426]">
                     {r.documentCategory} · {r.internName || `Intern #${r.internUserId}`}
                     {r.projectTitle ? ` · ${r.projectTitle}` : ''}
                   </p>
                   <p className="mt-1 text-[#334155]">{r.rationale}</p>
                 </div>
-                <span className="font-mono font-medium text-[#0891B2]">
+                <span className="font-mono font-medium text-[#1D4F91]">
                   {r.status}
                 </span>
               </div>
@@ -641,12 +641,12 @@ export function ResearcherLiveSessionsView({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#0891B2]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#1D4F91]">
           Friday & Sunday · 7:00 PM – 9:00 PM Asia/Kolkata · Max 3 Concurrent
           Tracks per Window
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Live Research Sessions & Attendance
         </h1>
       </div>
@@ -654,9 +654,9 @@ export function ResearcherLiveSessionsView({
       <div className="grid gap-6 lg:grid-cols-2">
         <form
           onSubmit={(e) => void handlePropose(e)}
-          className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+          className="space-y-4 border border-[#E5DFD0] bg-white p-6"
         >
-          <div className="flex items-center gap-2 font-mono text-xs text-[#5B4B8A]">
+          <div className="flex items-center gap-2 font-mono text-xs text-[#9A7426]">
             <Video className="h-4 w-4" />
             Propose Live Session (Fri / Sun 7:00–9:00 PM Asia/Kolkata)
           </div>
@@ -762,7 +762,7 @@ export function ResearcherLiveSessionsView({
               type="checkbox"
               checked={individualReviewSlots}
               onChange={(e) => setIndividualReviewSlots(e.target.checked)}
-              className="h-4 w-4 accent-[#0C1427]"
+              className="h-4 w-4 accent-[#0B1F4B]"
             />
             Includes individual mentor progress review slots
           </label>
@@ -774,9 +774,9 @@ export function ResearcherLiveSessionsView({
 
         <form
           onSubmit={(e) => void handleRecordAttendance(e)}
-          className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+          className="space-y-4 border border-[#E5DFD0] bg-white p-6"
         >
-          <p className="font-mono text-xs text-[#0891B2]">
+          <p className="font-mono text-xs text-[#1D4F91]">
             Record Attendance & Individual Progress Review Feedback
           </p>
           <div>
@@ -851,21 +851,21 @@ export function ResearcherLiveSessionsView({
 
       {/* Scheduled & Proposed Sessions List */}
       <div className="space-y-3">
-        <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+        <h2 className="font-editorial text-xl font-medium text-[#061129]">
           Cohort Session Schedule ({sessions.length})
         </h2>
-        <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+        <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
           {sessions.map((s) => (
             <div
               key={s.id}
               className="flex flex-wrap items-start justify-between gap-4 p-5 text-xs"
             >
               <div className="max-w-2xl space-y-1">
-                <p className="font-mono text-[#5B4B8A]">
+                <p className="font-mono text-[#9A7426]">
                   {s.sessionDay} · {s.sessionDate} · 7:00 PM – 9:00 PM{' '}
                   {s.timezone} · {s.activityType}
                 </p>
-                <h3 className="text-base font-editorial font-medium text-[#060B18]">
+                <h3 className="text-base font-editorial font-medium text-[#061129]">
                   {s.title}
                 </h3>
                 <p className="text-[#475569]">{s.agenda}</p>
@@ -940,20 +940,20 @@ export function ResearcherResourcesView({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#5B4B8A]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#9A7426]">
           Authorized Two-Way Academic Repository (Researcher ↔ Intern)
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Shared Research Resources ({resources.length})
         </h1>
       </div>
 
       <form
         onSubmit={(e) => void handleShare(e)}
-        className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+        className="space-y-4 border border-[#E5DFD0] bg-white p-6"
       >
-        <div className="flex items-center gap-2 font-mono text-xs text-[#0891B2]">
+        <div className="flex items-center gap-2 font-mono text-xs text-[#1D4F91]">
           <Upload className="h-3.5 w-3.5" />
           Share Resource (Researcher to Intern)
         </div>
@@ -1034,17 +1034,17 @@ export function ResearcherResourcesView({
           description="Share datasets, literature matrices, or LaTeX templates above."
         />
       ) : (
-        <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+        <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
           {resources.map((r) => (
             <div
               key={r.id}
               className="flex flex-wrap items-center justify-between gap-4 p-5 text-xs"
             >
               <div>
-                <p className="font-mono text-[#0891B2]">
+                <p className="font-mono text-[#1D4F91]">
                   {r.direction} · {r.category} · {r.uploaderName}
                 </p>
-                <p className="mt-1 text-sm font-medium text-[#060B18]">
+                <p className="mt-1 text-sm font-medium text-[#061129]">
                   {r.title}
                 </p>
                 <p className="mt-0.5 text-[#475569]">{r.description}</p>
@@ -1053,7 +1053,7 @@ export function ResearcherResourcesView({
                 href={r.resourceUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-[#0C1427] underline"
+                className="inline-flex items-center gap-1 font-medium text-[#0B1F4B] underline"
               >
                 Open <ExternalLink className="h-3.5 w-3.5" />
               </a>

@@ -48,9 +48,9 @@ export function ResearchLibraryPage() {
 
   return (
     <PublicLayout>
-      <section className="border-b border-[#E2DFD7] bg-[#0C1427] py-14 text-[#FAF9F6] pattern-grid-dark">
+      <section className="border-b border-[#E5DFD0] bg-[#0B1F4B] py-14 text-[#FAF9F5] pattern-grid-dark">
         <div className="mx-auto max-w-[1280px] px-6">
-          <p className="font-mono text-xs text-[#38BDF8]">
+          <p className="font-mono text-xs text-[#DFBD69]">
             Open Methodological Repository
           </p>
           <h1 className="mt-2 font-editorial text-3xl font-medium md:text-4xl">
@@ -88,14 +88,14 @@ export function ResearchLibraryPage() {
             briefs.map((item) => (
               <article
                 key={item.id}
-                className="border border-[#E2DFD7] bg-white p-6"
+                className="border border-[#E5DFD0] bg-white p-6"
               >
-                <p className="font-mono text-xs text-[#5B4B8A]">
+                <p className="font-mono text-xs text-[#9A7426]">
                   {item.domain} ·{' '}
                   {item.isDraft ? 'Working Draft Reference' : 'Verified Brief'} ·{' '}
                   {item.stage}
                 </p>
-                <h2 className="mt-2 font-editorial text-2xl font-medium text-[#060B18]">
+                <h2 className="mt-2 font-editorial text-2xl font-medium text-[#061129]">
                   {item.title}
                 </h2>
                 <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#475569]">
@@ -137,9 +137,9 @@ export function PublicationsPage() {
 
   return (
     <PublicLayout>
-      <section className="border-b border-[#E2DFD7] bg-[#0C1427] py-14 text-[#FAF9F6] pattern-grid-dark">
+      <section className="border-b border-[#E5DFD0] bg-[#0B1F4B] py-14 text-[#FAF9F5] pattern-grid-dark">
         <div className="mx-auto max-w-[1280px] px-6">
-          <p className="font-mono text-xs text-[#38BDF8]">
+          <p className="font-mono text-xs text-[#DFBD69]">
             Verified Scientific Output
           </p>
           <h1 className="mt-2 font-editorial text-3xl font-medium md:text-4xl">
@@ -177,10 +177,10 @@ export function PublicationsPage() {
             {items.map((pub) => (
               <article
                 key={pub.id}
-                className="border border-[#E2DFD7] bg-white p-6"
+                className="border border-[#E5DFD0] bg-white p-6"
               >
                 <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#475569]">
-                  <span className="text-[#5B4B8A] font-medium">
+                  <span className="text-[#9A7426] font-medium">
                     {pub.domain}
                   </span>
                   <span aria-hidden="true">·</span>
@@ -190,7 +190,7 @@ export function PublicationsPage() {
                   <span aria-hidden="true">·</span>
                   <span>{pub.stage}</span>
                 </div>
-                <h2 className="mt-2 font-editorial text-2xl font-medium text-[#060B18]">
+                <h2 className="mt-2 font-editorial text-2xl font-medium text-[#061129]">
                   {pub.title}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#475569]">
@@ -232,9 +232,9 @@ export function BooksPage() {
 
   return (
     <PublicLayout>
-      <section className="border-b border-[#E2DFD7] bg-[#0C1427] py-14 text-[#FAF9F6] pattern-grid-dark">
+      <section className="border-b border-[#E5DFD0] bg-[#0B1F4B] py-14 text-[#FAF9F5] pattern-grid-dark">
         <div className="mx-auto max-w-[1280px] px-6">
-          <p className="font-mono text-xs text-[#38BDF8]">
+          <p className="font-mono text-xs text-[#DFBD69]">
             Collaborative Academic Publishing
           </p>
           <h1 className="mt-2 font-editorial text-3xl font-medium md:text-4xl">
@@ -256,8 +256,8 @@ export function BooksPage() {
               caption="Structured monograph authoring with transparent contributor attribution."
               aspectClass="aspect-[4/3]"
             />
-            <div className="mt-6 border border-[#E2DFD7] bg-[#F3F0E8] p-6">
-              <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+            <div className="mt-6 border border-[#E5DFD0] bg-[#F3EFE6] p-6">
+              <h2 className="font-editorial text-lg font-medium text-[#061129]">
                 Partner as an Editor or Publisher
               </h2>
               <p className="mt-2 text-xs leading-relaxed text-[#475569]">
@@ -293,20 +293,20 @@ export function BooksPage() {
               books.map((book) => (
                 <article
                   key={book.id}
-                  className="border border-[#E2DFD7] bg-white p-6 space-y-4"
+                  className="border border-[#E5DFD0] bg-white p-6 space-y-4"
                 >
-                  <div className="font-mono text-xs text-[#5B4B8A]">
+                  <div className="font-mono text-xs text-[#9A7426]">
                     {book.domain} ·{' '}
                     {book.isDraft ? 'Development Draft' : 'Verified Edition'}
                   </div>
-                  <h3 className="font-editorial text-2xl font-medium text-[#060B18]">
+                  <h3 className="font-editorial text-2xl font-medium text-[#061129]">
                     {book.title}
                   </h3>
                   <p className="text-sm leading-relaxed text-[#475569]">
                     {book.summary}
                   </p>
                   <StageProgressBar stage={book.stage} />
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#ECE9E1] pt-3 text-xs text-[#64748B]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#ECE7DA] pt-3 text-xs text-[#64748B]">
                     <span>{book.contributorLabel}</span>
                     {book.targetRelease && (
                       <span className="font-mono">{book.targetRelease}</span>
@@ -345,11 +345,11 @@ export function ResearchersPage() {
 
   return (
     <PublicLayout>
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#070B19] py-16 text-[#F8FAFC]">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#061129] py-16 text-[#F8FAFC]">
         <div className="mx-auto max-w-[1280px] px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8]">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#DFBD69]">
                 Verified Scholarly Directory
               </p>
               <h1 className="mt-2 font-editorial text-3xl font-semibold md:text-5xl">
@@ -394,7 +394,7 @@ export function ResearchersPage() {
                 <p className="font-mono text-xs text-[#15803D]">
                   Verified Researcher
                 </p>
-                <h2 className="mt-2 font-editorial text-xl font-semibold text-[#060B18]">
+                <h2 className="mt-2 font-editorial text-xl font-semibold text-[#061129]">
                   {person.fullName}
                 </h2>
                 {person.affiliationNote && (
@@ -408,7 +408,7 @@ export function ResearchersPage() {
                   </p>
                 )}
                 {person.domains.length > 0 && (
-                  <p className="mt-4 font-mono text-xs text-[#0891B2]">
+                  <p className="mt-4 font-mono text-xs text-[#1D4F91]">
                     {person.domains.join(' · ')}
                   </p>
                 )}
@@ -444,9 +444,9 @@ export function HallOfExcellencePage() {
 
   return (
     <PublicLayout>
-      <section className="border-b border-[#E2DFD7] bg-[#0C1427] py-14 text-[#FAF9F6] pattern-grid-dark">
+      <section className="border-b border-[#E5DFD0] bg-[#0B1F4B] py-14 text-[#FAF9F5] pattern-grid-dark">
         <div className="mx-auto max-w-[1280px] px-6">
-          <p className="font-mono text-xs text-[#38BDF8]">
+          <p className="font-mono text-xs text-[#DFBD69]">
             Consent-Governed Academic Recognition
           </p>
           <h1 className="mt-2 font-editorial text-3xl font-medium md:text-4xl">
@@ -483,12 +483,12 @@ export function HallOfExcellencePage() {
             {interns.map((intern) => (
               <article
                 key={intern.id}
-                className="border border-[#E2DFD7] bg-white p-6"
+                className="border border-[#E5DFD0] bg-white p-6"
               >
-                <p className="font-mono text-xs text-[#0891B2]">
+                <p className="font-mono text-xs text-[#1D4F91]">
                   {intern.internDistinction || 'Commended Research Intern'}
                 </p>
-                <h2 className="mt-2 font-editorial text-xl font-medium text-[#060B18]">
+                <h2 className="mt-2 font-editorial text-xl font-medium text-[#061129]">
                   {intern.fullName}
                 </h2>
                 {intern.affiliationNote && (
@@ -502,7 +502,7 @@ export function HallOfExcellencePage() {
                   </p>
                 )}
                 {intern.domains.length > 0 && (
-                  <p className="mt-4 font-mono text-xs text-[#5B4B8A]">
+                  <p className="mt-4 font-mono text-xs text-[#9A7426]">
                     {intern.domains.join(' · ')}
                   </p>
                 )}

@@ -9,20 +9,20 @@ interface Tilt3DCardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Interactive 3D perspective card with smooth pointer-driven rotation
- * and subtle specular highlight sheen. Respects reduced-motion preferences.
+ * Interactive 3D perspective card with subtle pointer-driven tilt
+ * and warm champagne-gold specular sheen matching the Eerevna Labs logo.
  */
 export function Tilt3DCard({
   children,
   className,
-  maxTilt = 8,
+  maxTilt = 6,
   glare = true,
   dark = false,
   ...props
 }: Tilt3DCardProps) {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [transform, setTransform] = useState(
-    'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)',
+    'perspective(1050px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)',
   );
   const [glarePos, setGlarePos] = useState({ x: 50, y: 50, opacity: 0 });
 
@@ -45,7 +45,7 @@ export function Tilt3DCard({
     const rotX = (0.5 - py) * (maxTilt * 2);
 
     setTransform(
-      `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.018, 1.018, 1.018)`,
+      `perspective(1050px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.014, 1.014, 1.014)`,
     );
     setGlarePos({
       x: Math.round(px * 100),
@@ -56,7 +56,7 @@ export function Tilt3DCard({
 
   const handlePointerLeave = () => {
     setTransform(
-      'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)',
+      'perspective(1050px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)',
     );
     setGlarePos((prev) => ({ ...prev, opacity: 0 }));
   };
@@ -72,11 +72,13 @@ export function Tilt3DCard({
         transition:
           glarePos.opacity === 1
             ? 'transform 90ms ease-out'
-            : 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
+            : 'transform 450ms cubic-bezier(0.22, 1, 0.36, 1)',
       }}
       className={cn(
         'relative will-change-transform rounded-2xl',
-        dark ? 'surface-3d-dark' : 'surface-3d-light border border-slate-200/90',
+        dark
+          ? 'surface-3d-dark'
+          : 'surface-3d-light border border-[#E5DFD0]',
         className,
       )}
       {...props}
@@ -88,8 +90,8 @@ export function Tilt3DCard({
           style={{
             opacity: glarePos.opacity,
             background: dark
-              ? `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(34, 211, 238, 0.16), transparent 55%)`
-              : `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(6, 182, 212, 0.12), transparent 55%)`,
+              ? `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(223, 189, 105, 0.16), transparent 55%)`
+              : `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(201, 162, 75, 0.11), transparent 58%)`,
           }}
         />
       )}

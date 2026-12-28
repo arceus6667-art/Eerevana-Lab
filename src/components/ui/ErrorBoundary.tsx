@@ -31,7 +31,7 @@ export class ErrorBoundary extends React.Component<
       return (
         <div
           role="alert"
-          className="mx-auto my-16 max-w-xl border border-[#E2DFD7] bg-white p-8 text-[#0F172A]"
+          className="mx-auto my-16 max-w-xl border border-[#E5DFD0] bg-white p-8 text-[#0F172A]"
         >
           <div className="flex items-center gap-3 text-[#B91C1C]">
             <AlertTriangle className="h-5 w-5 shrink-0" />
@@ -48,7 +48,7 @@ export class ErrorBoundary extends React.Component<
               this.setState({ hasError: false, message: '' });
               window.location.reload();
             }}
-            className="mt-6 inline-flex items-center gap-2 bg-[#0C1427] px-4 py-2 text-sm font-medium text-[#FAF9F6] transition-colors hover:bg-[#14203B]"
+            className="mt-6 inline-flex items-center gap-2 bg-[#0B1F4B] px-4 py-2 text-sm font-medium text-[#FAF9F5] transition-colors hover:bg-[#132E6B]"
           >
             <RotateCcw className="h-4 w-4" />
             Reload Page

@@ -208,11 +208,11 @@ export function BooksAndManuscriptsView({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#5B4B8A]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#9A7426]">
           Monographs & Edited Volumes · Chapter Assignment · Editorial Review
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Manuscripts & Book Development Module
         </h1>
       </div>
@@ -220,9 +220,9 @@ export function BooksAndManuscriptsView({
       {/* Create Book Project */}
       <form
         onSubmit={(e) => void handleCreateBook(e)}
-        className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+        className="space-y-4 border border-[#E5DFD0] bg-white p-6"
       >
-        <div className="flex items-center gap-2 font-mono text-xs text-[#0891B2]">
+        <div className="flex items-center gap-2 font-mono text-xs text-[#1D4F91]">
           <BookOpen className="h-3.5 w-3.5" />
           Initiate Book / Monograph Project
         </div>
@@ -339,16 +339,16 @@ export function BooksAndManuscriptsView({
             return (
               <article
                 key={book.id}
-                className="border border-[#E2DFD7] bg-white p-6 space-y-4"
+                className="border border-[#E5DFD0] bg-white p-6 space-y-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="max-w-2xl space-y-1">
-                    <p className="font-mono text-xs text-[#5B4B8A]">
+                    <p className="font-mono text-xs text-[#9A7426]">
                       {book.domain} · {book.chapters.length} Chapters ·{' '}
                       {totalWords.toLocaleString()} Words
                       {book.targetPublisher ? ` · ${book.targetPublisher}` : ''}
                     </p>
-                    <h2 className="font-editorial text-2xl font-medium text-[#060B18]">
+                    <h2 className="font-editorial text-2xl font-medium text-[#061129]">
                       {book.title}
                     </h2>
                     {book.subtitle && (
@@ -395,10 +395,10 @@ export function BooksAndManuscriptsView({
                 </p>
 
                 {isExpanded && (
-                  <div className="space-y-5 border-t border-[#ECE9E1] pt-5">
+                  <div className="space-y-5 border-t border-[#ECE7DA] pt-5">
                     {/* Chapter List */}
                     <div className="space-y-3">
-                      <p className="font-mono text-xs text-[#0891B2]">
+                      <p className="font-mono text-xs text-[#1D4F91]">
                         Chapter Plan & Editorial Review ({book.chapters.length})
                       </p>
                       {book.chapters.length === 0 ? (
@@ -420,9 +420,9 @@ export function BooksAndManuscriptsView({
                     {/* Add Chapter Form */}
                     <form
                       onSubmit={(e) => void handleAddChapter(e, book.id)}
-                      className="space-y-3 border border-[#E2DFD7] bg-[#FAF9F6] p-4"
+                      className="space-y-3 border border-[#E5DFD0] bg-[#FAF9F5] p-4"
                     >
-                      <p className="font-mono text-xs text-[#5B4B8A]">
+                      <p className="font-mono text-xs text-[#9A7426]">
                         Plan & Assign New Chapter
                       </p>
                       <div className="grid gap-3 md:grid-cols-12">
@@ -523,14 +523,14 @@ function ChapterReviewRow({
   const [saving, setSaving] = useState(false);
 
   return (
-    <div className="border border-[#E2DFD7] bg-white p-4 space-y-3 text-xs">
+    <div className="border border-[#E5DFD0] bg-white p-4 space-y-3 text-xs">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="font-mono text-[#5B4B8A]">
+          <p className="font-mono text-[#9A7426]">
             Chapter {chapter.chapterNumber} · Author: {chapter.assignedAuthorName}{' '}
             · {chapter.wordCount.toLocaleString()} words
           </p>
-          <p className="mt-0.5 text-sm font-medium text-[#060B18]">
+          <p className="mt-0.5 text-sm font-medium text-[#061129]">
             {chapter.title}
           </p>
         </div>
@@ -539,7 +539,7 @@ function ChapterReviewRow({
             href={chapter.manuscriptUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 font-medium text-[#0891B2] underline"
+            className="inline-flex items-center gap-1 font-medium text-[#1D4F91] underline"
           >
             Draft Link
             <ExternalLink className="h-3 w-3" />
@@ -616,11 +616,11 @@ export function ResearchAnalyticsView({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#0891B2]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#1D4F91]">
           Live PostgreSQL Queries · Scoped to Your Authorized Portfolio
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Research Analytics & Mentorship Metrics
         </h1>
       </div>
@@ -646,10 +646,10 @@ export function ResearchAnalyticsView({
         ].map((kpi) => (
           <div
             key={kpi.label}
-            className="border border-[#E2DFD7] bg-white p-5 space-y-1"
+            className="border border-[#E5DFD0] bg-white p-5 space-y-1"
           >
             <p className="font-mono text-xs text-[#64748B]">{kpi.label}</p>
-            <p className="font-editorial text-3xl font-medium text-[#060B18] tabular-nums">
+            <p className="font-editorial text-3xl font-medium text-[#061129] tabular-nums">
               {kpi.value}
             </p>
           </div>
@@ -657,14 +657,14 @@ export function ResearchAnalyticsView({
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="border border-[#E2DFD7] bg-white p-6 space-y-4">
-          <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+        <div className="border border-[#E5DFD0] bg-white p-6 space-y-4">
+          <h2 className="font-editorial text-lg font-medium text-[#061129]">
             Projects by Seven-Stage Progression
           </h2>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={dashboard.projectsByStage}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#ECE9E1" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#ECE7DA" />
                 <XAxis
                   dataKey="stage"
                   tick={{ fontSize: 10, fill: '#475569' }}
@@ -675,20 +675,20 @@ export function ResearchAnalyticsView({
                 />
                 <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Bar dataKey="count" fill="#0C1427" />
+                <Bar dataKey="count" fill="#0B1F4B" />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="border border-[#E2DFD7] bg-white p-6 space-y-4">
-          <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+        <div className="border border-[#E5DFD0] bg-white p-6 space-y-4">
+          <h2 className="font-editorial text-lg font-medium text-[#061129]">
             CRediT Contribution Role Distribution
           </h2>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={dashboard.creditRoleDistribution}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#ECE9E1" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#ECE7DA" />
                 <XAxis
                   dataKey="role"
                   tick={{ fontSize: 10, fill: '#475569' }}
@@ -699,14 +699,14 @@ export function ResearchAnalyticsView({
                 />
                 <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Bar dataKey="count" fill="#5B4B8A" />
+                <Bar dataKey="count" fill="#9A7426" />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="border border-[#E2DFD7] bg-white p-6 space-y-4">
-          <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+        <div className="border border-[#E5DFD0] bg-white p-6 space-y-4">
+          <h2 className="font-editorial text-lg font-medium text-[#061129]">
             Application Funnel Breakdown
           </h2>
           {dashboard.applicationsByStatus.length === 0 ? (
@@ -717,22 +717,22 @@ export function ResearchAnalyticsView({
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={dashboard.applicationsByStatus}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#ECE9E1" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#ECE7DA" />
                   <XAxis
                     dataKey="status"
                     tick={{ fontSize: 10, fill: '#475569' }}
                   />
                   <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                   <Tooltip />
-                  <Bar dataKey="count" fill="#0891B2" />
+                  <Bar dataKey="count" fill="#1D4F91" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           )}
         </div>
 
-        <div className="border border-[#E2DFD7] bg-white p-6 space-y-4">
-          <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+        <div className="border border-[#E5DFD0] bg-white p-6 space-y-4">
+          <h2 className="font-editorial text-lg font-medium text-[#061129]">
             Mentored Task Lifecycle Status
           </h2>
           {dashboard.tasksByStatus.length === 0 ? (
@@ -743,7 +743,7 @@ export function ResearchAnalyticsView({
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={dashboard.tasksByStatus}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#ECE9E1" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#ECE7DA" />
                   <XAxis
                     dataKey="status"
                     tick={{ fontSize: 10, fill: '#475569' }}
@@ -764,15 +764,15 @@ export function ResearchAnalyticsView({
 export function ResearcherProfileView() {
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#5B4B8A]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#9A7426]">
           Scholarly Credentials, Identity Links & Affiliation Verification
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Research Profile & Verification Record
         </h1>
       </div>
-      <div className="border border-[#E2DFD7] bg-white p-6 md:p-8">
+      <div className="border border-[#E5DFD0] bg-white p-6 md:p-8">
         <ResearcherRegistrationForm embeddedInPortal />
       </div>
     </div>
@@ -814,20 +814,20 @@ export function ResearcherSupportView({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#0891B2]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#1D4F91]">
           Researcher Governance Desk · Editorial & Scheduling Support
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Settings & Administrative Support
         </h1>
       </div>
 
       <form
         onSubmit={(e) => void handleCreateTicket(e)}
-        className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+        className="space-y-4 border border-[#E5DFD0] bg-white p-6"
       >
-        <div className="flex items-center gap-2 font-mono text-xs text-[#5B4B8A]">
+        <div className="flex items-center gap-2 font-mono text-xs text-[#9A7426]">
           <HelpCircle className="h-3.5 w-3.5" />
           Open Researcher Support Ticket
         </div>
@@ -879,7 +879,7 @@ export function ResearcherSupportView({
       </form>
 
       <div className="space-y-3">
-        <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+        <h2 className="font-editorial text-xl font-medium text-[#061129]">
           Your Support Tickets ({tickets.length})
         </h2>
         {tickets.length === 0 ? (
@@ -889,21 +889,21 @@ export function ResearcherSupportView({
             description="Reach Eerevna Labs administration anytime regarding project approvals, cohort capacity, or authorship mediation."
           />
         ) : (
-          <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+          <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
             {tickets.map((t) => (
               <div key={t.id} className="p-5 space-y-1.5 text-xs">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[#5B4B8A]">
+                  <span className="font-mono text-[#9A7426]">
                     {t.category} · {t.status}
                   </span>
                   <span className="font-mono text-[#64748B]">
                     {new Date(t.createdAt).toLocaleDateString()}
                   </span>
                 </div>
-                <p className="text-sm font-medium text-[#060B18]">{t.subject}</p>
+                <p className="text-sm font-medium text-[#061129]">{t.subject}</p>
                 <p className="text-[#475569]">{t.message}</p>
                 {t.adminReply && (
-                  <p className="mt-2 border-l-2 border-[#0891B2] pl-3 text-[#060B18]">
+                  <p className="mt-2 border-l-2 border-[#1D4F91] pl-3 text-[#061129]">
                     <strong>Admin Reply:</strong> {t.adminReply}
                   </p>
                 )}

@@ -12,7 +12,7 @@ function getStatusAccent(status: ResearchProject['applicationStatus']) {
     case 'Closed':
       return 'text-[#B91C1C]';
     default:
-      return 'text-[#5B4B8A]';
+      return 'text-[#9A7426]';
   }
 }
 
@@ -28,11 +28,11 @@ export function ResearchCard({
   const remainingSeats = Math.max(0, project.capacity - project.filledSeats);
 
   return (
-    <article className="flex h-full flex-col justify-between border border-[#E2DFD7] bg-white p-6 transition-colors duration-150 hover:border-[#0C1427]/40">
+    <article className="flex h-full flex-col justify-between border border-[#E5DFD0] bg-white p-6 transition-colors duration-150 hover:border-[#0B1F4B]/40">
       <div>
         {/* Zero-pill unboxed typographic metadata kicker */}
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-[#475569]">
-          <span className="font-medium text-[#5B4B8A]">{project.domain}</span>
+          <span className="font-medium text-[#9A7426]">{project.domain}</span>
           <span aria-hidden="true">·</span>
           <span>
             {project.isFounderProject
@@ -47,11 +47,11 @@ export function ResearchCard({
           </span>
         </div>
 
-        <h3 className="mt-3 font-editorial text-xl font-medium leading-snug text-[#060B18] [text-wrap:balance]">
+        <h3 className="mt-3 font-editorial text-xl font-medium leading-snug text-[#061129] [text-wrap:balance]">
           <button
             type="button"
             onClick={() => onInspect(project)}
-            className="text-left transition-colors hover:text-[#0891B2] cursor-pointer"
+            className="text-left transition-colors hover:text-[#1D4F91] cursor-pointer"
           >
             {project.title}
           </button>
@@ -66,21 +66,21 @@ export function ResearchCard({
         </p>
       </div>
 
-      <div className="mt-6 space-y-5 border-t border-[#ECE9E1] pt-5">
+      <div className="mt-6 space-y-5 border-t border-[#ECE7DA] pt-5">
         <StageProgressBar stage={project.stage} />
 
         <dl className="grid grid-cols-2 gap-4 text-xs">
           <div>
             <dt className="text-[#64748B]">Internship Duration</dt>
             <dd className="mt-0.5 flex items-center gap-1.5 font-mono font-medium text-[#0F172A] tabular-nums">
-              <Clock className="h-3.5 w-3.5 text-[#0891B2]" />
+              <Clock className="h-3.5 w-3.5 text-[#1D4F91]" />
               {project.internshipDuration}
             </dd>
           </div>
           <div>
             <dt className="text-[#64748B]">Capacity</dt>
             <dd className="mt-0.5 flex items-center gap-1.5 font-mono font-medium text-[#0F172A] tabular-nums">
-              <Users className="h-3.5 w-3.5 text-[#5B4B8A]" />
+              <Users className="h-3.5 w-3.5 text-[#9A7426]" />
               {remainingSeats} / {project.capacity} seats open
             </dd>
           </div>
@@ -137,15 +137,15 @@ export function ResearchDetailDrawer({
       role="dialog"
       aria-modal="true"
       aria-labelledby="research-brief-title"
-      className="fixed inset-0 z-50 flex justify-end bg-[#060B18]/70"
+      className="fixed inset-0 z-50 flex justify-end bg-[#061129]/70"
       onClick={onClose}
     >
       <div
-        className="flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-[#E2DFD7] bg-[#FAF9F6] text-[#0F172A]"
+        className="flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-[#E5DFD0] bg-[#FAF9F5] text-[#0F172A]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E2DFD7] bg-[#FAF9F6] px-6 py-4 md:px-8">
-          <div className="font-mono text-xs text-[#5B4B8A]">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E5DFD0] bg-[#FAF9F5] px-6 py-4 md:px-8">
+          <div className="font-mono text-xs text-[#9A7426]">
             {project.domain} ·{' '}
             {project.isFounderProject
               ? 'Founder Project Draft'
@@ -157,7 +157,7 @@ export function ResearchDetailDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close research brief"
-            className="inline-flex h-9 w-9 items-center justify-center border border-[#D4CFC3] text-[#0F172A] hover:bg-[#F3F0E8] cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center border border-[#D9D1BF] text-[#0F172A] hover:bg-[#F3EFE6] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -167,7 +167,7 @@ export function ResearchDetailDrawer({
           <div>
             <h2
               id="research-brief-title"
-              className="font-editorial text-2xl font-medium leading-tight text-[#060B18] md:text-3xl [text-wrap:balance]"
+              className="font-editorial text-2xl font-medium leading-tight text-[#061129] md:text-3xl [text-wrap:balance]"
             >
               {project.title}
             </h2>
@@ -179,12 +179,12 @@ export function ResearchDetailDrawer({
             </p>
           </div>
 
-          <div className="border-y border-[#E2DFD7] py-5">
+          <div className="border-y border-[#E5DFD0] py-5">
             <StageProgressBar stage={project.stage} />
           </div>
 
           <div>
-            <h3 className="font-mono text-xs text-[#5B4B8A]">Abstract</h3>
+            <h3 className="font-mono text-xs text-[#9A7426]">Abstract</h3>
             <p className="mt-2.5 text-sm leading-relaxed text-[#334155]">
               {project.abstract}
             </p>
@@ -192,7 +192,7 @@ export function ResearchDetailDrawer({
 
           {project.methodologyNote && (
             <div>
-              <h3 className="font-mono text-xs text-[#5B4B8A]">
+              <h3 className="font-mono text-xs text-[#9A7426]">
                 Methodology & Scope Note
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-[#334155]">
@@ -201,12 +201,12 @@ export function ResearchDetailDrawer({
             </div>
           )}
 
-          <dl className="grid gap-5 border-t border-[#E2DFD7] pt-6 sm:grid-cols-2">
+          <dl className="grid gap-5 border-t border-[#E5DFD0] pt-6 sm:grid-cols-2">
             <div>
               <dt className="font-mono text-xs text-[#64748B]">
                 Internship Duration
               </dt>
-              <dd className="mt-1 text-sm font-medium text-[#060B18] tabular-nums">
+              <dd className="mt-1 text-sm font-medium text-[#061129] tabular-nums">
                 {project.internshipDuration}
               </dd>
             </div>
@@ -227,13 +227,13 @@ export function ResearchDetailDrawer({
               <dt className="font-mono text-xs text-[#64748B]">
                 Cohort Capacity
               </dt>
-              <dd className="mt-1 font-mono text-sm font-medium text-[#060B18] tabular-nums">
+              <dd className="mt-1 font-mono text-sm font-medium text-[#061129] tabular-nums">
                 {remainingSeats} open of {project.capacity} seats
               </dd>
             </div>
             <div>
               <dt className="font-mono text-xs text-[#64748B]">Record Status</dt>
-              <dd className="mt-1 text-sm font-medium text-[#060B18]">
+              <dd className="mt-1 text-sm font-medium text-[#061129]">
                 {project.isDraft
                   ? 'Draft (Editable by Verified Researchers & Admins)'
                   : 'Published & Active'}
@@ -241,8 +241,8 @@ export function ResearchDetailDrawer({
             </div>
           </dl>
 
-          <div className="border border-[#E2DFD7] bg-white p-5">
-            <div className="flex items-center gap-2 font-mono text-xs text-[#0891B2]">
+          <div className="border border-[#E5DFD0] bg-white p-5">
+            <div className="flex items-center gap-2 font-mono text-xs text-[#1D4F91]">
               <BookOpen className="h-3.5 w-3.5" />
               Eligibility Criteria
             </div>
@@ -252,7 +252,7 @@ export function ResearchDetailDrawer({
           </div>
         </div>
 
-        <div className="sticky bottom-0 flex items-center justify-between gap-4 border-t border-[#E2DFD7] bg-[#FAF9F6] px-6 py-4 md:px-8">
+        <div className="sticky bottom-0 flex items-center justify-between gap-4 border-t border-[#E5DFD0] bg-[#FAF9F5] px-6 py-4 md:px-8">
           <Button type="button" variant="outline" onClick={onClose}>
             Close
           </Button>

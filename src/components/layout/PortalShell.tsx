@@ -56,9 +56,9 @@ export function PortalShell({
   if (isAdminOnlyPortal) {
     if (!isStaffMfaAuthenticated || !staffAdmin) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#060B18] p-6 text-[#FAF9F6] pattern-grid-dark">
-          <div className="w-full max-w-md border border-[#1F2E52] bg-[#0C1427] p-8">
-            <div className="flex items-center gap-2 font-mono text-xs text-[#38BDF8]">
+        <div className="flex min-h-screen items-center justify-center bg-[#061129] p-6 text-[#FAF9F5] pattern-grid-dark">
+          <div className="w-full max-w-md border border-[#234582] bg-[#0B1F4B] p-8">
+            <div className="flex items-center gap-2 font-mono text-xs text-[#DFBD69]">
               <ShieldCheck className="h-4 w-4" />
               MFA-Verified Staff Session Required
             </div>
@@ -93,7 +93,7 @@ export function PortalShell({
   } else {
     if (loading) {
       return (
-        <div className="min-h-screen bg-[#FAF9F6] p-8">
+        <div className="min-h-screen bg-[#FAF9F5] p-8">
           <div className="mx-auto max-w-5xl space-y-6">
             <Skeleton className="h-10 w-64" />
             <Skeleton className="h-64 w-full" />
@@ -104,13 +104,28 @@ export function PortalShell({
 
     if (!profile) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#060B18] p-6 text-[#FAF9F6] pattern-grid-dark">
-          <div className="w-full max-w-md border border-[#1F2E52] bg-[#0C1427] p-8">
-            <div className="flex items-center gap-2 font-mono text-xs text-[#38BDF8]">
+        <div className="flex min-h-screen items-center justify-center bg-[#061129] p-6 text-[#FAF9F5] pattern-grid-dark">
+          <div className="w-full max-w-md rounded-2xl border border-[#DFBD69]/25 bg-[#0B1F4B]/90 p-8 shadow-2xl backdrop-blur-xl">
+            <div className="mb-5 flex items-center gap-3">
+              <img
+                src="/eerevna-logo.png"
+                alt="Eerevna Labs"
+                className="h-11 w-11 object-contain"
+              />
+              <div>
+                <p className="font-editorial text-base font-semibold text-[#FAF9F5]">
+                  Eerevna Labs
+                </p>
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#DFBD69]">
+                  eerevna.world
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 font-mono text-xs text-[#DFBD69]">
               <Lock className="h-3.5 w-3.5" />
               Protected Workspace
             </div>
-            <h1 className="mt-3 font-editorial text-2xl font-medium">
+            <h1 className="mt-2 font-editorial text-2xl font-semibold">
               {portalName}
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
@@ -129,7 +144,7 @@ export function PortalShell({
               <Button
                 variant="ivory"
                 size="lg"
-                className="w-full gap-2.5 font-semibold shadow-lg shadow-cyan-500/10"
+                className="w-full gap-2.5 font-semibold shadow-lg shadow-[#C9A24B]/15"
                 onClick={() => {
                   void signIn();
                 }}
@@ -154,17 +169,17 @@ export function PortalShell({
       const allowedPortalPath =
         profile.role === 'researcher' ? '/portal/researcher' : '/portal/intern';
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#FAF9F6] p-6 text-[#0F172A]">
-          <div className="w-full max-w-lg border border-[#E2DFD7] bg-white p-8">
+        <div className="flex min-h-screen items-center justify-center bg-[#FAF9F5] p-6 text-[#0F172A]">
+          <div className="w-full max-w-lg border border-[#E5DFD0] bg-white p-8">
             <p className="font-mono text-xs text-[#B45309]">
               Role Authorization Boundary
             </p>
-            <h1 className="mt-2 font-editorial text-2xl font-medium text-[#060B18]">
+            <h1 className="mt-2 font-editorial text-2xl font-medium text-[#061129]">
               Access Restricted to {portalRoleLabel}
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-[#475569]">
               You are currently signed in as{' '}
-              <strong className="text-[#060B18]">{profile.email}</strong> with
+              <strong className="text-[#061129]">{profile.email}</strong> with
               role <span className="font-mono">{profile.role}</span>. An
               administrator must grant elevated role permissions before entering
               the {portalName}.
@@ -199,17 +214,17 @@ export function PortalShell({
 
   return (
     <ErrorBoundary scopeLabel={portalName}>
-      <div className="flex min-h-screen bg-[#FAF9F6] text-[#0F172A]">
+      <div className="flex min-h-screen bg-[#FAF9F5] text-[#0F172A]">
         {/* Fixed Left Sidebar (260px on desktop) */}
-        <aside className="hidden sticky top-0 h-screen w-[260px] shrink-0 flex-col justify-between border-r border-[#1A2644] bg-[#060B18] text-[#CBD5E1] lg:flex">
-          <div className="shrink-0 border-b border-[#1A2644] px-6 py-5">
+        <aside className="hidden sticky top-0 h-screen w-[260px] shrink-0 flex-col justify-between border-r border-[#1B3A75] bg-[#061129] text-[#CBD5E1] lg:flex">
+          <div className="shrink-0 border-b border-[#1B3A75] px-6 py-5">
             <AppLink
               to="/"
-              className="font-editorial text-lg font-medium text-[#FAF9F6]"
+              className="font-editorial text-lg font-medium text-[#FAF9F5]"
             >
               Eerevna Labs
             </AppLink>
-            <p className="mt-1 font-mono text-[11px] text-[#38BDF8]">
+            <p className="mt-1 font-mono text-[11px] text-[#DFBD69]">
               {portalName}
             </p>
           </div>
@@ -224,8 +239,8 @@ export function PortalShell({
                   className={cn(
                     'flex w-full items-center gap-3 px-3 py-2 text-left text-[13px] font-medium transition-colors cursor-pointer',
                     activeTab === item.id
-                      ? 'bg-[#14203B] text-[#FAF9F6]'
-                      : 'text-[#94A3B8] hover:bg-[#0C1427] hover:text-[#FAF9F6]',
+                      ? 'bg-[#132E6B] text-[#FAF9F5]'
+                      : 'text-[#94A3B8] hover:bg-[#0B1F4B] hover:text-[#FAF9F5]',
                   )}
                 >
                   {item.icon}
@@ -235,7 +250,7 @@ export function PortalShell({
             </nav>
 
             {/* Strict Single-Role Workspace Indicator (No role-switching interface) */}
-            <div className="mt-4 border-t border-[#1A2644] px-3 py-4">
+            <div className="mt-4 border-t border-[#1B3A75] px-3 py-4">
               <p className="px-3 font-mono text-[11px] text-[#64748B]">
                 Authorized Workspace
               </p>
@@ -246,8 +261,8 @@ export function PortalShell({
                     className={cn(
                       'flex items-center gap-2.5 px-3 py-2 transition-colors',
                       pathname === '/portal/intern'
-                        ? 'text-[#38BDF8] font-medium'
-                        : 'text-[#94A3B8] hover:text-[#FAF9F6]',
+                        ? 'text-[#DFBD69] font-medium'
+                        : 'text-[#94A3B8] hover:text-[#FAF9F5]',
                     )}
                   >
                     <GraduationCap className="h-3.5 w-3.5" />
@@ -260,8 +275,8 @@ export function PortalShell({
                     className={cn(
                       'flex items-center gap-2.5 px-3 py-2 transition-colors',
                       pathname === '/portal/researcher'
-                        ? 'text-[#38BDF8] font-medium'
-                        : 'text-[#94A3B8] hover:text-[#FAF9F6]',
+                        ? 'text-[#DFBD69] font-medium'
+                        : 'text-[#94A3B8] hover:text-[#FAF9F5]',
                     )}
                   >
                     <UserCheck className="h-3.5 w-3.5" />
@@ -274,8 +289,8 @@ export function PortalShell({
                     className={cn(
                       'flex items-center gap-2.5 px-3 py-2 transition-colors',
                       pathname === '/portal/admin'
-                        ? 'text-[#38BDF8] font-medium'
-                        : 'text-[#94A3B8] hover:text-[#FAF9F6]',
+                        ? 'text-[#DFBD69] font-medium'
+                        : 'text-[#94A3B8] hover:text-[#FAF9F5]',
                     )}
                   >
                     <ShieldCheck className="h-3.5 w-3.5" />
@@ -286,9 +301,9 @@ export function PortalShell({
             </div>
           </div>
 
-          <div className="shrink-0 border-t border-[#1A2644] p-4 space-y-3">
+          <div className="shrink-0 border-t border-[#1B3A75] p-4 space-y-3">
             <div className="px-2">
-              <p className="truncate text-xs font-medium text-[#FAF9F6]">
+              <p className="truncate text-xs font-medium text-[#FAF9F5]">
                 {activeIdentity.fullName}
               </p>
               <p className="truncate font-mono text-[11px] text-[#64748B]">
@@ -303,7 +318,7 @@ export function PortalShell({
             <div className="flex items-center justify-between gap-2 px-2 pt-1 text-xs">
               <AppLink
                 to="/"
-                className="inline-flex items-center gap-1.5 text-[#94A3B8] hover:text-[#FAF9F6]"
+                className="inline-flex items-center gap-1.5 text-[#94A3B8] hover:text-[#FAF9F5]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Public Site
@@ -317,7 +332,7 @@ export function PortalShell({
                     void signOutUser().then(() => navigate('/'));
                   }
                 }}
-                className="inline-flex items-center gap-1.5 text-[#94A3B8] hover:text-[#FAF9F6] cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-[#94A3B8] hover:text-[#FAF9F5] cursor-pointer"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 Sign Out
@@ -328,9 +343,9 @@ export function PortalShell({
 
         {/* Main Workspace Viewport */}
         <div className="flex flex-1 flex-col min-w-0">
-          <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#E2DFD7] bg-white px-6">
+          <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#E5DFD0] bg-white px-6">
             <div className="flex items-center gap-2 text-sm min-w-0">
-              <span className="font-editorial font-medium text-[#060B18] whitespace-nowrap">
+              <span className="font-editorial font-medium text-[#061129] whitespace-nowrap">
                 {portalName}
               </span>
               <span className="text-[#CBD5E1]">/</span>
@@ -353,7 +368,7 @@ export function PortalShell({
           </header>
 
           {/* Mobile Tab Bar */}
-          <div className="flex overflow-x-auto border-b border-[#E2DFD7] bg-[#F3F0E8] px-4 py-2 gap-2 lg:hidden">
+          <div className="flex overflow-x-auto border-b border-[#E5DFD0] bg-[#F3EFE6] px-4 py-2 gap-2 lg:hidden">
             {navItems.map((item) => (
               <button
                 key={item.id}
@@ -362,7 +377,7 @@ export function PortalShell({
                 className={cn(
                   'px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer',
                   activeTab === item.id
-                    ? 'bg-[#0C1427] text-[#FAF9F6]'
+                    ? 'bg-[#0B1F4B] text-[#FAF9F5]'
                     : 'bg-white text-[#475569]',
                 )}
               >

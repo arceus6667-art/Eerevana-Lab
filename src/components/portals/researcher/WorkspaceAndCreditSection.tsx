@@ -160,12 +160,12 @@ export function ProjectWorkspaceView({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E2DFD7] pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DFD0] pb-4">
         <div>
-          <p className="font-mono text-xs text-[#0891B2]">
+          <p className="font-mono text-xs text-[#1D4F91]">
             Versioned Collaboration Space · Strict Project Participant Scope
           </p>
-          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
             Research Project Workspace
           </h1>
         </div>
@@ -206,8 +206,8 @@ export function ProjectWorkspaceView({
                   onClick={() => setActiveType(type)}
                   className={`px-3.5 py-2 text-xs font-medium border transition-colors cursor-pointer ${
                     activeType === type
-                      ? 'border-[#0C1427] bg-[#0C1427] text-[#FAF9F6]'
-                      : 'border-[#D4CFC3] bg-white text-[#475569] hover:text-[#060B18]'
+                      ? 'border-[#0B1F4B] bg-[#0B1F4B] text-[#FAF9F5]'
+                      : 'border-[#D9D1BF] bg-white text-[#475569] hover:text-[#061129]'
                   }`}
                 >
                   {WORKSPACE_TAB_LABELS[type]} ({count})
@@ -219,9 +219,9 @@ export function ProjectWorkspaceView({
           {/* Add Workspace Entry Form */}
           <form
             onSubmit={(e) => void handleAddRecord(e)}
-            className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+            className="space-y-4 border border-[#E5DFD0] bg-white p-6"
           >
-            <p className="font-mono text-xs text-[#5B4B8A]">
+            <p className="font-mono text-xs text-[#9A7426]">
               Add {WORKSPACE_TAB_LABELS[activeType]} Record (Auto-Versioned)
             </p>
             <div className="grid gap-4 md:grid-cols-3">
@@ -309,15 +309,15 @@ export function ProjectWorkspaceView({
               {filteredRecords.map((rec) => (
                 <article
                   key={rec.id}
-                  className="border border-[#E2DFD7] bg-white p-5 space-y-3"
+                  className="border border-[#E5DFD0] bg-white p-5 space-y-3"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <p className="font-mono text-xs text-[#0891B2]">
+                      <p className="font-mono text-xs text-[#1D4F91]">
                         {rec.authorName} · v{rec.versionNumber} · {rec.status}
                         {rec.dueDate ? ` · Target: ${rec.dueDate}` : ''}
                       </p>
-                      <h3 className="mt-1 font-editorial text-lg font-medium text-[#060B18]">
+                      <h3 className="mt-1 font-editorial text-lg font-medium text-[#061129]">
                         {rec.title}
                       </h3>
                     </div>
@@ -359,7 +359,7 @@ export function ProjectWorkspaceView({
                       href={rec.attachmentUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0891B2] underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1D4F91] underline"
                     >
                       Open Attached Reference
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -367,8 +367,8 @@ export function ProjectWorkspaceView({
                   )}
 
                   {openHistoryId === rec.id && (
-                    <div className="border-t border-[#ECE9E1] pt-3 space-y-1.5">
-                      <p className="font-mono text-[11px] text-[#5B4B8A]">
+                    <div className="border-t border-[#ECE7DA] pt-3 space-y-1.5">
+                      <p className="font-mono text-[11px] text-[#9A7426]">
                         Version Audit Trail
                       </p>
                       {rec.versionHistory.map((v) => (
@@ -392,8 +392,8 @@ export function ProjectWorkspaceView({
           )}
 
           {/* Project Task Board Snapshot */}
-          <div className="border border-[#E2DFD7] bg-[#FAF9F6] p-5 space-y-3">
-            <p className="font-mono text-xs text-[#5B4B8A]">
+          <div className="border border-[#E5DFD0] bg-[#FAF9F5] p-5 space-y-3">
+            <p className="font-mono text-xs text-[#9A7426]">
               Project Task Board Snapshot ({projectTasks.length} Linked Tasks)
             </p>
             {projectTasks.length === 0 ? (
@@ -406,12 +406,12 @@ export function ProjectWorkspaceView({
                 {projectTasks.slice(0, 6).map((t) => (
                   <div
                     key={t.id}
-                    className="border border-[#E2DFD7] bg-white p-3 text-xs space-y-1"
+                    className="border border-[#E5DFD0] bg-white p-3 text-xs space-y-1"
                   >
-                    <p className="font-mono text-[11px] text-[#0891B2]">
+                    <p className="font-mono text-[11px] text-[#1D4F91]">
                       {t.status} · Due {t.deadline}
                     </p>
-                    <p className="font-medium text-[#060B18]">{t.title}</p>
+                    <p className="font-medium text-[#061129]">{t.title}</p>
                     <p className="text-[#64748B]">
                       {t.internName || `Intern #${t.internUserId}`}
                     </p>
@@ -517,11 +517,11 @@ export function CreditLedgerView({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#5B4B8A]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#9A7426]">
           CRediT Taxonomy · Dual Acknowledgment · Authorship Dispute Resolution
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Structured Contribution Ledger (CRediT)
         </h1>
         <p className="mt-1 text-sm text-[#475569]">
@@ -535,9 +535,9 @@ export function CreditLedgerView({
       {/* Log New CRediT Entry */}
       <form
         onSubmit={(e) => void handleLogCredit(e)}
-        className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+        className="space-y-4 border border-[#E5DFD0] bg-white p-6"
       >
-        <p className="font-mono text-xs text-[#0891B2]">
+        <p className="font-mono text-xs text-[#1D4F91]">
           Record CRediT Contribution & Authorship Agreement
         </p>
         <div className="grid gap-4 md:grid-cols-2">
@@ -585,15 +585,15 @@ export function CreditLedgerView({
                   key={role}
                   className={`flex items-center gap-2 border px-3 py-2 text-xs cursor-pointer ${
                     checked
-                      ? 'border-[#0C1427] bg-[#F7F5EF] font-medium text-[#060B18]'
-                      : 'border-[#E2DFD7] bg-white text-[#475569]'
+                      ? 'border-[#0B1F4B] bg-[#FAF8F2] font-medium text-[#061129]'
+                      : 'border-[#E5DFD0] bg-white text-[#475569]'
                   }`}
                 >
                   <input
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggleRole(role)}
-                    className="h-3.5 w-3.5 accent-[#0C1427]"
+                    className="h-3.5 w-3.5 accent-[#0B1F4B]"
                   />
                   {role}
                 </label>
@@ -648,7 +648,7 @@ export function CreditLedgerView({
 
       {/* Ledger Table / Cards */}
       <div className="space-y-4">
-        <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+        <h2 className="font-editorial text-xl font-medium text-[#061129]">
           Recorded CRediT Entries ({records.length})
         </h2>
         {records.length === 0 ? (
@@ -662,15 +662,15 @@ export function CreditLedgerView({
             {records.map((rec) => (
               <article
                 key={rec.id}
-                className="border border-[#E2DFD7] bg-white p-6 space-y-4"
+                className="border border-[#E5DFD0] bg-white p-6 space-y-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="space-y-1">
-                    <p className="font-mono text-xs text-[#5B4B8A]">
+                    <p className="font-mono text-xs text-[#9A7426]">
                       {rec.projectTitle || `Project #${rec.projectId}`} ·{' '}
                       {rec.creditRoles.join(' · ')}
                     </p>
-                    <h3 className="font-editorial text-xl font-medium text-[#060B18]">
+                    <h3 className="font-editorial text-xl font-medium text-[#061129]">
                       {rec.contributorName}
                     </h3>
                   </div>
@@ -681,7 +681,7 @@ export function CreditLedgerView({
                           ? 'text-[#15803D] font-medium'
                           : rec.authorshipAgreementStatus === 'Disputed'
                             ? 'text-[#B91C1C] font-medium'
-                            : 'text-[#0891B2]'
+                            : 'text-[#1D4F91]'
                       }
                     >
                       Agreement: {rec.authorshipAgreementStatus}
@@ -709,7 +709,7 @@ export function CreditLedgerView({
                     href={rec.evidenceUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0891B2] underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1D4F91] underline"
                   >
                     Inspect Evidence Artifact
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -744,7 +744,7 @@ export function CreditLedgerView({
                 )}
 
                 {/* Actions */}
-                <div className="flex flex-wrap items-center gap-2 border-t border-[#ECE9E1] pt-3">
+                <div className="flex flex-wrap items-center gap-2 border-t border-[#ECE7DA] pt-3">
                   {!rec.researcherAcknowledged && (
                     <Button
                       size="sm"
@@ -789,7 +789,7 @@ export function CreditLedgerView({
                 </div>
 
                 {disputeTargetId === rec.id && (
-                  <div className="border border-[#0C1427] bg-[#FAF9F6] p-4 space-y-3">
+                  <div className="border border-[#0B1F4B] bg-[#FAF9F5] p-4 space-y-3">
                     <Label htmlFor={`disp-${rec.id}`}>
                       {rec.disputeStatus === 'Open' ||
                       rec.disputeStatus === 'Under Mediation'

@@ -371,12 +371,12 @@ export function ResearcherPortalPage() {
       {/* 1. Research Dashboard */}
       {activeTab === 'dashboard' && (
         <div className="space-y-8">
-          <div className="border-b border-[#E2DFD7] pb-4">
-            <p className="font-mono text-xs text-[#5B4B8A]">
+          <div className="border-b border-[#E5DFD0] pb-4">
+            <p className="font-mono text-xs text-[#9A7426]">
               {profile?.researcherCategory || 'Researcher Workspace'} ·
               Verification: {profile?.researcherVerificationStatus || 'Verified'}
             </p>
-            <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+            <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
               Research Dashboard — {profile?.fullName}
             </h1>
           </div>
@@ -417,15 +417,15 @@ export function ResearcherPortalPage() {
                     key={card.label}
                     type="button"
                     onClick={() => setActiveTab(card.tab)}
-                    className="border border-[#E2DFD7] bg-white p-5 text-left transition-colors hover:border-[#0C1427] cursor-pointer"
+                    className="border border-[#E5DFD0] bg-white p-5 text-left transition-colors hover:border-[#0B1F4B] cursor-pointer"
                   >
                     <p className="font-mono text-xs text-[#64748B]">
                       {card.label}
                     </p>
-                    <p className="mt-1 font-editorial text-3xl font-medium text-[#060B18] tabular-nums">
+                    <p className="mt-1 font-editorial text-3xl font-medium text-[#061129] tabular-nums">
                       {card.value}
                     </p>
-                    <p className="mt-1 font-mono text-[11px] text-[#0891B2]">
+                    <p className="mt-1 font-mono text-[11px] text-[#1D4F91]">
                       {card.sub}
                     </p>
                   </button>
@@ -433,9 +433,9 @@ export function ResearcherPortalPage() {
               </div>
 
               <div className="grid gap-6 lg:grid-cols-2">
-                <div className="border border-[#E2DFD7] bg-white p-6 space-y-4">
+                <div className="border border-[#E5DFD0] bg-white p-6 space-y-4">
                   <div className="flex items-center justify-between">
-                    <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+                    <h2 className="font-editorial text-lg font-medium text-[#061129]">
                       Quick Governance & Collaboration Actions
                     </h2>
                   </div>
@@ -475,8 +475,8 @@ export function ResearcherPortalPage() {
                   </div>
                 </div>
 
-                <div className="border border-[#E2DFD7] bg-white p-6 space-y-3">
-                  <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+                <div className="border border-[#E5DFD0] bg-white p-6 space-y-3">
+                  <h2 className="font-editorial text-lg font-medium text-[#061129]">
                     Upcoming Fri / Sun Sessions (7:00–9:00 PM IST)
                   </h2>
                   {sessions.length === 0 ? (
@@ -485,14 +485,14 @@ export function ResearcherPortalPage() {
                       7–9 PM Asia/Kolkata slot from Live Sessions.
                     </p>
                   ) : (
-                    <div className="divide-y divide-[#ECE9E1]">
+                    <div className="divide-y divide-[#ECE7DA]">
                       {sessions.slice(0, 4).map((s) => (
                         <div key={s.id} className="py-2.5 text-xs">
-                          <p className="font-mono text-[#5B4B8A]">
+                          <p className="font-mono text-[#9A7426]">
                             {s.sessionDay} · {s.sessionDate} ·{' '}
                             {s.approvalStatus || 'Approved'}
                           </p>
-                          <p className="mt-0.5 font-medium text-[#060B18]">
+                          <p className="mt-0.5 font-medium text-[#061129]">
                             {s.title}
                           </p>
                         </div>
@@ -636,11 +636,11 @@ export function ResearcherPortalPage() {
       {/* 13. Publications */}
       {activeTab === 'publications' && (
         <div className="space-y-6">
-          <div className="border-b border-[#E2DFD7] pb-4">
-            <p className="font-mono text-xs text-[#5B4B8A]">
+          <div className="border-b border-[#E5DFD0] pb-4">
+            <p className="font-mono text-xs text-[#9A7426]">
               Editorial Dissemination · Publications & Public Research Colloquia
             </p>
-            <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+            <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
               Publications & Scholarly Colloquia
             </h1>
           </div>
@@ -648,9 +648,9 @@ export function ResearcherPortalPage() {
           <div className="grid gap-8 lg:grid-cols-2">
             <form
               onSubmit={(e) => void handleCreateEditorial(e)}
-              className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+              className="space-y-4 border border-[#E5DFD0] bg-white p-6"
             >
-              <p className="font-mono text-xs text-[#5B4B8A]">
+              <p className="font-mono text-xs text-[#9A7426]">
                 Submit Publication / Library Brief Draft
               </p>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -736,9 +736,9 @@ export function ResearcherPortalPage() {
 
             <form
               onSubmit={(e) => void handleCreateDiscussion(e)}
-              className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+              className="space-y-4 border border-[#E5DFD0] bg-white p-6"
             >
-              <p className="font-mono text-xs text-[#0891B2]">
+              <p className="font-mono text-xs text-[#1D4F91]">
                 Schedule Public Research Colloquium
               </p>
               <div>

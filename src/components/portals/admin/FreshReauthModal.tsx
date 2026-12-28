@@ -35,12 +35,12 @@ export function FreshReauthModal() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="reauth-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#060B18]/75 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#061129]/75 p-4 backdrop-blur-xs"
     >
-      <div className="w-full max-w-md border border-[#1F2E52] bg-[#0C1427] p-6 text-[#FAF9F6] shadow-2xl space-y-5">
+      <div className="w-full max-w-md border border-[#234582] bg-[#0B1F4B] p-6 text-[#FAF9F5] shadow-2xl space-y-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="inline-flex items-center gap-1.5 font-mono text-xs text-[#38BDF8]">
+            <p className="inline-flex items-center gap-1.5 font-mono text-xs text-[#DFBD69]">
               <Lock className="h-3.5 w-3.5" />
               Privileged Action Verification
             </p>
@@ -76,7 +76,7 @@ export function FreshReauthModal() {
             }}
             className={`flex-1 py-2 font-medium cursor-pointer ${
               method === 'totp'
-                ? 'bg-[#1A294B] text-[#FAF9F6]'
+                ? 'bg-[#1A294B] text-[#FAF9F5]'
                 : 'text-[#94A3B8]'
             }`}
           >
@@ -90,7 +90,7 @@ export function FreshReauthModal() {
             }}
             className={`flex-1 py-2 font-medium cursor-pointer ${
               method === 'password'
-                ? 'bg-[#1A294B] text-[#FAF9F6]'
+                ? 'bg-[#1A294B] text-[#FAF9F5]'
                 : 'text-[#94A3B8]'
             }`}
           >
@@ -123,7 +123,7 @@ export function FreshReauthModal() {
                   setTotpCode(e.target.value.replace(/\D/g, '').slice(0, 6))
                 }
                 placeholder="000000"
-                className="bg-[#060B18] border-[#24345C] text-[#FAF9F6] font-mono text-lg tracking-[0.35em] text-center"
+                className="bg-[#061129] border-[#24345C] text-[#FAF9F5] font-mono text-lg tracking-[0.35em] text-center"
               />
             </div>
           ) : (
@@ -137,7 +137,7 @@ export function FreshReauthModal() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter administrator password"
-                className="bg-[#060B18] border-[#24345C] text-[#FAF9F6]"
+                className="bg-[#061129] border-[#24345C] text-[#FAF9F5]"
               />
             </div>
           )}

@@ -80,20 +80,20 @@ export function WebsiteCmsAdminView({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#0891B2]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#1D4F91]">
           Public Editorial Governance · Live PostgreSQL Content Blocks
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Website CMS
         </h1>
       </div>
 
       <form
         onSubmit={handleSave}
-        className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+        className="space-y-4 border border-[#E5DFD0] bg-white p-6"
       >
-        <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+        <h2 className="font-editorial text-lg font-medium text-[#061129]">
           Create or Update Content Block
         </h2>
         <div className="grid gap-4 md:grid-cols-3">
@@ -150,18 +150,18 @@ export function WebsiteCmsAdminView({
         <Button type="submit">Save CMS Content Block</Button>
       </form>
 
-      <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+      <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
         {blocks.map((b) => (
           <div
             key={b.id}
             className="flex flex-wrap items-start justify-between gap-4 p-5 text-xs"
           >
             <div className="max-w-2xl">
-              <p className="font-mono text-[#5B4B8A]">
+              <p className="font-mono text-[#9A7426]">
                 {b.section} · {b.blockKey} ·{' '}
                 {b.isPublished ? 'Published' : 'Draft'}
               </p>
-              <p className="mt-1 text-sm font-medium text-[#060B18]">{b.title}</p>
+              <p className="mt-1 text-sm font-medium text-[#061129]">{b.title}</p>
               <p className="mt-1 text-[#475569]">{b.body}</p>
             </div>
             <Button
@@ -230,11 +230,11 @@ export function FinanceAndPaymentsAdminView({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#0891B2]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#1D4F91]">
           Fee Governance · Stipend Declarations · Strict Payment Collection Lock
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Finance and Payments
         </h1>
       </div>
@@ -269,9 +269,9 @@ export function FinanceAndPaymentsAdminView({
 
       <form
         onSubmit={handleCreate}
-        className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+        className="space-y-4 border border-[#E5DFD0] bg-white p-6"
       >
-        <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+        <h2 className="font-editorial text-lg font-medium text-[#061129]">
           Log Fee Schedule, Waiver, or Stipend Declaration (Fresh Re-Auth)
         </h2>
         <div className="grid gap-4 md:grid-cols-3">
@@ -339,17 +339,17 @@ export function FinanceAndPaymentsAdminView({
           description="Use the form above to formalize cohort fee schedules, waivers, and stipend declarations."
         />
       ) : (
-        <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+        <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
           {records.map((r) => (
             <div
               key={r.id}
               className="flex flex-wrap items-center justify-between gap-4 p-5 text-xs"
             >
               <div>
-                <p className="font-mono text-[#5B4B8A]">
+                <p className="font-mono text-[#9A7426]">
                   {r.recordType} · {r.status} · {r.amountLabel} ({r.currency})
                 </p>
-                <p className="mt-1 text-sm font-medium text-[#060B18]">{r.title}</p>
+                <p className="mt-1 text-sm font-medium text-[#061129]">{r.title}</p>
                 {r.policyNote && <p className="mt-1 text-[#475569]">{r.policyNote}</p>}
               </div>
               <span className="font-mono text-[#64748B]">
@@ -384,18 +384,18 @@ export function ComplaintsAndDisputesAdminView({
 
   return (
     <div className="space-y-10">
-      <div className="border-b border-[#E2DFD7] pb-4">
+      <div className="border-b border-[#E5DFD0] pb-4">
         <p className="font-mono text-xs text-[#B91C1C]">
           Dispute Resolution · Authorship Mediation · Support &amp; Public Inquiries
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Complaints and Disputes
         </h1>
       </div>
 
       {/* 1. Formal Complaints */}
       <section className="space-y-4">
-        <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+        <h2 className="font-editorial text-xl font-medium text-[#061129]">
           Formal Complaints &amp; Conduct Cases ({complaints.length})
         </h2>
         {complaints.length === 0 ? (
@@ -405,19 +405,19 @@ export function ComplaintsAndDisputesAdminView({
             {complaints.map((c) => (
               <article
                 key={c.id}
-                className="border border-[#E2DFD7] bg-white p-5 space-y-3 text-xs"
+                className="border border-[#E5DFD0] bg-white p-5 space-y-3 text-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-mono text-[#5B4B8A]">
+                  <p className="font-mono text-[#9A7426]">
                     Case #{c.id} · {c.category} · {c.status}
                   </p>
                   <span className="font-mono text-[#64748B]">
                     {c.reporterName} ({c.reporterEmail})
                   </span>
                 </div>
-                <p className="text-sm font-medium text-[#060B18]">{c.subject}</p>
+                <p className="text-sm font-medium text-[#061129]">{c.subject}</p>
                 <p className="text-[#475569]">{c.details}</p>
-                <div className="flex flex-wrap gap-2 border-t border-[#ECE9E1] pt-3">
+                <div className="flex flex-wrap gap-2 border-t border-[#ECE7DA] pt-3">
                   <Input
                     className="max-w-md text-xs"
                     placeholder="Documented resolution notes..."
@@ -466,7 +466,7 @@ export function ComplaintsAndDisputesAdminView({
 
       {/* 2. Disputed CRediT Authorship Entries */}
       <section className="space-y-4">
-        <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+        <h2 className="font-editorial text-xl font-medium text-[#061129]">
           Disputed CRediT Authorship Records ({disputedContributions.length})
         </h2>
         {disputedContributions.length === 0 ? (
@@ -522,7 +522,7 @@ export function ComplaintsAndDisputesAdminView({
       {/* 3. Support Tickets & Contact Inquiries */}
       <section className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-3">
-          <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+          <h2 className="font-editorial text-lg font-medium text-[#061129]">
             Portal Support Tickets ({supportTickets.length})
           </h2>
           {supportTickets.length === 0 ? (
@@ -532,12 +532,12 @@ export function ComplaintsAndDisputesAdminView({
               {supportTickets.map((t) => (
                 <div
                   key={t.id}
-                  className="border border-[#E2DFD7] bg-white p-4 space-y-2 text-xs"
+                  className="border border-[#E5DFD0] bg-white p-4 space-y-2 text-xs"
                 >
-                  <p className="font-mono text-[#0891B2]">
+                  <p className="font-mono text-[#1D4F91]">
                     {t.category} · {t.status} · {t.userName}
                   </p>
-                  <p className="font-medium text-[#060B18]">{t.subject}</p>
+                  <p className="font-medium text-[#061129]">{t.subject}</p>
                   <p className="text-[#475569]">{t.message}</p>
                   <div className="flex gap-2 pt-1">
                     <Input
@@ -577,7 +577,7 @@ export function ComplaintsAndDisputesAdminView({
         </div>
 
         <div className="space-y-3">
-          <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+          <h2 className="font-editorial text-lg font-medium text-[#061129]">
             Public Contact Inquiries ({inquiries.length})
           </h2>
           {inquiries.length === 0 ? (
@@ -587,12 +587,12 @@ export function ComplaintsAndDisputesAdminView({
               {inquiries.map((inq) => (
                 <div
                   key={inq.id}
-                  className="border border-[#E2DFD7] bg-white p-4 space-y-2 text-xs"
+                  className="border border-[#E5DFD0] bg-white p-4 space-y-2 text-xs"
                 >
-                  <p className="font-mono text-[#5B4B8A]">
+                  <p className="font-mono text-[#9A7426]">
                     {inq.category} · {inq.status}
                   </p>
-                  <p className="font-medium text-[#060B18]">
+                  <p className="font-medium text-[#061129]">
                     {inq.name} ({inq.email})
                   </p>
                   <p className="text-[#475569]">{inq.message}</p>
@@ -673,20 +673,20 @@ export function ResearchEthicsAdminView({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#5B4B8A]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#9A7426]">
           Institutional Review Board Controls · Confidentiality &amp; Data Protection
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Research Ethics Governance
         </h1>
       </div>
 
       <form
         onSubmit={handleLog}
-        className="space-y-4 border border-[#E2DFD7] bg-white p-6"
+        className="space-y-4 border border-[#E5DFD0] bg-white p-6"
       >
-        <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+        <h2 className="font-editorial text-lg font-medium text-[#061129]">
           Record Ethics &amp; Confidentiality Clearance
         </h2>
         <div className="grid gap-4 md:grid-cols-3">
@@ -766,14 +766,14 @@ export function ResearchEthicsAdminView({
           description="Log project ethics reviews, confidentiality tiers, and compliance clearances above."
         />
       ) : (
-        <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+        <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
           {reviews.map((r) => (
             <div
               key={r.id}
               className="flex flex-wrap items-center justify-between gap-4 p-5 text-xs"
             >
               <div>
-                <p className="font-mono text-[#5B4B8A]">
+                <p className="font-mono text-[#9A7426]">
                   {r.projectTitle || `Project #${r.projectId}`} · Tier: {r.confidentialityTier} · Status:{' '}
                   {r.reviewStatus}
                 </p>
@@ -843,8 +843,8 @@ export function AnalyticsAndNotificationsView({
     }
     return (
       <div className="space-y-8">
-        <div className="border-b border-[#E2DFD7] pb-4">
-          <h1 className="font-editorial text-2xl font-medium text-[#060B18]">
+        <div className="border-b border-[#E5DFD0] pb-4">
+          <h1 className="font-editorial text-2xl font-medium text-[#061129]">
             Platform Research Analytics
           </h1>
           <p className="mt-1 text-sm text-[#475569]">
@@ -853,35 +853,35 @@ export function AnalyticsAndNotificationsView({
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="border border-[#E2DFD7] bg-white p-6">
-            <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+          <div className="border border-[#E5DFD0] bg-white p-6">
+            <h2 className="font-editorial text-lg font-medium text-[#061129]">
               Projects by Scientific Domain
             </h2>
             <div className="mt-6 h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={analytics.byDomain} margin={{ top: 8, right: 8, left: -16, bottom: 24 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#ECE9E1" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#ECE7DA" />
                   <XAxis dataKey="domain" tick={{ fontSize: 11, fill: '#475569' }} interval={0} angle={-20} textAnchor="end" />
                   <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#475569' }} />
                   <Tooltip />
-                  <Bar dataKey="count" fill="#0C1427" />
+                  <Bar dataKey="count" fill="#0B1F4B" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           </div>
 
-          <div className="border border-[#E2DFD7] bg-white p-6">
-            <h2 className="font-editorial text-lg font-medium text-[#060B18]">
+          <div className="border border-[#E5DFD0] bg-white p-6">
+            <h2 className="font-editorial text-lg font-medium text-[#061129]">
               Projects Across 7 Research Stages
             </h2>
             <div className="mt-6 h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={analytics.byStage} margin={{ top: 8, right: 8, left: -16, bottom: 24 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#ECE9E1" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#ECE7DA" />
                   <XAxis dataKey="stage" tick={{ fontSize: 10, fill: '#475569' }} interval={0} angle={-22} textAnchor="end" />
                   <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#475569' }} />
                   <Tooltip />
-                  <Bar dataKey="count" fill="#0891B2" />
+                  <Bar dataKey="count" fill="#1D4F91" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -913,8 +913,8 @@ export function AnalyticsAndNotificationsView({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <h1 className="font-editorial text-2xl font-medium text-[#060B18]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <h1 className="font-editorial text-2xl font-medium text-[#061129]">
           Portal Notifications Broadcast
         </h1>
         <p className="mt-1 text-sm text-[#475569]">
@@ -924,7 +924,7 @@ export function AnalyticsAndNotificationsView({
 
       <form
         onSubmit={handleDispatch}
-        className="space-y-4 border border-[#E2DFD7] bg-white p-6 max-w-2xl"
+        className="space-y-4 border border-[#E5DFD0] bg-white p-6 max-w-2xl"
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
@@ -1080,12 +1080,12 @@ export function SecurityAndSettingsView({
 
     return (
       <div className="space-y-8">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E2DFD7] pb-4">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DFD0] pb-4">
           <div>
-            <p className="font-mono text-xs text-[#0891B2]">
+            <p className="font-mono text-xs text-[#1D4F91]">
               Active Staff Sessions · MFA Recovery Status · Append-Only Hash-Chained Audit Log
             </p>
-            <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+            <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
               Security and Audit Logs
             </h1>
           </div>
@@ -1100,7 +1100,7 @@ export function SecurityAndSettingsView({
               {chainIntact ? '✓ Audit Hash Chain Verified' : '⚠ Audit Chain Alert'}
             </span>
             {remainingRecoveryCodes !== null && (
-              <span className="border border-[#E2DFD7] bg-white px-3 py-1 text-[#060B18]">
+              <span className="border border-[#E5DFD0] bg-white px-3 py-1 text-[#061129]">
                 Unused Recovery Codes: {remainingRecoveryCodes}/10
               </span>
             )}
@@ -1110,7 +1110,7 @@ export function SecurityAndSettingsView({
         {/* Active Sessions */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+            <h2 className="font-editorial text-xl font-medium text-[#061129]">
               Staff MFA Sessions ({sessions.length})
             </h2>
             <Button
@@ -1129,9 +1129,9 @@ export function SecurityAndSettingsView({
               Revoke All Sessions (Fresh Re-Auth)
             </Button>
           </div>
-          <div className="overflow-x-auto border border-[#E2DFD7] bg-white">
+          <div className="overflow-x-auto border border-[#E5DFD0] bg-white">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#E2DFD7] bg-[#F7F5EF] font-mono text-[#475569]">
+              <thead className="border-b border-[#E5DFD0] bg-[#FAF8F2] font-mono text-[#475569]">
                 <tr>
                   <th className="px-4 py-2.5">Session</th>
                   <th className="px-4 py-2.5">IP &amp; Client</th>
@@ -1140,7 +1140,7 @@ export function SecurityAndSettingsView({
                   <th className="px-4 py-2.5">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ECE9E1]">
+              <tbody className="divide-y divide-[#ECE7DA]">
                 {sessions.map((s) => (
                   <tr key={s.id}>
                     <td className="px-4 py-2.5 font-mono">
@@ -1192,7 +1192,7 @@ export function SecurityAndSettingsView({
         {/* Append-Only Audit Logs */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+            <h2 className="font-editorial text-xl font-medium text-[#061129]">
               Append-Only Security &amp; Governance Audit Log ({filteredLogs.length})
             </h2>
             <div className="flex gap-2">
@@ -1215,9 +1215,9 @@ export function SecurityAndSettingsView({
             </div>
           </div>
 
-          <div className="overflow-x-auto border border-[#E2DFD7] bg-white">
+          <div className="overflow-x-auto border border-[#E5DFD0] bg-white">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#E2DFD7] bg-[#F7F5EF] font-mono text-[#475569]">
+              <thead className="border-b border-[#E5DFD0] bg-[#FAF8F2] font-mono text-[#475569]">
                 <tr>
                   <th className="px-3 py-2.5">Timestamp</th>
                   <th className="px-3 py-2.5">Severity</th>
@@ -1226,7 +1226,7 @@ export function SecurityAndSettingsView({
                   <th className="px-3 py-2.5">Target / Hash</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ECE9E1]">
+              <tbody className="divide-y divide-[#ECE7DA]">
                 {filteredLogs.map((l) => (
                   <tr key={l.id}>
                     <td className="px-3 py-2.5 font-mono whitespace-nowrap">
@@ -1239,13 +1239,13 @@ export function SecurityAndSettingsView({
                             ? 'text-[#B91C1C] font-medium'
                             : l.severity === 'warning'
                               ? 'text-[#B45309]'
-                              : 'text-[#0891B2]'
+                              : 'text-[#1D4F91]'
                         }
                       >
                         {l.severity}
                       </span>
                     </td>
-                    <td className="px-3 py-2.5 font-mono text-[#060B18]">
+                    <td className="px-3 py-2.5 font-mono text-[#061129]">
                       {l.action}
                     </td>
                     <td className="px-3 py-2.5">
@@ -1311,20 +1311,20 @@ export function SecurityAndSettingsView({
 
   return (
     <div className="space-y-10">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#0891B2]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#1D4F91]">
           Fresh MFA Re-Authentication Required for Policy &amp; Privacy Modifications
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Platform Settings, Policies &amp; Data Governance
         </h1>
       </div>
 
       <form
         onSubmit={handleSavePolicies}
-        className="space-y-6 border border-[#E2DFD7] bg-white p-6"
+        className="space-y-6 border border-[#E5DFD0] bg-white p-6"
       >
-        <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+        <h2 className="font-editorial text-xl font-medium text-[#061129]">
           Admissions, Payment Lock, Retention &amp; Session Policies
         </h2>
 
@@ -1473,7 +1473,7 @@ export function SecurityAndSettingsView({
 
       {/* Privacy & Account Deletion Requests */}
       <section className="space-y-4">
-        <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+        <h2 className="font-editorial text-xl font-medium text-[#061129]">
           User Privacy, Data Export &amp; Account Deletion Requests (
           {privacyRequests.length})
         </h2>
@@ -1482,14 +1482,14 @@ export function SecurityAndSettingsView({
             No user privacy or account deletion requests recorded yet.
           </p>
         ) : (
-          <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+          <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
             {privacyRequests.map((pr) => (
               <div
                 key={pr.id}
                 className="flex flex-wrap items-center justify-between gap-4 p-4 text-xs"
               >
                 <div>
-                  <p className="font-mono text-[#5B4B8A]">
+                  <p className="font-mono text-[#9A7426]">
                     {pr.requestType} · {pr.status} · {pr.userEmail}
                   </p>
                   <p className="mt-1 text-[#475569]">
@@ -1548,7 +1548,7 @@ export function SecurityAndSettingsView({
 
       {/* Protected Documents Storage Inspector */}
       <section className="space-y-4">
-        <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+        <h2 className="font-editorial text-xl font-medium text-[#061129]">
           Protected Server Storage Vault ({protectedDocs.length} files)
         </h2>
         {protectedDocs.length === 0 ? (
@@ -1556,14 +1556,14 @@ export function SecurityAndSettingsView({
             No protected CVs, affiliation proofs, or manuscripts uploaded yet.
           </p>
         ) : (
-          <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+          <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
             {protectedDocs.map((d) => (
               <div
                 key={d.id}
                 className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs"
               >
                 <div>
-                  <p className="font-medium text-[#060B18]">{d.originalName}</p>
+                  <p className="font-medium text-[#061129]">{d.originalName}</p>
                   <p className="font-mono text-[#64748B]">
                     {d.confidentialityLevel} · {d.mimeType} · {(d.sizeBytes / 1024).toFixed(1)} KB
                   </p>

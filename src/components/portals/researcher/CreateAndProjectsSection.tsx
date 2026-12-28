@@ -160,11 +160,11 @@ export function CreateResearchView({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#5B4B8A]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#9A7426]">
           Structured Research Protocol · Governance-Enforced Draft Lifecycle
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Create Research Project
         </h1>
         <p className="mt-1 text-sm text-[#475569]">
@@ -179,7 +179,7 @@ export function CreateResearchView({
           e.preventDefault();
           void submitProject(false);
         }}
-        className="space-y-6 border border-[#E2DFD7] bg-white p-6 md:p-8"
+        className="space-y-6 border border-[#E5DFD0] bg-white p-6 md:p-8"
       >
         {/* Core Identity */}
         <div className="grid gap-4 md:grid-cols-2">
@@ -246,8 +246,8 @@ export function CreateResearchView({
         </div>
 
         {/* Scientific Specification */}
-        <div className="space-y-4 border-t border-[#ECE9E1] pt-5">
-          <p className="font-mono text-xs text-[#0891B2]">
+        <div className="space-y-4 border-t border-[#ECE7DA] pt-5">
+          <p className="font-mono text-xs text-[#1D4F91]">
             Scientific Framework & Methodology
           </p>
           <div className="grid gap-4 md:grid-cols-2">
@@ -315,8 +315,8 @@ export function CreateResearchView({
         </div>
 
         {/* Multiple Research Output Types */}
-        <div className="space-y-3 border-t border-[#ECE9E1] pt-5">
-          <p className="font-mono text-xs text-[#5B4B8A]">
+        <div className="space-y-3 border-t border-[#ECE7DA] pt-5">
+          <p className="font-mono text-xs text-[#9A7426]">
             Planned Research Output Types * (Select all applicable)
           </p>
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
@@ -327,15 +327,15 @@ export function CreateResearchView({
                   key={type}
                   className={`flex items-center gap-2 border p-2.5 text-xs cursor-pointer transition-colors ${
                     checked
-                      ? 'border-[#0C1427] bg-[#F7F5EF] font-medium text-[#060B18]'
-                      : 'border-[#E2DFD7] bg-white text-[#475569]'
+                      ? 'border-[#0B1F4B] bg-[#FAF8F2] font-medium text-[#061129]'
+                      : 'border-[#E5DFD0] bg-white text-[#475569]'
                   }`}
                 >
                   <input
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggleOutputType(type)}
-                    className="h-3.5 w-3.5 accent-[#0C1427]"
+                    className="h-3.5 w-3.5 accent-[#0B1F4B]"
                   />
                   {type}
                 </label>
@@ -345,8 +345,8 @@ export function CreateResearchView({
         </div>
 
         {/* Internship & Cohort Configuration */}
-        <div className="space-y-4 border-t border-[#ECE9E1] pt-5">
-          <p className="font-mono text-xs text-[#0891B2]">
+        <div className="space-y-4 border-t border-[#ECE7DA] pt-5">
+          <p className="font-mono text-xs text-[#1D4F91]">
             Duration, Internship Capacity & Required Skills
           </p>
           <div className="grid gap-4 md:grid-cols-3">
@@ -427,8 +427,8 @@ export function CreateResearchView({
         </div>
 
         {/* Ethics, Confidentiality, Visibility & IP Governance */}
-        <div className="space-y-4 border-t border-[#ECE9E1] pt-5">
-          <p className="font-mono text-xs text-[#5B4B8A]">
+        <div className="space-y-4 border-t border-[#ECE7DA] pt-5">
+          <p className="font-mono text-xs text-[#9A7426]">
             Ethics, Confidentiality, Visibility & Intellectual Property Terms
           </p>
           <div className="grid gap-4 md:grid-cols-3">
@@ -526,7 +526,7 @@ export function CreateResearchView({
           </p>
         )}
 
-        <div className="flex flex-wrap items-center gap-3 border-t border-[#ECE9E1] pt-5">
+        <div className="flex flex-wrap items-center gap-3 border-t border-[#ECE7DA] pt-5">
           <Button type="submit" variant="outline" disabled={saving}>
             <Lock className="h-4 w-4" />
             {saving ? 'Saving...' : 'Save as Draft'}
@@ -625,14 +625,14 @@ export function MyProjectsAndOpportunitiesView({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E2DFD7] pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DFD0] pb-4">
         <div>
-          <p className="font-mono text-xs text-[#5B4B8A]">
+          <p className="font-mono text-xs text-[#9A7426]">
             {mode === 'projects'
               ? 'Scoped Portfolio · Visibility & Administrative Approval Governance'
               : 'Intern Seat Capacity · Duration & Intake Control'}
           </p>
-          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+          <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
             {mode === 'projects'
               ? `My Research Projects (${projects.length})`
               : 'Internship Opportunities & Cohort Capacity'}
@@ -656,16 +656,16 @@ export function MyProjectsAndOpportunitiesView({
           {projects.map((p) => (
             <article
               key={p.id}
-              className="border border-[#E2DFD7] bg-white p-6 space-y-4"
+              className="border border-[#E5DFD0] bg-white p-6 space-y-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="max-w-3xl space-y-1">
-                  <p className="font-mono text-xs text-[#5B4B8A]">
+                  <p className="font-mono text-xs text-[#9A7426]">
                     {p.domain} · Approval: {p.approvalStatus || 'Approved'} ·
                     Visibility: {p.visibility || 'Public'} · Intake:{' '}
                     {p.applicationStatus}
                   </p>
-                  <h2 className="font-editorial text-xl font-medium text-[#060B18]">
+                  <h2 className="font-editorial text-xl font-medium text-[#061129]">
                     {p.title}
                   </h2>
                   <p className="text-xs text-[#64748B]">
@@ -719,7 +719,7 @@ export function MyProjectsAndOpportunitiesView({
               )}
 
               {mode === 'projects' ? (
-                <div className="grid items-end gap-4 border-t border-[#ECE9E1] pt-4 md:grid-cols-12">
+                <div className="grid items-end gap-4 border-t border-[#ECE7DA] pt-4 md:grid-cols-12">
                   <div className="md:col-span-6">
                     <StageProgressBar stage={p.stage} />
                   </div>
@@ -769,7 +769,7 @@ export function MyProjectsAndOpportunitiesView({
                   </div>
                 </div>
               ) : (
-                <div className="grid gap-4 border-t border-[#ECE9E1] pt-4 md:grid-cols-4">
+                <div className="grid gap-4 border-t border-[#ECE7DA] pt-4 md:grid-cols-4">
                   <div>
                     <Label htmlFor={`opp-status-${p.id}`}>Intake Status</Label>
                     <Select
@@ -834,7 +834,7 @@ export function MyProjectsAndOpportunitiesView({
                     </Select>
                   </div>
                   <div className="flex flex-col justify-end text-xs text-[#475569]">
-                    <span className="font-mono text-[11px] text-[#0891B2]">
+                    <span className="font-mono text-[11px] text-[#1D4F91]">
                       Public Discovery Rule
                     </span>
                     <p className="mt-1">
@@ -849,9 +849,9 @@ export function MyProjectsAndOpportunitiesView({
 
               {/* Inline Collaborator Drawer */}
               {collabProjectId === p.id && (
-                <div className="border border-[#0C1427] bg-[#FAF9F6] p-5 space-y-4">
+                <div className="border border-[#0B1F4B] bg-[#FAF9F5] p-5 space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 font-mono text-xs text-[#060B18]">
+                    <span className="inline-flex items-center gap-2 font-mono text-xs text-[#061129]">
                       <Users className="h-3.5 w-3.5" />
                       Authorized Collaborators for {p.title}
                     </span>
@@ -904,16 +904,16 @@ export function MyProjectsAndOpportunitiesView({
                       No co-investigators invited yet.
                     </p>
                   ) : (
-                    <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+                    <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
                       {collaborators.map((c) => (
                         <div
                           key={c.id}
                           className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs"
                         >
-                          <span className="font-medium text-[#060B18]">
+                          <span className="font-medium text-[#061129]">
                             {c.inviteeEmail} · {c.roleLabel}
                           </span>
-                          <span className="font-mono text-[#0891B2]">
+                          <span className="font-mono text-[#1D4F91]">
                             {c.status}
                           </span>
                         </div>

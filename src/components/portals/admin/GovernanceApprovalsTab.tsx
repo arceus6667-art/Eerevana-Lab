@@ -187,20 +187,20 @@ export function GovernanceApprovalsTab({
 
   return (
     <div className="space-y-10">
-      <div className="border-b border-[#E2DFD7] pb-4">
-        <p className="font-mono text-xs text-[#5B4B8A]">
+      <div className="border-b border-[#E5DFD0] pb-4">
+        <p className="font-mono text-xs text-[#9A7426]">
           Institutional Oversight · Identity, Publication, Enrollment & CRediT
           Mediation
         </p>
-        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#060B18]">
+        <h1 className="mt-1 font-editorial text-2xl font-medium text-[#061129]">
           Governance Approval Queues
         </h1>
       </div>
 
       {/* 1. Researcher Identity & Affiliation Verification */}
       <section className="space-y-4">
-        <h2 className="flex items-center gap-2 font-editorial text-xl font-medium text-[#060B18]">
-          <UserCheck className="h-5 w-5 text-[#5B4B8A]" />
+        <h2 className="flex items-center gap-2 font-editorial text-xl font-medium text-[#061129]">
+          <UserCheck className="h-5 w-5 text-[#9A7426]" />
           Researcher Identity & Affiliation Verifications (
           {queue.researcherVerifications.length})
         </h2>
@@ -213,17 +213,17 @@ export function GovernanceApprovalsTab({
             {queue.researcherVerifications.map((r) => (
               <article
                 key={r.id}
-                className="border border-[#E2DFD7] bg-white p-5 space-y-3 text-xs"
+                className="border border-[#E5DFD0] bg-white p-5 space-y-3 text-xs"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="font-mono text-[#5B4B8A]">
+                    <p className="font-mono text-[#9A7426]">
                       {r.researcherCategory || 'Researcher'} ·{' '}
                       {r.country || 'Country N/A'} · Status:{' '}
                       {r.researcherVerificationStatus} · Affiliation:{' '}
                       {r.affiliationVerificationStatus}
                     </p>
-                    <h3 className="mt-1 font-editorial text-lg font-medium text-[#060B18]">
+                    <h3 className="mt-1 font-editorial text-lg font-medium text-[#061129]">
                       {r.fullName} ({r.email})
                     </h3>
                     <p className="text-[#475569]">
@@ -238,7 +238,7 @@ export function GovernanceApprovalsTab({
                         href={r.cvUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-[#0891B2] underline"
+                        className="inline-flex items-center gap-1 text-[#1D4F91] underline"
                       >
                         CV <ExternalLink className="h-3 w-3" />
                       </a>
@@ -248,7 +248,7 @@ export function GovernanceApprovalsTab({
                         href={r.orcidUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-[#0891B2] underline"
+                        className="inline-flex items-center gap-1 text-[#1D4F91] underline"
                       >
                         ORCID <ExternalLink className="h-3 w-3" />
                       </a>
@@ -258,7 +258,7 @@ export function GovernanceApprovalsTab({
                         href={r.affiliationProofUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-[#0891B2] underline"
+                        className="inline-flex items-center gap-1 text-[#1D4F91] underline"
                       >
                         Affiliation Proof <ExternalLink className="h-3 w-3" />
                       </a>
@@ -267,7 +267,7 @@ export function GovernanceApprovalsTab({
                 </div>
 
                 {r.organizationName && (
-                  <p className="border-l-2 border-[#5B4B8A] pl-3 text-[#334155]">
+                  <p className="border-l-2 border-[#9A7426] pl-3 text-[#334155]">
                     <strong>Organization:</strong> {r.organizationName}
                     {r.department ? ` · ${r.department}` : ''}
                     {r.professionalDesignation
@@ -276,7 +276,7 @@ export function GovernanceApprovalsTab({
                   </p>
                 )}
 
-                <div className="flex flex-wrap items-center gap-2 border-t border-[#ECE9E1] pt-3">
+                <div className="flex flex-wrap items-center gap-2 border-t border-[#ECE7DA] pt-3">
                   <Input
                     className="max-w-md text-xs"
                     placeholder="Verification notes (optional)"
@@ -308,8 +308,8 @@ export function GovernanceApprovalsTab({
 
       {/* 2. Research Project Publication Approvals */}
       <section className="space-y-4">
-        <h2 className="flex items-center gap-2 font-editorial text-xl font-medium text-[#060B18]">
-          <FolderKanban className="h-5 w-5 text-[#0891B2]" />
+        <h2 className="flex items-center gap-2 font-editorial text-xl font-medium text-[#061129]">
+          <FolderKanban className="h-5 w-5 text-[#1D4F91]" />
           Draft & Pending Research Project Approvals (
           {queue.projectApprovals.length})
         </h2>
@@ -322,17 +322,17 @@ export function GovernanceApprovalsTab({
             {queue.projectApprovals.map((p) => (
               <article
                 key={p.id}
-                className="border border-[#E2DFD7] bg-white p-5 space-y-3 text-xs"
+                className="border border-[#E5DFD0] bg-white p-5 space-y-3 text-xs"
               >
-                <p className="font-mono text-[#5B4B8A]">
+                <p className="font-mono text-[#9A7426]">
                   {p.domain} · {p.approvalStatus} · Visibility: {p.visibility} ·{' '}
                   {p.researcherDisplay}
                 </p>
-                <h3 className="font-editorial text-lg font-medium text-[#060B18]">
+                <h3 className="font-editorial text-lg font-medium text-[#061129]">
                   {p.title}
                 </h3>
                 <p className="text-[#475569]">{p.abstract}</p>
-                <div className="flex flex-wrap items-center gap-2 border-t border-[#ECE9E1] pt-3">
+                <div className="flex flex-wrap items-center gap-2 border-t border-[#ECE7DA] pt-3">
                   <Input
                     className="max-w-md text-xs"
                     placeholder="Editorial / governance note"
@@ -363,8 +363,8 @@ export function GovernanceApprovalsTab({
 
       {/* 3. Intern Enrollment Requests */}
       <section className="space-y-4">
-        <h2 className="flex items-center gap-2 font-editorial text-xl font-medium text-[#060B18]">
-          <Users className="h-5 w-5 text-[#5B4B8A]" />
+        <h2 className="flex items-center gap-2 font-editorial text-xl font-medium text-[#061129]">
+          <Users className="h-5 w-5 text-[#9A7426]" />
           Researcher-Requested Intern Enrollments (
           {queue.enrollmentRequests.length})
         </h2>
@@ -373,17 +373,17 @@ export function GovernanceApprovalsTab({
             No pending intern enrollment requests from researchers.
           </p>
         ) : (
-          <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+          <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
             {queue.enrollmentRequests.map((app) => (
               <div
                 key={app.id}
                 className="flex flex-wrap items-center justify-between gap-4 p-5 text-xs"
               >
                 <div>
-                  <p className="font-mono text-[#0891B2]">
+                  <p className="font-mono text-[#1D4F91]">
                     {app.projectTitle} · {app.preferredDuration}
                   </p>
-                  <p className="mt-1 text-sm font-medium text-[#060B18]">
+                  <p className="mt-1 text-sm font-medium text-[#061129]">
                     {app.applicantName} ({app.applicantEmail})
                   </p>
                   {app.enrollmentRequestNote && (
@@ -415,8 +415,8 @@ export function GovernanceApprovalsTab({
 
       {/* 4. Fri/Sun Live Session Proposals */}
       <section className="space-y-4">
-        <h2 className="flex items-center gap-2 font-editorial text-xl font-medium text-[#060B18]">
-          <Video className="h-5 w-5 text-[#0891B2]" />
+        <h2 className="flex items-center gap-2 font-editorial text-xl font-medium text-[#061129]">
+          <Video className="h-5 w-5 text-[#1D4F91]" />
           Live Session Proposals ({queue.sessionProposals.length})
         </h2>
         {queue.sessionProposals.length === 0 ? (
@@ -424,18 +424,18 @@ export function GovernanceApprovalsTab({
             No pending Friday/Sunday 7–9 PM IST session proposals.
           </p>
         ) : (
-          <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+          <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
             {queue.sessionProposals.map((s) => (
               <div
                 key={s.id}
                 className="flex flex-wrap items-center justify-between gap-4 p-5 text-xs"
               >
                 <div>
-                  <p className="font-mono text-[#5B4B8A]">
+                  <p className="font-mono text-[#9A7426]">
                     {s.sessionDay} · {s.sessionDate} · 7:00–9:00 PM {s.timezone}{' '}
                     · Host: {s.hostName}
                   </p>
-                  <p className="mt-1 text-sm font-medium text-[#060B18]">
+                  <p className="mt-1 text-sm font-medium text-[#061129]">
                     {s.title}
                   </p>
                   <p className="mt-0.5 text-[#475569]">{s.agenda}</p>
@@ -463,8 +463,8 @@ export function GovernanceApprovalsTab({
 
       {/* 5. Researcher Credential Recommendations */}
       <section className="space-y-4">
-        <h2 className="flex items-center gap-2 font-editorial text-xl font-medium text-[#060B18]">
-          <Award className="h-5 w-5 text-[#5B4B8A]" />
+        <h2 className="flex items-center gap-2 font-editorial text-xl font-medium text-[#061129]">
+          <Award className="h-5 w-5 text-[#9A7426]" />
           Researcher Credential Recommendations (
           {queue.credentialRecommendations.length})
         </h2>
@@ -473,14 +473,14 @@ export function GovernanceApprovalsTab({
             No pending credential recommendations from researchers.
           </p>
         ) : (
-          <div className="divide-y divide-[#E2DFD7] border border-[#E2DFD7] bg-white">
+          <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
             {queue.credentialRecommendations.map((rec) => (
               <div
                 key={rec.id}
                 className="flex flex-wrap items-center justify-between gap-4 p-5 text-xs"
               >
                 <div className="max-w-2xl">
-                  <p className="font-mono text-[#0891B2]">
+                  <p className="font-mono text-[#1D4F91]">
                     {rec.documentCategory} · Intern:{' '}
                     {rec.internName || `#${rec.internUserId}`}
                     {rec.projectTitle ? ` · ${rec.projectTitle}` : ''}
@@ -510,7 +510,7 @@ export function GovernanceApprovalsTab({
 
       {/* 6. Open CRediT Authorship Disputes */}
       <section className="space-y-4">
-        <h2 className="flex items-center gap-2 font-editorial text-xl font-medium text-[#060B18]">
+        <h2 className="flex items-center gap-2 font-editorial text-xl font-medium text-[#061129]">
           <Scale className="h-5 w-5 text-[#B91C1C]" />
           Open CRediT Authorship Disputes ({queue.openCreditDisputes.length})
         </h2>
@@ -533,7 +533,7 @@ export function GovernanceApprovalsTab({
                 <p className="text-[#334155]">
                   <strong>Dispute Reason:</strong> {d.disputeReason}
                 </p>
-                <div className="space-y-2 border-t border-[#ECE9E1] pt-3">
+                <div className="space-y-2 border-t border-[#ECE7DA] pt-3">
                   <Textarea
                     rows={2}
                     placeholder="Enter formal administrative mediation resolution (min 10 chars)..."

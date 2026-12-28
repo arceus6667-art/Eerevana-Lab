@@ -1,37 +1,44 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-navy-950: #050816;
-  --color-navy-900: #0a1024;
-  --color-navy-800: #111a36;
-  --color-navy-700: #1b284f;
+  /* Brand Identity — Extracted from Official Eerevna Labs Logo */
+  --color-sapphire-950: #061129;
+  --color-sapphire-900: #0b1f4b;
+  --color-sapphire-800: #132e6b;
+  --color-sapphire-700: #1d4f91;
+  --color-sapphire-600: #2864ab;
 
-  --color-ivory-50: #f8fafc;
-  --color-ivory-100: #f1f5f9;
-  --color-ivory-200: #e2e8f0;
+  --color-gold-700: #7a5c1d;
+  --color-gold-600: #9a7426;
+  --color-gold-500: #c9a24b;
+  --color-gold-400: #dfbd69;
+  --color-gold-300: #ebd18d;
+  --color-gold-100: #faf3dc;
 
-  --color-violet-accent: #0891b2;
-  --color-violet-muted: #06b6d4;
-  --color-cyan-accent: #0891b2;
-  --color-cyan-luminous: #22d3ee;
-  --color-mint-luminous: #34d399;
+  --color-ivory-50: #faf9f5;
+  --color-ivory-100: #f3efe6;
+  --color-ivory-200: #e5dfd0;
+
+  --color-bronze: #7c4a27;
+  --color-platinum: #dce3ee;
 }
 
 :root {
-  --background: #f8fafc;
-  --surface: #f1f5f9;
+  --background: #faf9f5;
+  --surface: #f3efe6;
   --card: #ffffff;
-  --foreground: #090d1a;
+  --foreground: #0a1633;
   --muted-foreground: #475569;
-  --border: #e2e8f0;
-  --primary: #070b19;
-  --primary-foreground: #f8fafc;
-  --accent-cyan: #06b6d4;
-  --accent-mint: #10b981;
+  --border: #e5dfd0;
+  --primary: #0b1f4b;
+  --primary-foreground: #faf9f5;
+  --accent-blue: #1d4f91;
+  --accent-gold: #c9a24b;
+  --accent-gold-dark: #9a7426;
 }
 
 html {
@@ -54,7 +61,8 @@ html {
 
 .font-editorial {
   font-family: var(--font-serif);
-  letter-spacing: -0.025em;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
 }
 
 .tabular-nums {
@@ -78,39 +86,41 @@ html {
   transform: translateZ(34px);
 }
 
-.depth-layer-lg {
-  transform: translateZ(52px);
-}
-
-/* Tactile 3D Elevated Surfaces */
+/* Tactile Sapphire & Ivory Elevated Surfaces */
 .surface-3d-light {
-  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  background: linear-gradient(155deg, #ffffff 0%, #faf8f2 100%);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 12px 30px -12px rgba(9, 13, 26, 0.12),
-    0 4px 10px -4px rgba(9, 13, 26, 0.06);
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 14px 34px -16px rgba(11, 31, 75, 0.14),
+    0 4px 12px -4px rgba(11, 31, 75, 0.06);
 }
 
 .surface-3d-dark {
-  background: linear-gradient(155deg, rgba(17, 26, 54, 0.92) 0%, rgba(7, 11, 25, 0.96) 100%);
+  background: linear-gradient(155deg, rgba(16, 40, 92, 0.94) 0%, rgba(7, 19, 45, 0.98) 100%);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.08) inset,
-    0 24px 50px -20px rgba(0, 0, 0, 0.75),
-    0 0 0 1px rgba(255, 255, 255, 0.08);
+    0 1px 0 rgba(223, 189, 105, 0.22) inset,
+    0 24px 54px -22px rgba(2, 6, 20, 0.8),
+    0 0 0 1px rgba(201, 162, 75, 0.2);
 }
 
-/* Subtle ambient dot matrix (clean, not harsh grid lines) */
+/* Subtle Golden Constellation Patterns matching the logo */
 .pattern-grid-dark {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-image: radial-gradient(rgba(223, 189, 105, 0.14) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 .pattern-grid-ivory {
-  background-image: radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(11, 31, 75, 0.065) 1px, transparent 1px);
+  background-size: 26px 26px;
 }
 
-/* Kinetic Marquee & Floating 3D Keyframes */
+/* Gold Hairline Utility */
+.gold-divider {
+  background: linear-gradient(90deg, transparent, rgba(201, 162, 75, 0.55), transparent);
+  height: 1px;
+}
+
+/* Kinetic Marquee & Gentle Float Keyframes */
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0%);
@@ -123,7 +133,7 @@ html {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 30s linear infinite;
+  animation: marquee-scroll 34s linear infinite;
 }
 
 .animate-marquee:hover {
@@ -132,23 +142,23 @@ html {
 
 @keyframes float-slow {
   0%, 100% {
-    transform: translateY(0px) translateZ(24px);
+    transform: translateY(0px);
   }
   50% {
-    transform: translateY(-8px) translateZ(34px);
+    transform: translateY(-6px);
   }
 }
 
 .animate-float-slow {
-  animation: float-slow 5s ease-in-out infinite;
+  animation: float-slow 5.5s ease-in-out infinite;
 }
 
 .animate-float-delayed {
-  animation: float-slow 6.2s ease-in-out 1.2s infinite;
+  animation: float-slow 6.8s ease-in-out 1.4s infinite;
 }
 
-/* Accessible focus ring discipline */
+/* Accessible focus ring matching brand gold/sapphire */
 :focus-visible {
-  outline: 2px solid #06b6d4;
+  outline: 2px solid #c9a24b;
   outline-offset: 2px;
 }

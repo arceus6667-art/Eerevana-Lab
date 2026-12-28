@@ -252,22 +252,22 @@ export function StaffLoginPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#060B18] text-[#FAF9F6] pattern-grid-dark flex flex-col">
-      <header className="border-b border-[#1A2644] px-6 py-4 flex items-center justify-between">
+    <div className="min-h-screen bg-[#061129] text-[#FAF9F5] pattern-grid-dark flex flex-col">
+      <header className="border-b border-[#1B3A75] px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <ShieldCheck className="h-5 w-5 text-[#38BDF8]" />
+          <ShieldCheck className="h-5 w-5 text-[#DFBD69]" />
           <div>
-            <p className="font-editorial text-base font-medium text-[#FAF9F6]">
+            <p className="font-editorial text-base font-medium text-[#FAF9F5]">
               Eerevna Labs
             </p>
-            <p className="font-mono text-[11px] text-[#38BDF8]">
+            <p className="font-mono text-[11px] text-[#DFBD69]">
               Dedicated Staff &amp; Administrator Security Gateway
             </p>
           </div>
         </div>
         <AppLink
           to="/"
-          className="inline-flex items-center gap-1.5 text-xs text-[#94A3B8] hover:text-[#FAF9F6]"
+          className="inline-flex items-center gap-1.5 text-xs text-[#94A3B8] hover:text-[#FAF9F5]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Return to Public Website
@@ -277,10 +277,10 @@ export function StaffLoginPage() {
       <main className="flex-1 flex items-center justify-center p-6">
         <div className="w-full max-w-xl space-y-6">
           {/* Policy Banner */}
-          <div className="border border-[#1F2E52] bg-[#0C1427]/90 px-5 py-4 text-xs text-[#CBD5E1] flex items-start gap-3">
-            <Lock className="h-4 w-4 text-[#38BDF8] shrink-0 mt-0.5" />
+          <div className="border border-[#234582] bg-[#0B1F4B]/90 px-5 py-4 text-xs text-[#CBD5E1] flex items-start gap-3">
+            <Lock className="h-4 w-4 text-[#DFBD69] shrink-0 mt-0.5" />
             <div>
-              <p className="font-medium text-[#FAF9F6]">
+              <p className="font-medium text-[#FAF9F5]">
                 Single-Administrator Policy &amp; Mandatory Hardware/App TOTP MFA
               </p>
               <p className="mt-1 text-[#94A3B8] leading-relaxed">
@@ -309,7 +309,7 @@ export function StaffLoginPage() {
           )}
 
           {mode === 'loading' && (
-            <div className="border border-[#1F2E52] bg-[#0C1427] p-8 text-center text-sm text-[#94A3B8]">
+            <div className="border border-[#234582] bg-[#0B1F4B] p-8 text-center text-sm text-[#94A3B8]">
               Verifying administrator vault status…
             </div>
           )}
@@ -318,10 +318,10 @@ export function StaffLoginPage() {
           {mode === 'setup' && (
             <form
               onSubmit={handleInitialSetup}
-              className="border border-[#1F2E52] bg-[#0C1427] p-8 space-y-5"
+              className="border border-[#234582] bg-[#0B1F4B] p-8 space-y-5"
             >
               <div>
-                <p className="font-mono text-xs text-[#38BDF8]">
+                <p className="font-mono text-xs text-[#DFBD69]">
                   One-Time Server Provisioning
                 </p>
                 <h1 className="mt-1 font-editorial text-2xl font-medium">
@@ -345,7 +345,7 @@ export function StaffLoginPage() {
                     value={setupName}
                     onChange={(e) => setSetupName(e.target.value)}
                     placeholder="Dr. Founder / Platform Director"
-                    className="bg-[#060B18] border-[#24345C] text-[#FAF9F6] placeholder:text-[#475569]"
+                    className="bg-[#061129] border-[#24345C] text-[#FAF9F5] placeholder:text-[#475569]"
                   />
                 </div>
                 <div>
@@ -358,7 +358,7 @@ export function StaffLoginPage() {
                     value={setupEmail}
                     onChange={(e) => setSetupEmail(e.target.value)}
                     placeholder="director@eerevnalabs.org"
-                    className="bg-[#060B18] border-[#24345C] text-[#FAF9F6] placeholder:text-[#475569]"
+                    className="bg-[#061129] border-[#24345C] text-[#FAF9F5] placeholder:text-[#475569]"
                   />
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -373,7 +373,7 @@ export function StaffLoginPage() {
                       value={setupPassword}
                       onChange={(e) => setSetupPassword(e.target.value)}
                       placeholder="Strong passphrase"
-                      className="bg-[#060B18] border-[#24345C] text-[#FAF9F6] placeholder:text-[#475569]"
+                      className="bg-[#061129] border-[#24345C] text-[#FAF9F5] placeholder:text-[#475569]"
                     />
                   </div>
                   <div>
@@ -387,7 +387,7 @@ export function StaffLoginPage() {
                       value={setupConfirmPassword}
                       onChange={(e) => setSetupConfirmPassword(e.target.value)}
                       placeholder="Repeat passphrase"
-                      className="bg-[#060B18] border-[#24345C] text-[#FAF9F6] placeholder:text-[#475569]"
+                      className="bg-[#061129] border-[#24345C] text-[#FAF9F5] placeholder:text-[#475569]"
                     />
                   </div>
                 </div>
@@ -418,7 +418,7 @@ export function StaffLoginPage() {
                       value={setupToken}
                       onChange={(e) => setSetupToken(e.target.value)}
                       placeholder="Enter server-configured setup token"
-                      className="bg-[#060B18] border-[#78350F] text-[#FAF9F6]"
+                      className="bg-[#061129] border-[#78350F] text-[#FAF9F5]"
                     />
                   </div>
                 )}
@@ -441,10 +441,10 @@ export function StaffLoginPage() {
           {mode === 'mfa_enroll' && (
             <form
               onSubmit={handleConfirmMfa}
-              className="border border-[#1F2E52] bg-[#0C1427] p-8 space-y-6"
+              className="border border-[#234582] bg-[#0B1F4B] p-8 space-y-6"
             >
               <div>
-                <p className="font-mono text-xs text-[#38BDF8]">
+                <p className="font-mono text-xs text-[#DFBD69]">
                   Step 2 of 2 · Authenticator Enrollment
                 </p>
                 <h1 className="mt-1 font-editorial text-2xl font-medium">
@@ -453,12 +453,12 @@ export function StaffLoginPage() {
                 <p className="mt-2 text-xs text-[#94A3B8] leading-relaxed">
                   Scan this QR code with Google Authenticator, Authy, 1Password,
                   or Microsoft Authenticator for{' '}
-                  <strong className="text-[#FAF9F6]">{enrollEmail}</strong>,
+                  <strong className="text-[#FAF9F5]">{enrollEmail}</strong>,
                   then enter the live 6-digit code to lock enrollment.
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-center gap-6 border border-[#1F2E52] bg-[#060B18] p-5">
+              <div className="flex flex-col sm:flex-row items-center gap-6 border border-[#234582] bg-[#061129] p-5">
                 <div className="bg-white p-3 shrink-0">
                   <QRCodeSVG value={otpauthUri} size={156} />
                 </div>
@@ -466,7 +466,7 @@ export function StaffLoginPage() {
                   <p className="font-mono text-[11px] text-[#94A3B8]">
                     Manual Setup Key (Base32 · SHA-1 · 30s)
                   </p>
-                  <p className="font-mono text-xs text-[#38BDF8] break-all select-all border border-[#1F2E52] bg-[#0C1427] p-2.5">
+                  <p className="font-mono text-xs text-[#DFBD69] break-all select-all border border-[#234582] bg-[#0B1F4B] p-2.5">
                     {manualKey}
                   </p>
                   <button
@@ -493,7 +493,7 @@ export function StaffLoginPage() {
                     setEnrollCode(e.target.value.replace(/\D/g, '').slice(0, 6))
                   }
                   placeholder="000000"
-                  className="bg-[#060B18] border-[#24345C] text-[#FAF9F6] font-mono text-lg tracking-[0.35em] text-center"
+                  className="bg-[#061129] border-[#24345C] text-[#FAF9F5] font-mono text-lg tracking-[0.35em] text-center"
                 />
               </div>
 
@@ -512,7 +512,7 @@ export function StaffLoginPage() {
 
           {/* STEP 3: ONE-TIME RECOVERY CODES (SHOWN ONCE) */}
           {mode === 'recovery_codes' && (
-            <div className="border border-[#1F2E52] bg-[#0C1427] p-8 space-y-5">
+            <div className="border border-[#234582] bg-[#0B1F4B] p-8 space-y-5">
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="h-5 w-5 text-[#34D399] shrink-0 mt-0.5" />
                 <div>
@@ -530,11 +530,11 @@ export function StaffLoginPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 border border-[#1F2E52] bg-[#060B18] p-4 font-mono text-xs text-[#FAF9F6]">
+              <div className="grid grid-cols-2 gap-2 border border-[#234582] bg-[#061129] p-4 font-mono text-xs text-[#FAF9F5]">
                 {recoveryCodes.map((code) => (
                   <div
                     key={code}
-                    className="border border-[#1A2644] px-3 py-2 text-center select-all"
+                    className="border border-[#1B3A75] px-3 py-2 text-center select-all"
                   >
                     {code}
                   </div>
@@ -589,10 +589,10 @@ export function StaffLoginPage() {
           {mode === 'login' && (
             <form
               onSubmit={handleStaffLogin}
-              className="border border-[#1F2E52] bg-[#0C1427] p-8 space-y-5"
+              className="border border-[#234582] bg-[#0B1F4B] p-8 space-y-5"
             >
               <div>
-                <p className="font-mono text-xs text-[#38BDF8]">
+                <p className="font-mono text-xs text-[#DFBD69]">
                   MFA-Verified Staff Gateway
                 </p>
                 <h1 className="mt-1 font-editorial text-2xl font-medium">
@@ -616,7 +616,7 @@ export function StaffLoginPage() {
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
                     placeholder="Authorized staff email"
-                    className="bg-[#060B18] border-[#24345C] text-[#FAF9F6] placeholder:text-[#475569]"
+                    className="bg-[#061129] border-[#24345C] text-[#FAF9F5] placeholder:text-[#475569]"
                   />
                 </div>
                 <div>
@@ -630,11 +630,11 @@ export function StaffLoginPage() {
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                     placeholder="Enter password"
-                    className="bg-[#060B18] border-[#24345C] text-[#FAF9F6] placeholder:text-[#475569]"
+                    className="bg-[#061129] border-[#24345C] text-[#FAF9F5] placeholder:text-[#475569]"
                   />
                 </div>
                 <div>
-                  <label className="flex items-center gap-1.5 font-mono text-[11px] text-[#38BDF8] mb-1.5">
+                  <label className="flex items-center gap-1.5 font-mono text-[11px] text-[#DFBD69] mb-1.5">
                     <Smartphone className="h-3.5 w-3.5" />
                     Mandatory 6-Digit TOTP Authenticator Code
                   </label>
@@ -648,7 +648,7 @@ export function StaffLoginPage() {
                       setLoginTotp(e.target.value.replace(/\D/g, '').slice(0, 6))
                     }
                     placeholder="000000"
-                    className="bg-[#060B18] border-[#24345C] text-[#FAF9F6] font-mono text-lg tracking-[0.35em] text-center"
+                    className="bg-[#061129] border-[#24345C] text-[#FAF9F5] font-mono text-lg tracking-[0.35em] text-center"
                   />
                 </div>
               </div>
@@ -664,14 +664,14 @@ export function StaffLoginPage() {
                   : 'Sign In to Administrator Portal'}
               </Button>
 
-              <div className="flex items-center justify-between pt-2 border-t border-[#1A2644] text-xs">
+              <div className="flex items-center justify-between pt-2 border-t border-[#1B3A75] text-xs">
                 <button
                   type="button"
                   onClick={() => {
                     setError(null);
                     setMode('recover');
                   }}
-                  className="inline-flex items-center gap-1.5 text-[#38BDF8] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-[#DFBD69] hover:underline cursor-pointer"
                 >
                   <KeyRound className="h-3.5 w-3.5" />
                   Lost authenticator? Use One-Time Recovery Code
@@ -679,7 +679,7 @@ export function StaffLoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowRecoveryDoc((v) => !v)}
-                  className="text-[#94A3B8] hover:text-[#FAF9F6] cursor-pointer"
+                  className="text-[#94A3B8] hover:text-[#FAF9F5] cursor-pointer"
                 >
                   Owner Recovery Procedure
                 </button>
@@ -691,7 +691,7 @@ export function StaffLoginPage() {
           {mode === 'recover' && (
             <form
               onSubmit={handleOwnerRecovery}
-              className="border border-[#78350F] bg-[#0C1427] p-8 space-y-5"
+              className="border border-[#78350F] bg-[#0B1F4B] p-8 space-y-5"
             >
               <div className="flex items-start gap-2.5">
                 <AlertTriangle className="h-5 w-5 text-[#F59E0B] shrink-0 mt-0.5" />
@@ -721,7 +721,7 @@ export function StaffLoginPage() {
                     type="email"
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
-                    className="bg-[#060B18] border-[#24345C] text-[#FAF9F6]"
+                    className="bg-[#061129] border-[#24345C] text-[#FAF9F5]"
                   />
                 </div>
                 <div>
@@ -733,7 +733,7 @@ export function StaffLoginPage() {
                     type="password"
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
-                    className="bg-[#060B18] border-[#24345C] text-[#FAF9F6]"
+                    className="bg-[#061129] border-[#24345C] text-[#FAF9F5]"
                   />
                 </div>
                 <div>
@@ -745,7 +745,7 @@ export function StaffLoginPage() {
                     value={recoveryCodeInput}
                     onChange={(e) => setRecoveryCodeInput(e.target.value)}
                     placeholder="ABCD-EFGH-JKLM"
-                    className="bg-[#060B18] border-[#78350F] text-[#FAF9F6] font-mono uppercase tracking-widest"
+                    className="bg-[#061129] border-[#78350F] text-[#FAF9F5] font-mono uppercase tracking-widest"
                   />
                 </div>
               </div>
@@ -777,13 +777,13 @@ export function StaffLoginPage() {
 
           {/* DOCUMENTED OWNER RECOVERY PROCEDURE */}
           {showRecoveryDoc && (
-            <div className="border border-[#1F2E52] bg-[#0C1427] p-6 text-xs text-[#CBD5E1] space-y-2.5">
-              <p className="font-mono text-[#38BDF8]">
+            <div className="border border-[#234582] bg-[#0B1F4B] p-6 text-xs text-[#CBD5E1] space-y-2.5">
+              <p className="font-mono text-[#DFBD69]">
                 Documented Owner Recovery Procedure (Zero-Bypass Policy)
               </p>
               <ol className="list-decimal pl-4 space-y-1.5 text-[#94A3B8] leading-relaxed">
                 <li>
-                  <strong className="text-[#FAF9F6]">
+                  <strong className="text-[#FAF9F5]">
                     Lost Authenticator Device:
                   </strong>{' '}
                   Use your email, master password, and one unused recovery code
@@ -792,22 +792,22 @@ export function StaffLoginPage() {
                   fresh TOTP enrollment.
                 </li>
                 <li>
-                  <strong className="text-[#FAF9F6]">
+                  <strong className="text-[#FAF9F5]">
                     Exhausted Recovery Codes or Forgotten Master Password:
                   </strong>{' '}
                   No web bypass or secondary administrator exists. The platform
                   owner with direct Cloud SQL &amp; server environment access
                   must clear the singleton row in{' '}
-                  <code className="font-mono text-[#FAF9F6]">
+                  <code className="font-mono text-[#FAF9F5]">
                     _internal_staff_auth_vault
                   </code>
                   , set a fresh{' '}
-                  <code className="font-mono text-[#FAF9F6]">
+                  <code className="font-mono text-[#FAF9F5]">
                     ADMIN_SETUP_TOKEN
                   </code>{' '}
                   secret in the hosting environment, and re-run initial
                   provisioning at{' '}
-                  <code className="font-mono text-[#FAF9F6]">/staff/login</code>.
+                  <code className="font-mono text-[#FAF9F5]">/staff/login</code>.
                 </li>
               </ol>
             </div>

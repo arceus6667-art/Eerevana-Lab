@@ -16,6 +16,7 @@ import {
 import { useAuth } from '../../context/AuthContext.tsx';
 import { useRouter } from '../../context/RouterContext.tsx';
 import { authFetch } from '../../lib/firebase.ts';
+import { isNonJsonApiResponse } from '../../lib/localProfileStore.ts';
 import {
   isOrganizationAssociatedCategory,
   RESEARCHER_CATEGORIES,
@@ -27,7 +28,7 @@ export function ResearcherRegistrationForm({
 }: {
   embeddedInPortal?: boolean;
 }) {
-  const { profile, refreshProfile } = useAuth();
+  const { profile, refreshProfile, updateLocalProfile } = useAuth();
   const { navigate } = useRouter();
 
   const [fullName, setFullName] = useState(profile?.fullName || '');
@@ -134,38 +135,56 @@ export function ResearcherRegistrationForm({
     setError(null);
     setSubmittedNotice(null);
 
+    const payload = {
+      fullName,
+      country,
+      professionalTitle,
+      researcherCategory,
+      highestQualification,
+      specialization,
+      researchExperience: researchExperience.trim() || null,
+      researchInterests: researchInterests.trim() || null,
+      bio: bio.trim() || null,
+      cvUrl: cvUrl || null,
+      portfolioUrl: portfolioUrl || null,
+      publicationsSummary: publicationsSummary || null,
+      orcidUrl: orcidUrl || null,
+      googleScholarUrl: googleScholarUrl || null,
+      researchGateUrl: researchGateUrl || null,
+      zenodoUrl: zenodoUrl || null,
+      academiaUrl: academiaUrl || null,
+      githubUrl: githubUrl || null,
+      linkedinUrl: linkedinUrl || null,
+      organizationName: requiresOrg ? organizationName : null,
+      organizationWebsite: requiresOrg ? organizationWebsite || null : null,
+      department: requiresOrg ? department || null : null,
+      professionalDesignation: requiresOrg ? professionalDesignation : null,
+      affiliationProofUrl: requiresOrg ? affiliationProofUrl || null : null,
+      publicResearcherConsent,
+    };
+
     try {
       const res = await authFetch('/api/researcher/register', {
         method: 'POST',
-        body: JSON.stringify({
-          fullName,
-          country,
-          professionalTitle,
-          researcherCategory,
-          highestQualification,
-          specialization,
-          researchExperience: researchExperience.trim() || null,
-          researchInterests: researchInterests.trim() || null,
-          bio: bio.trim() || null,
-          cvUrl: cvUrl || null,
-          portfolioUrl: portfolioUrl || null,
-          publicationsSummary: publicationsSummary || null,
-          orcidUrl: orcidUrl || null,
-          googleScholarUrl: googleScholarUrl || null,
-          researchGateUrl: researchGateUrl || null,
-          zenodoUrl: zenodoUrl || null,
-          academiaUrl: academiaUrl || null,
-          githubUrl: githubUrl || null,
-          linkedinUrl: linkedinUrl || null,
-          organizationName: requiresOrg ? organizationName : null,
-          organizationWebsite: requiresOrg ? organizationWebsite || null : null,
-          department: requiresOrg ? department || null : null,
-          professionalDesignation: requiresOrg ? professionalDesignation : null,
-          affiliationProofUrl: requiresOrg ? affiliationProofUrl || null : null,
-          publicResearcherConsent,
-        }),
+        body: JSON.stringify(payload),
       });
-      const data = await res.json();
+
+      if (isNonJsonApiResponse(res)) {
+        updateLocalProfile({
+          ...payload,
+          role: 'researcher',
+          researcherVerificationStatus: 'Pending Review',
+          affiliationVerificationStatus: requiresOrg
+            ? 'Pending Review'
+            : 'Not Required',
+        });
+        setSubmittedNotice(
+          'Researcher registration saved locally (Pending Review). Your profile is ready in this browser while the backend database is being connected.',
+        );
+        return;
+      }
+
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         throw new Error(
           data.error || 'Could not submit researcher registration.',
@@ -176,6 +195,20 @@ export function ResearcherRegistrationForm({
         `Registration submitted (${data.registrationStatus}). You can add or update optional details like biography, research experience, and links anytime later from your portal.`,
       );
     } catch (err) {
+      if (err instanceof SyntaxError || err instanceof TypeError) {
+        updateLocalProfile({
+          ...payload,
+          role: 'researcher',
+          researcherVerificationStatus: 'Pending Review',
+          affiliationVerificationStatus: requiresOrg
+            ? 'Pending Review'
+            : 'Not Required',
+        });
+        setSubmittedNotice(
+          'Researcher registration saved locally (Pending Review). Backend database connection is not yet configured on this host.',
+        );
+        return;
+      }
       setError(
         err instanceof Error
           ? err.message

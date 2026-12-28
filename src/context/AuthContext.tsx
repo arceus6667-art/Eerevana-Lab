@@ -18,6 +18,10 @@ import {
   signInWithGoogleRedirect,
   signUpWithEmail,
 } from '../lib/firebase.ts';
+import {
+  loadLocalProfilePatch,
+  saveLocalProfilePatch,
+} from '../lib/localProfileStore.ts';
 import type { UserProfile } from '../types/research.ts';
 
 interface AuthContextValue {
@@ -35,6 +39,7 @@ interface AuthContextValue {
   sendPasswordReset: (email: string) => Promise<boolean>;
   signOutUser: () => Promise<void>;
   refreshProfile: () => Promise<UserProfile | null>;
+  updateLocalProfile: (patch: Partial<UserProfile>) => void;
   clearAuthError: () => void;
 }
 
@@ -44,6 +49,7 @@ function buildFallbackProfile(
   fbUser: FirebaseUser,
   preferredName?: string,
 ): UserProfile {
+  const localPatch = loadLocalProfilePatch(fbUser.uid) ?? {};
   return {
     id: 0,
     uid: fbUser.uid,
@@ -91,6 +97,7 @@ function buildFallbackProfile(
     emailVerified: fbUser.emailVerified,
     accountStatus: 'Active',
     createdAt: fbUser.metadata.creationTime || new Date().toISOString(),
+    ...localPatch,
   };
 }
 
@@ -285,6 +292,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setAuthError(null);
   }, []);
 
+  const updateLocalProfile = useCallback(
+    (patch: Partial<UserProfile>) => {
+      const uid = auth.currentUser?.uid || profile?.uid || '';
+      if (uid) {
+        saveLocalProfilePatch(uid, patch);
+      }
+      setProfile((prev) => (prev ? { ...prev, ...patch } : prev));
+    },
+    [profile?.uid],
+  );
+
   const clearAuthError = useCallback(() => setAuthError(null), []);
 
   return (
@@ -300,6 +318,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         sendPasswordReset,
         signOutUser,
         refreshProfile: syncProfile,
+        updateLocalProfile,
         clearAuthError,
       }}
     >

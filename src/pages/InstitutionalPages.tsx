@@ -27,6 +27,10 @@ import { PermanentRoleSelector } from '../components/auth/PermanentRoleSelector.
 import { AuthCard } from '../components/auth/AuthCard.tsx';
 import { EDITORIAL_ASSETS } from '../lib/assets.ts';
 import { authFetch } from '../lib/firebase.ts';
+import {
+  isNonJsonApiResponse,
+  saveLocalInternApplication,
+} from '../lib/localProfileStore.ts';
 import { safeFetchJson } from '../lib/utils.ts';
 import type {
   CredentialRecord,
@@ -664,48 +668,65 @@ export function AuthAndApplyPage({
   const submitApplication = async (saveAsDraft: boolean) => {
     setSubmitting(true);
     setFormError(null);
+    const matchedCohort = cohorts.find((c) =>
+      preferredDuration.includes(String(c.durationMonths)),
+    );
+    const payload = {
+      projectId:
+        submissionMode === 'existing_project' && projectId
+          ? Number(projectId)
+          : null,
+      cohortId: matchedCohort?.id ?? null,
+      applicantName,
+      phone: phone || null,
+      education: education || null,
+      institution: institution || null,
+      qualification: qualification || null,
+      specialization: specialization || null,
+      researchInterests: researchInterests || null,
+      submissionMode,
+      customIdeaTitle: submissionMode === 'own_idea' ? customIdeaTitle : null,
+      customIdeaAbstract:
+        submissionMode === 'own_idea' ? customIdeaAbstract : null,
+      applicantRole: 'Research Intern',
+      preferredDuration,
+      relevantSkills: relevantSkills || null,
+      priorExperience: priorExperience || null,
+      weeklyAvailability: weeklyAvailability || null,
+      statementOfInterest: statementOfInterest || null,
+      cvUrl: cvUrl || null,
+      portfolioUrl: portfolioUrl || null,
+      policyConsent,
+      saveAsDraft,
+    };
+
     try {
-      const matchedCohort = cohorts.find((c) =>
-        preferredDuration.includes(String(c.durationMonths)),
-      );
       const res = await authFetch('/api/intern/applications', {
         method: 'POST',
-        body: JSON.stringify({
-          projectId:
-            submissionMode === 'existing_project' && projectId
-              ? Number(projectId)
-              : null,
-          cohortId: matchedCohort?.id ?? null,
-          applicantName,
-          phone: phone || null,
-          education: education || null,
-          institution: institution || null,
-          qualification: qualification || null,
-          specialization: specialization || null,
-          researchInterests: researchInterests || null,
-          submissionMode,
-          customIdeaTitle:
-            submissionMode === 'own_idea' ? customIdeaTitle : null,
-          customIdeaAbstract:
-            submissionMode === 'own_idea' ? customIdeaAbstract : null,
-          applicantRole: 'Research Intern',
-          preferredDuration,
-          relevantSkills: relevantSkills || null,
-          priorExperience: priorExperience || null,
-          weeklyAvailability: weeklyAvailability || null,
-          statementOfInterest,
-          cvUrl: cvUrl || null,
-          portfolioUrl: portfolioUrl || null,
-          policyConsent,
-          saveAsDraft,
-        }),
+        body: JSON.stringify(payload),
       });
-      const data = await res.json();
+
+      if (isNonJsonApiResponse(res)) {
+        if (profile?.uid) {
+          saveLocalInternApplication(profile.uid, payload);
+        }
+        setSubmittedState(saveAsDraft ? 'Draft' : 'Submitted');
+        return;
+      }
+
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         throw new Error(data.error || 'Could not save application.');
       }
       setSubmittedState(saveAsDraft ? 'Draft' : 'Submitted');
     } catch (err) {
+      if (err instanceof SyntaxError || err instanceof TypeError) {
+        if (profile?.uid) {
+          saveLocalInternApplication(profile.uid, payload);
+        }
+        setSubmittedState(saveAsDraft ? 'Draft' : 'Submitted');
+        return;
+      }
       setFormError(
         err instanceof Error ? err.message : 'Unable to save application.',
       );

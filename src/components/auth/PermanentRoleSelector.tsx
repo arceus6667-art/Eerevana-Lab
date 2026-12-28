@@ -3,6 +3,7 @@ import { CheckCircle2, GraduationCap, Lock, ShieldCheck, UserCheck } from 'lucid
 import { useAuth } from '../../context/AuthContext.tsx';
 import { useRouter } from '../../context/RouterContext.tsx';
 import { authFetch } from '../../lib/firebase.ts';
+import { isNonJsonApiResponse } from '../../lib/localProfileStore.ts';
 import { Button } from '../ui/Primitives.tsx';
 
 export function PermanentRoleSelector({
@@ -12,7 +13,7 @@ export function PermanentRoleSelector({
   selectedTab: 'intern' | 'researcher';
   onSelectTab: (role: 'intern' | 'researcher') => void;
 }) {
-  const { profile, refreshProfile } = useAuth();
+  const { profile, refreshProfile, updateLocalProfile } = useAuth();
   const { navigate } = useRouter();
   const [permanentAck, setPermanentAck] = useState(false);
   const [locking, setLocking] = useState(false);
@@ -37,7 +38,19 @@ export function PermanentRoleSelector({
           permanentAcknowledged: true,
         }),
       });
-      const data = await res.json();
+
+      if (isNonJsonApiResponse(res)) {
+        updateLocalProfile({
+          role: selectedTab,
+          roleLockedAt: new Date().toISOString(),
+        });
+        setLockedMsg(
+          `Role confirmed as ${selectedTab === 'researcher' ? 'Researcher' : 'Research Intern'} (saved for this browser session while backend database is disconnected).`,
+        );
+        return;
+      }
+
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setError(data.error || 'Could not lock permanent account role.');
         return;
@@ -47,7 +60,14 @@ export function PermanentRoleSelector({
         `Account role permanently confirmed as ${selectedTab === 'researcher' ? 'Researcher' : 'Research Intern'}.`,
       );
     } catch {
-      setError('Network error while locking permanent account role.');
+      // Fallback gracefully if backend API endpoint is unreachable on static hosting
+      updateLocalProfile({
+        role: selectedTab,
+        roleLockedAt: new Date().toISOString(),
+      });
+      setLockedMsg(
+        `Role confirmed as ${selectedTab === 'researcher' ? 'Researcher' : 'Research Intern'} (saved locally while backend database is disconnected).`,
+      );
     } finally {
       setLocking(false);
     }

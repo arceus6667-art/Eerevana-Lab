@@ -193,6 +193,14 @@ export function AdminPortalPage() {
         livePaymentsEnabled: false,
       });
       setSessions(staffSession ? [staffSession] : []);
+      setGovernanceQueue({
+        researcherVerifications: [],
+        projectApprovals: [],
+        enrollmentRequests: [],
+        sessionProposals: [],
+        credentialRecommendations: [],
+        openCreditDisputes: [],
+      });
       setLoading(false);
       return;
     }
@@ -391,8 +399,9 @@ export function AdminPortalPage() {
       navItems={navItems}
       headerAction={
         <Button size="sm" variant="outline" onClick={openReauthPrompt}>
-          <Lock className="h-3.5 w-3.5 mr-1.5" />
-          Fresh MFA Re-Auth
+          <Lock className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">Fresh MFA Re-Auth</span>
+          <span className="sm:hidden">MFA</span>
         </Button>
       }
     >

@@ -66,6 +66,7 @@ export function GovernanceApprovalsTab({
 }) {
   const { staffFetch } = useStaffAuth();
   const [notesMap, setNotesMap] = useState<Record<string, string>>({});
+  const [capacityMap, setCapacityMap] = useState<Record<number, number>>({});
 
   if (!queue) {
     return (
@@ -102,16 +103,23 @@ export function GovernanceApprovalsTab({
   const handleProjectApproval = async (
     projectId: number,
     approvalStatus: 'Approved' | 'Changes Requested',
+    defaultCapacity?: number,
   ) => {
+    const approvedCapacity = capacityMap[projectId] ?? defaultCapacity;
     const res = await staffFetch(`/api/admin/project-approvals/${projectId}`, {
       method: 'PATCH',
       body: JSON.stringify({
         approvalStatus,
         adminApprovalNote: notesMap[`pa-${projectId}`] || null,
+        ...(approvedCapacity ? { capacity: approvedCapacity } : {}),
       }),
     });
     if (res.ok) {
-      onNotify(`Project marked as ${approvalStatus}.`);
+      onNotify(
+        approvalStatus === 'Approved' && approvedCapacity
+          ? `Project approved with capacity set to ${approvedCapacity} intern seats.`
+          : `Project marked as ${approvalStatus}.`,
+      );
       await onRefresh();
     }
   };
@@ -319,44 +327,83 @@ export function GovernanceApprovalsTab({
           </p>
         ) : (
           <div className="space-y-4">
-            {queue.projectApprovals.map((p) => (
-              <article
-                key={p.id}
-                className="border border-[#E5DFD0] bg-white p-5 space-y-3 text-xs"
-              >
-                <p className="font-mono text-[#9A7426]">
-                  {p.domain} · {p.approvalStatus} · Visibility: {p.visibility} ·{' '}
-                  {p.researcherDisplay}
-                </p>
-                <h3 className="font-editorial text-lg font-medium text-[#061129]">
-                  {p.title}
-                </h3>
-                <p className="text-[#475569]">{p.abstract}</p>
-                <div className="flex flex-wrap items-center gap-2 border-t border-[#ECE7DA] pt-3">
-                  <Input
-                    className="max-w-md text-xs"
-                    placeholder="Editorial / governance note"
-                    value={notesMap[`pa-${p.id}`] ?? ''}
-                    onChange={(e) => setNote(`pa-${p.id}`, e.target.value)}
-                  />
-                  <Button
-                    size="sm"
-                    onClick={() => void handleProjectApproval(p.id, 'Approved')}
-                  >
-                    Approve Project
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() =>
-                      void handleProjectApproval(p.id, 'Changes Requested')
-                    }
-                  >
-                    Request Revisions
-                  </Button>
-                </div>
-              </article>
-            ))}
+            {queue.projectApprovals.map((p) => {
+              const effectiveCapacity = capacityMap[p.id] ?? p.capacity;
+              return (
+                <article
+                  key={p.id}
+                  className="rounded-2xl border border-[#E5DFD0] bg-white p-5 shadow-xs space-y-3 text-xs dark:border-[#1B3A75] dark:bg-[#0B1F4B]"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="font-mono text-[#9A7426] dark:text-[#DFBD69]">
+                      {p.domain} · {p.approvalStatus} · Visibility: {p.visibility} ·{' '}
+                      {p.researcherDisplay}
+                    </p>
+                    <span className="rounded-full border border-[#E5DFD0] bg-[#FAF9F5] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#0B1F4B] dark:border-[#1B3A75] dark:bg-[#061129] dark:text-[#DFBD69]">
+                      Capacity: {p.filledSeats}/{effectiveCapacity} seats
+                    </span>
+                  </div>
+                  <h3 className="font-editorial text-lg font-semibold text-[#061129] dark:text-[#FAF9F5]">
+                    {p.title}
+                  </h3>
+                  <p className="text-[#475569] leading-relaxed dark:text-[#CBD5E1]">
+                    {p.abstract}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2.5 border-t border-[#ECE7DA] pt-3 dark:border-[#1B3A75]">
+                    <div className="flex items-center gap-1.5">
+                      <label
+                        htmlFor={`pa-cap-${p.id}`}
+                        className="font-mono text-[11px] text-[#475569] whitespace-nowrap dark:text-[#94A3B8]"
+                      >
+                        Seats:
+                      </label>
+                      <Input
+                        id={`pa-cap-${p.id}`}
+                        type="number"
+                        min={1}
+                        max={200}
+                        className="w-20 text-xs"
+                        value={effectiveCapacity}
+                        onChange={(e) =>
+                          setCapacityMap((prev) => ({
+                            ...prev,
+                            [p.id]: Math.max(1, Math.min(200, Number(e.target.value) || 1)),
+                          }))
+                        }
+                      />
+                    </div>
+                    <Input
+                      className="flex-1 min-w-[200px] text-xs"
+                      placeholder="Editorial / governance note"
+                      value={notesMap[`pa-${p.id}`] ?? ''}
+                      onChange={(e) => setNote(`pa-${p.id}`, e.target.value)}
+                    />
+                    <Button
+                      size="sm"
+                      onClick={() =>
+                        void handleProjectApproval(p.id, 'Approved', p.capacity)
+                      }
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      Approve Project
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() =>
+                        void handleProjectApproval(
+                          p.id,
+                          'Changes Requested',
+                          p.capacity,
+                        )
+                      }
+                    >
+                      Request Revisions
+                    </Button>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         )}
       </section>

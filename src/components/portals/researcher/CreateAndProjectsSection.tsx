@@ -375,12 +375,12 @@ export function CreateResearchView({
               </Select>
             </div>
             <div>
-              <Label htmlFor="cr-cap">Internship Capacity (Seats) *</Label>
+              <Label htmlFor="cr-cap">Internship Capacity (Seats, 1–200) *</Label>
               <Input
                 id="cr-cap"
                 type="number"
                 min={1}
-                max={50}
+                max={200}
                 required
                 value={capacity}
                 onChange={(e) => setCapacity(Number(e.target.value))}
@@ -792,17 +792,18 @@ export function MyProjectsAndOpportunitiesView({
                   </div>
                   <div>
                     <Label htmlFor={`opp-cap-${p.id}`}>
-                      Seat Capacity ({p.filledSeats}/{p.capacity} filled)
+                      Seat Capacity ({p.filledSeats}/{p.capacity} filled ·{' '}
+                      {Math.max(0, p.capacity - p.filledSeats)} open)
                     </Label>
                     <Input
                       id={`opp-cap-${p.id}`}
                       type="number"
                       min={1}
-                      max={50}
+                      max={200}
                       defaultValue={p.capacity}
                       onBlur={(e) => {
                         const nextCap = Number(e.target.value);
-                        if (nextCap >= 1 && nextCap !== p.capacity) {
+                        if (nextCap >= 1 && nextCap <= 200 && nextCap !== p.capacity) {
                           void handlePatchProject(
                             p.id,
                             { capacity: nextCap },
@@ -811,6 +812,17 @@ export function MyProjectsAndOpportunitiesView({
                         }
                       }}
                     />
+                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#ECE7DA] dark:bg-[#1B3A75]">
+                      <div
+                        className="h-full rounded-full bg-[#0B1F4B] transition-all dark:bg-[#DFBD69]"
+                        style={{
+                          width: `${Math.min(
+                            100,
+                            Math.round((p.filledSeats / Math.max(1, p.capacity)) * 100),
+                          )}%`,
+                        }}
+                      />
+                    </div>
                   </div>
                   <div>
                     <Label htmlFor={`opp-dur-${p.id}`}>Eligible Duration</Label>

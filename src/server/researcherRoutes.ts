@@ -2655,6 +2655,17 @@ export function registerResearcherRoutes(app: Express) {
         const adminApprovalNote = req.body?.adminApprovalNote
           ? String(req.body.adminApprovalNote).trim()
           : null;
+        const requestedCapacity =
+          req.body?.capacity !== undefined && req.body?.capacity !== null
+            ? Number(req.body.capacity)
+            : null;
+        const validCapacity =
+          requestedCapacity !== null &&
+          Number.isInteger(requestedCapacity) &&
+          requestedCapacity >= 1 &&
+          requestedCapacity <= 200
+            ? requestedCapacity
+            : null;
 
         const [updated] = await db
           .update(researchProjects)
@@ -2664,6 +2675,7 @@ export function registerResearcherRoutes(app: Express) {
             applicationStatus:
               approvalStatus === 'Approved' ? 'Open' : 'Draft Only',
             adminApprovalNote,
+            ...(validCapacity !== null ? { capacity: validCapacity } : {}),
             updatedAt: new Date(),
           })
           .where(eq(researchProjects.id, id))

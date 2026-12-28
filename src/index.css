@@ -247,3 +247,41 @@ html.dark .pattern-grid-ivory {
   outline: 2px solid #c9a24b;
   outline-offset: 2px;
 }
+
+/* Executive Portal Workspace Polish (Intern, Researcher & Admin Portals) */
+.portal-workspace article.border,
+.portal-workspace form.border,
+.portal-workspace div.border.bg-white,
+.portal-workspace section.border.bg-white {
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(11, 31, 75, 0.045), 0 1px 2px rgba(11, 31, 75, 0.03);
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.portal-workspace article.border:hover {
+  box-shadow: 0 6px 18px -6px rgba(11, 31, 75, 0.1), 0 2px 6px -2px rgba(11, 31, 75, 0.05);
+}
+
+html.dark .portal-workspace article.border,
+html.dark .portal-workspace form.border,
+html.dark .portal-workspace div.border.bg-white,
+html.dark .portal-workspace section.border.bg-white {
+  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.35);
+}
+
+/* Prevent mobile horizontal overflow inside dense portal cards and tables */
+.portal-workspace a,
+.portal-workspace p,
+.portal-workspace td,
+.portal-workspace th {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 767px) {
+  .portal-workspace table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}

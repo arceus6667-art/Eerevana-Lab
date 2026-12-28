@@ -36,7 +36,12 @@ export function clearPendingPortalRole(): void {
 
 export function isNonJsonApiResponse(res: Response): boolean {
   const ct = res.headers.get('content-type') || '';
-  return res.status === 404 || !ct.includes('application/json');
+  const dbHeader = res.headers.get('x-eerevna-db');
+  return (
+    res.status === 404 ||
+    dbHeader === 'unconfigured' ||
+    !ct.includes('application/json')
+  );
 }
 
 export function loadLocalProfilePatch(uid: string): Partial<UserProfile> | null {

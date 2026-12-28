@@ -70,6 +70,22 @@ app.use(
   }),
 );
 
+// Guard DB-backed /api/* routes cleanly if DATABASE_URL has not been attached yet
+app.use(async (req, res, next) => {
+  if (req.path.startsWith('/api/') && req.path !== '/api/health') {
+    const { isDatabaseConfigured } = await import('./src/db/index.ts');
+    if (!isDatabaseConfigured()) {
+      res.setHeader('x-eerevna-db', 'unconfigured');
+      res.status(503).json({
+        error: 'Database not yet connected. Add DATABASE_URL to activate persistent storage.',
+        database: 'not_configured',
+      });
+      return;
+    }
+  }
+  next();
+});
+
 function serializeUser(row: typeof users.$inferSelect) {
   return {
     id: row.id,
@@ -1814,8 +1830,36 @@ app.get('/sitemap.xml', (req, res) => {
     );
 });
 
-// Keep unused sql import check clean if needed
-void sql;
+// Health & live PostgreSQL connectivity probe
+app.get('/api/health', async (_req, res) => {
+  const { isDatabaseConfigured } = await import('./src/db/index.ts');
+  const dbConfigured = isDatabaseConfigured();
+  if (!dbConfigured) {
+    res.json({
+      ok: true,
+      api: 'live',
+      database: 'not_configured',
+      message:
+        'Backend API is live on Vercel. Connect DATABASE_URL (Neon/Postgres) to activate persistent storage.',
+    });
+    return;
+  }
+  try {
+    await db.execute(sql`SELECT 1`);
+    res.json({
+      ok: true,
+      api: 'live',
+      database: 'connected',
+    });
+  } catch (err) {
+    res.status(503).json({
+      ok: false,
+      api: 'live',
+      database: 'error',
+      error: err instanceof Error ? err.message : 'Database connection failed',
+    });
+  }
+});
 
 // ---------- VITE / STATIC FRONTEND MOUNT ----------
 
@@ -1837,13 +1881,18 @@ async function startServer() {
     });
   }
 
-  const PORT = 3000;
+  const PORT = Number(process.env['PORT'] || 3000);
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Eerevna Labs server running on http://0.0.0.0:${PORT}`);
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start Eerevna Labs server:', err);
-  process.exit(1);
-});
+if (!process.env['VERCEL']) {
+  startServer().catch((err) => {
+    console.error('Failed to start Eerevna Labs server:', err);
+    process.exit(1);
+  });
+}
+
+export { app };
+export default app;

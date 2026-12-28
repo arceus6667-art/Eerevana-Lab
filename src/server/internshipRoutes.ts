@@ -258,7 +258,7 @@ export function registerInternshipAndPortalRoutes(app: Express) {
     relevantSkills: z.string().trim().max(800).nullable().optional(),
     priorExperience: z.string().trim().max(2000).nullable().optional(),
     weeklyAvailability: z.string().trim().max(160).nullable().optional(),
-    statementOfInterest: z.string().trim().max(4000),
+    statementOfInterest: z.string().trim().max(4000).nullable().optional(),
     cvUrl: safeOptionalUrl,
     portfolioUrl: safeOptionalUrl,
     policyConsent: z.boolean(),
@@ -284,20 +284,12 @@ export function registerInternshipAndPortalRoutes(app: Express) {
       }
       const d = parsed.data;
       const isDraft = Boolean(d.saveAsDraft);
-      if (!isDraft) {
-        if (!d.policyConsent) {
-          res.status(400).json({
-            error:
-              'You must consent to the Eerevna Labs research programme policies before submitting.',
-          });
-          return;
-        }
-        if (d.statementOfInterest.length < 20) {
-          res.status(400).json({
-            error: 'Motivation / statement of interest must be at least 20 characters.',
-          });
-          return;
-        }
+      if (!isDraft && !d.policyConsent) {
+        res.status(400).json({
+          error:
+            'You must consent to the Eerevna Labs research programme policies before submitting.',
+        });
+        return;
       }
 
       const targetProjectId =

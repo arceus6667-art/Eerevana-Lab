@@ -12,8 +12,11 @@ import {
   consumeGoogleRedirectResult,
   FIREBASE_PROJECT_ID,
   logOut,
+  resetPasswordByEmail,
+  signInWithEmail,
   signInWithGoogle,
   signInWithGoogleRedirect,
+  signUpWithEmail,
 } from '../lib/firebase.ts';
 import type { UserProfile } from '../types/research.ts';
 
@@ -23,6 +26,13 @@ interface AuthContextValue {
   loading: boolean;
   authError: string | null;
   signIn: () => Promise<UserProfile | null>;
+  signInEmail: (email: string, password: string) => Promise<UserProfile | null>;
+  signUpEmail: (
+    fullName: string,
+    email: string,
+    password: string,
+  ) => Promise<UserProfile | null>;
+  sendPasswordReset: (email: string) => Promise<boolean>;
   signOutUser: () => Promise<void>;
   refreshProfile: () => Promise<UserProfile | null>;
   clearAuthError: () => void;
@@ -30,12 +40,19 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-function buildFallbackProfile(fbUser: FirebaseUser): UserProfile {
+function buildFallbackProfile(
+  fbUser: FirebaseUser,
+  preferredName?: string,
+): UserProfile {
   return {
     id: 0,
     uid: fbUser.uid,
     email: fbUser.email || '',
-    fullName: fbUser.displayName || fbUser.email?.split('@')[0] || 'Researcher',
+    fullName:
+      preferredName?.trim() ||
+      fbUser.displayName ||
+      fbUser.email?.split('@')[0] ||
+      'Researcher',
     role: 'intern',
     isVerifiedResearcher: false,
     publicInternConsent: false,
@@ -85,24 +102,36 @@ function formatFirebaseAuthError(err: unknown): string {
   const host =
     typeof window !== 'undefined' ? window.location.hostname : 'this domain';
 
-  if (code === 'auth/unauthorized-domain') {
-    return `Domain "${host}" is not yet authorized in Firebase Auth. Add "${host}" under Firebase Console → Project "${FIREBASE_PROJECT_ID}" → Authentication → Settings → Authorized domains, then refresh and try again.`;
+  switch (code) {
+    case 'auth/unauthorized-domain':
+      return `Domain "${host}" is not yet authorized in Firebase Auth. Add "${host}" under Firebase Console → Project "${FIREBASE_PROJECT_ID}" → Authentication → Settings → Authorized domains, then refresh and try again.`;
+    case 'auth/popup-closed-by-user':
+      return 'Google sign-in popup was closed before completing login. Please try again.';
+    case 'auth/cancelled-popup-request':
+      return 'Sign-in request was cancelled. Please click Continue with Google once.';
+    case 'auth/popup-blocked':
+      return 'Your browser blocked the Google sign-in popup. Redirecting to Google sign-in...';
+    case 'auth/email-already-in-use':
+      return 'An account with this email already exists. Please switch to Sign In instead.';
+    case 'auth/invalid-email':
+      return 'Please enter a valid email address.';
+    case 'auth/weak-password':
+      return 'Password should be at least 6 characters long.';
+    case 'auth/user-not-found':
+    case 'auth/wrong-password':
+    case 'auth/invalid-credential':
+      return 'Incorrect email or password. Please check your details and try again.';
+    case 'auth/too-many-requests':
+      return 'Too many failed attempts. Please wait a moment and try again.';
+    case 'auth/operation-not-allowed':
+      return `Email/Password sign-in is not yet enabled in Firebase Console → Project "${FIREBASE_PROJECT_ID}" → Authentication → Sign-in method → Email/Password.`;
+    case 'auth/network-request-failed':
+      return 'Network error while contacting authentication servers. Please check your connection and retry.';
+    default:
+      return err instanceof Error
+        ? err.message
+        : 'Sign-in was interrupted or blocked by the browser.';
   }
-  if (code === 'auth/popup-closed-by-user') {
-    return 'Google sign-in popup was closed before completing login. Please try again.';
-  }
-  if (code === 'auth/cancelled-popup-request') {
-    return 'Sign-in request was cancelled. Please click Continue with Google once.';
-  }
-  if (code === 'auth/popup-blocked') {
-    return 'Your browser blocked the Google sign-in popup. Redirecting to Google sign-in...';
-  }
-  if (code === 'auth/network-request-failed') {
-    return 'Network error while contacting Google Sign-In. Please check your connection and retry.';
-  }
-  return err instanceof Error
-    ? err.message
-    : 'Sign-in was interrupted or blocked by the browser.';
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -112,17 +141,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [authError, setAuthError] = useState<string | null>(null);
 
   const syncProfile = useCallback(
-    async (fbUserOverride?: FirebaseUser | null): Promise<UserProfile | null> => {
+    async (
+      fbUserOverride?: FirebaseUser | null,
+      preferredName?: string,
+    ): Promise<UserProfile | null> => {
       const activeUser = fbUserOverride ?? auth.currentUser;
       try {
         const response = await authFetch('/api/auth/me');
         const contentType = response.headers.get('content-type') || '';
 
-        // If backend API is not deployed (e.g. static Vercel preview returning 404/HTML),
-        // keep the verified Firebase Google identity active instead of failing login.
-        if (response.status === 404 || !contentType.includes('application/json')) {
+        if (
+          response.status === 404 ||
+          !contentType.includes('application/json')
+        ) {
           if (activeUser) {
-            const fallback = buildFallbackProfile(activeUser);
+            const fallback = buildFallbackProfile(activeUser, preferredName);
             setProfile(fallback);
             setAuthError(null);
             return fallback;
@@ -143,7 +176,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return data.user as UserProfile;
       } catch (err) {
         if (activeUser && err instanceof TypeError) {
-          const fallback = buildFallbackProfile(activeUser);
+          const fallback = buildFallbackProfile(activeUser, preferredName);
           setProfile(fallback);
           setAuthError(null);
           return fallback;
@@ -202,6 +235,49 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [syncProfile]);
 
+  const signInEmail = useCallback(
+    async (email: string, password: string): Promise<UserProfile | null> => {
+      setAuthError(null);
+      try {
+        const cred = await signInWithEmail(email, password);
+        return await syncProfile(cred.user);
+      } catch (err) {
+        setAuthError(formatFirebaseAuthError(err));
+        return null;
+      }
+    },
+    [syncProfile],
+  );
+
+  const signUpEmail = useCallback(
+    async (
+      fullName: string,
+      email: string,
+      password: string,
+    ): Promise<UserProfile | null> => {
+      setAuthError(null);
+      try {
+        const cred = await signUpWithEmail(fullName, email, password);
+        return await syncProfile(cred.user, fullName);
+      } catch (err) {
+        setAuthError(formatFirebaseAuthError(err));
+        return null;
+      }
+    },
+    [syncProfile],
+  );
+
+  const sendPasswordReset = useCallback(async (email: string) => {
+    setAuthError(null);
+    try {
+      await resetPasswordByEmail(email);
+      return true;
+    } catch (err) {
+      setAuthError(formatFirebaseAuthError(err));
+      return false;
+    }
+  }, []);
+
   const signOutUser = useCallback(async () => {
     await logOut();
     setProfile(null);
@@ -219,6 +295,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         loading,
         authError,
         signIn,
+        signInEmail,
+        signUpEmail,
+        sendPasswordReset,
         signOutUser,
         refreshProfile: syncProfile,
         clearAuthError,

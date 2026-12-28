@@ -5,6 +5,10 @@ import {
   signInWithPopup,
   signInWithRedirect,
   getRedirectResult,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
+  updateProfile,
   signOut,
 } from 'firebase/auth';
 import firebaseConfig from '../../firebase-applet-config.json';
@@ -21,6 +25,29 @@ export const signInWithGoogle = () => signInWithPopup(auth, googleAuthProvider);
 export const signInWithGoogleRedirect = () =>
   signInWithRedirect(auth, googleAuthProvider);
 export const consumeGoogleRedirectResult = () => getRedirectResult(auth);
+
+export const signInWithEmail = (email: string, password: string) =>
+  signInWithEmailAndPassword(auth, email.trim(), password);
+
+export const signUpWithEmail = async (
+  fullName: string,
+  email: string,
+  password: string,
+) => {
+  const cred = await createUserWithEmailAndPassword(
+    auth,
+    email.trim(),
+    password,
+  );
+  if (fullName.trim()) {
+    await updateProfile(cred.user, { displayName: fullName.trim() });
+  }
+  return cred;
+};
+
+export const resetPasswordByEmail = (email: string) =>
+  sendPasswordResetEmail(auth, email.trim());
+
 export const logOut = () => signOut(auth);
 
 export async function authFetch(

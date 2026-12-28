@@ -89,6 +89,7 @@ export function ResearcherRegistrationForm({
   );
 
   const [submitting, setSubmitting] = useState(false);
+  const [showOptional, setShowOptional] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submittedNotice, setSubmittedNotice] = useState<string | null>(null);
 
@@ -143,9 +144,9 @@ export function ResearcherRegistrationForm({
           researcherCategory,
           highestQualification,
           specialization,
-          researchExperience,
-          researchInterests,
-          bio,
+          researchExperience: researchExperience.trim() || null,
+          researchInterests: researchInterests.trim() || null,
+          bio: bio.trim() || null,
           cvUrl: cvUrl || null,
           portfolioUrl: portfolioUrl || null,
           publicationsSummary: publicationsSummary || null,
@@ -172,7 +173,7 @@ export function ResearcherRegistrationForm({
       }
       await refreshProfile();
       setSubmittedNotice(
-        `Registration submitted (${data.registrationStatus}). Administrator review verifies identity${requiresOrg ? ' and institutional affiliation' : ''} before granting verified researcher privileges.`,
+        `Registration submitted (${data.registrationStatus}). You can add or update optional details like biography, research experience, and links anytime later from your portal.`,
       );
     } catch (err) {
       setError(
@@ -186,13 +187,7 @@ export function ResearcherRegistrationForm({
   };
 
   if (!profile) {
-    return (
-      <p className="mt-4 text-sm leading-relaxed text-[#475569]">
-        Sign in with Google on the left to submit your Researcher Registration,
-        link your academic identifiers, and track administrator identity
-        verification.
-      </p>
-    );
+    return null;
   }
 
   return (
@@ -201,7 +196,7 @@ export function ResearcherRegistrationForm({
       {profile.researcherVerificationStatus &&
         profile.researcherVerificationStatus !== 'Not Applied' && (
           <div
-            className={`border p-4 text-xs space-y-1.5 ${
+            className={`rounded-xl border p-4 text-xs space-y-1.5 ${
               profile.researcherVerificationStatus === 'Verified'
                 ? 'border-[#BBF7D0] bg-[#F0FDF4] text-[#166534]'
                 : profile.researcherVerificationStatus === 'Changes Requested'
@@ -242,15 +237,21 @@ export function ResearcherRegistrationForm({
       {submittedNotice && (
         <div
           role="status"
-          className="flex items-start gap-2.5 border border-[#BBF7D0] bg-[#F0FDF4] p-4 text-xs text-[#166534]"
+          className="flex items-start gap-2.5 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] p-4 text-xs text-[#166534]"
         >
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
           <p>{submittedNotice}</p>
         </div>
       )}
 
-      <form onSubmit={(e) => void handleSubmit(e)} className="space-y-6">
-        {/* Core Identity & Account Category */}
+      <form onSubmit={(e) => void handleSubmit(e)} className="space-y-5">
+        <p className="text-xs leading-relaxed text-[#475569]">
+          Only core details are required to register. Research experience,
+          interests, biography, and academic links are optional and can be added
+          anytime after sign in.
+        </p>
+
+        {/* Core Required Identity */}
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <Label htmlFor="rr-name">Full Name *</Label>
@@ -285,13 +286,13 @@ export function ResearcherRegistrationForm({
               minLength={2}
               value={professionalTitle}
               onChange={(e) => setProfessionalTitle(e.target.value)}
-              placeholder="e.g. Principal Investigator, Independent Scholar, Assistant Professor"
+              placeholder="e.g. Independent Scholar, Assistant Professor"
             />
           </div>
         </div>
 
         {/* Account Category Selector */}
-        <div className="border border-[#E5DFD0] bg-[#FAF9F5] p-5 space-y-4">
+        <div className="rounded-xl border border-[#E5DFD0] bg-[#FAF9F5] p-4 space-y-4">
           <div>
             <Label htmlFor="rr-category">Researcher Account Category *</Label>
             <Select
@@ -313,17 +314,15 @@ export function ResearcherRegistrationForm({
             <div className="flex items-start gap-2.5 border-t border-[#E5DFD0] pt-3 text-xs text-[#334155]">
               <UserCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1D4F91]" />
               <p className="leading-relaxed">
-                <strong>Independent Track Selected:</strong>{' '}
-                {researcherCategory} accounts are <em>not</em> required to
-                provide company, university, or employer details. Only identity
-                and scholarly credential review is performed.
+                <strong>Independent Track:</strong> No company, university, or
+                employer details required.
               </p>
             </div>
           ) : (
             <div className="space-y-4 border-t border-[#E5DFD0] pt-4">
               <div className="flex items-center gap-2 font-mono text-xs text-[#9A7426]">
                 <Building2 className="h-3.5 w-3.5" />
-                Institutional / Organizational Affiliation Verification
+                Institutional Affiliation
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
@@ -338,7 +337,18 @@ export function ResearcherRegistrationForm({
                   />
                 </div>
                 <div>
-                  <Label htmlFor="rr-org-web">Official Website (URL)</Label>
+                  <Label htmlFor="rr-desig">Professional Designation *</Label>
+                  <Input
+                    id="rr-desig"
+                    required={requiresOrg}
+                    minLength={2}
+                    value={professionalDesignation}
+                    onChange={(e) => setProfessionalDesignation(e.target.value)}
+                    placeholder="e.g. Associate Professor, Lead Scientist"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="rr-org-web">Official Website (Optional)</Label>
                   <Input
                     id="rr-org-web"
                     type="url"
@@ -348,29 +358,17 @@ export function ResearcherRegistrationForm({
                   />
                 </div>
                 <div>
-                  <Label htmlFor="rr-dept">Department / Division</Label>
+                  <Label htmlFor="rr-dept">Department (Optional)</Label>
                   <Input
                     id="rr-dept"
                     value={department}
                     onChange={(e) => setDepartment(e.target.value)}
-                    placeholder="e.g. School of Computer Science & Forensics"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="rr-desig">Professional Designation *</Label>
-                  <Input
-                    id="rr-desig"
-                    required={requiresOrg}
-                    minLength={2}
-                    value={professionalDesignation}
-                    onChange={(e) => setProfessionalDesignation(e.target.value)}
-                    placeholder="e.g. Associate Professor, Lead Scientist, Research Director"
+                    placeholder="e.g. Computer Science"
                   />
                 </div>
                 <div className="sm:col-span-2">
                   <Label htmlFor="rr-aff-proof">
-                    Affiliation Verification Link (Faculty Directory, Official
-                    Lab Page, or Institutional Letter URL)
+                    Affiliation Proof URL (Optional)
                   </Label>
                   <Input
                     id="rr-aff-proof"
@@ -385,7 +383,7 @@ export function ResearcherRegistrationForm({
           )}
         </div>
 
-        {/* Academic Background */}
+        {/* Core Required Academic Background */}
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <Label htmlFor="rr-qual">Highest Qualification *</Label>
@@ -395,7 +393,7 @@ export function ResearcherRegistrationForm({
               minLength={2}
               value={highestQualification}
               onChange={(e) => setHighestQualification(e.target.value)}
-              placeholder="e.g. Ph.D., M.Tech, M.Sc., Independent Scholar"
+              placeholder="e.g. Ph.D., M.Tech, M.Sc."
             />
           </div>
           <div>
@@ -406,181 +404,183 @@ export function ResearcherRegistrationForm({
               minLength={2}
               value={specialization}
               onChange={(e) => setSpecialization(e.target.value)}
-              placeholder="e.g. Applied AI, Digital Forensics, Quantitative Finance"
+              placeholder="e.g. Applied AI, Digital Forensics"
             />
           </div>
         </div>
 
-        <div>
-          <Label htmlFor="rr-exp">Research Experience *</Label>
-          <Textarea
-            id="rr-exp"
-            required
-            minLength={2}
-            rows={2}
-            value={researchExperience}
-            onChange={(e) => setResearchExperience(e.target.value)}
-            placeholder="Summarize years of active inquiry, supervised projects, peer reviews, or editorial roles..."
-          />
-        </div>
-
-        <div>
-          <Label htmlFor="rr-interests">Research Interests *</Label>
-          <Input
-            id="rr-interests"
-            required
-            minLength={3}
-            value={researchInterests}
-            onChange={(e) => setResearchInterests(e.target.value)}
-            placeholder="Comma-separated domains, research themes, and methodologies"
-          />
-        </div>
-
-        <div>
-          <Label htmlFor="rr-bio">Professional Biography *</Label>
-          <Textarea
-            id="rr-bio"
-            required
-            minLength={20}
-            rows={4}
-            value={bio}
-            onChange={(e) => setBio(e.target.value)}
-            placeholder="Concise academic and research biography (at least 20 characters)..."
-          />
-        </div>
-
-        {/* Portfolio, CV & Publications */}
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <Label htmlFor="rr-cv">Curriculum Vitae (CV) URL</Label>
-            <Input
-              id="rr-cv"
-              type="url"
-              value={cvUrl}
-              onChange={(e) => setCvUrl(e.target.value)}
-              placeholder="https://..."
-            />
-          </div>
-          <div>
-            <Label htmlFor="rr-portfolio">Research Portfolio Website URL</Label>
-            <Input
-              id="rr-portfolio"
-              type="url"
-              value={portfolioUrl}
-              onChange={(e) => setPortfolioUrl(e.target.value)}
-              placeholder="https://..."
-            />
-          </div>
-        </div>
-
-        <div>
-          <Label htmlFor="rr-pubs">
-            Selected Publications / Working Manuscripts (Optional)
-          </Label>
-          <Textarea
-            id="rr-pubs"
-            rows={3}
-            value={publicationsSummary}
-            onChange={(e) => setPublicationsSummary(e.target.value)}
-            placeholder="List authentic published works, DOIs, ISBNs, or preprints (never fabricate entries)..."
-          />
-        </div>
-
-        {/* Academic Identifiers */}
-        <div className="space-y-3 border-t border-[#E5DFD0] pt-5">
-          <p className="font-mono text-xs text-[#9A7426]">
-            Scholarly & Technical Identity Links (All Optional, Validated
-            http/https)
-          </p>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <Label htmlFor="rr-orcid">ORCID URL</Label>
-              <Input
-                id="rr-orcid"
-                type="url"
-                value={orcidUrl}
-                onChange={(e) => setOrcidUrl(e.target.value)}
-                placeholder="https://orcid.org/0000-0000-0000-0000"
-              />
-            </div>
-            <div>
-              <Label htmlFor="rr-scholar">Google Scholar URL</Label>
-              <Input
-                id="rr-scholar"
-                type="url"
-                value={googleScholarUrl}
-                onChange={(e) => setGoogleScholarUrl(e.target.value)}
-                placeholder="https://scholar.google.com/citations?user=..."
-              />
-            </div>
-            <div>
-              <Label htmlFor="rr-rg">ResearchGate URL</Label>
-              <Input
-                id="rr-rg"
-                type="url"
-                value={researchGateUrl}
-                onChange={(e) => setResearchGateUrl(e.target.value)}
-                placeholder="https://www.researchgate.net/profile/..."
-              />
-            </div>
-            <div>
-              <Label htmlFor="rr-zenodo">Zenodo Profile / Record URL</Label>
-              <Input
-                id="rr-zenodo"
-                type="url"
-                value={zenodoUrl}
-                onChange={(e) => setZenodoUrl(e.target.value)}
-                placeholder="https://zenodo.org/..."
-              />
-            </div>
-            <div>
-              <Label htmlFor="rr-acad">Academia.edu URL</Label>
-              <Input
-                id="rr-acad"
-                type="url"
-                value={academiaUrl}
-                onChange={(e) => setAcademiaUrl(e.target.value)}
-                placeholder="https://independent.academia.edu/..."
-              />
-            </div>
-            <div>
-              <Label htmlFor="rr-gh">GitHub URL</Label>
-              <Input
-                id="rr-gh"
-                type="url"
-                value={githubUrl}
-                onChange={(e) => setGithubUrl(e.target.value)}
-                placeholder="https://github.com/..."
-              />
-            </div>
-            <div className="sm:col-span-2">
-              <Label htmlFor="rr-li">LinkedIn URL</Label>
-              <Input
-                id="rr-li"
-                type="url"
-                value={linkedinUrl}
-                onChange={(e) => setLinkedinUrl(e.target.value)}
-                placeholder="https://www.linkedin.com/in/..."
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Public Directory Consent */}
-        <div className="border border-[#E5DFD0] bg-[#FAF8F2] p-4">
-          <label className="flex items-start gap-3 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={publicResearcherConsent}
-              onChange={(e) => setPublicResearcherConsent(e.target.checked)}
-              className="mt-1 h-4 w-4 accent-[#0B1F4B]"
-            />
-            <span className="text-xs leading-relaxed text-[#334155]">
-              I consent to display my verified scholarly profile on the public
-              Eerevna Labs Researchers directory once administrator identity
-              {requiresOrg ? ' and affiliation' : ''} review is approved.
+        {/* Optional Toggle — Everything from Research Experience onward */}
+        <div className="rounded-xl border border-[#E5DFD0] bg-[#FAF8F2]">
+          <button
+            type="button"
+            onClick={() => setShowOptional((v) => !v)}
+            className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left text-xs font-semibold text-[#0B1F4B] cursor-pointer"
+          >
+            <span>
+              Additional Details (Optional — can add after sign in)
             </span>
-          </label>
+            <span className="shrink-0 font-mono text-[#9A7426]">
+              {showOptional ? 'Hide −' : 'Add +'}
+            </span>
+          </button>
+
+          {showOptional && (
+            <div className="space-y-5 border-t border-[#E5DFD0] p-4">
+              <div>
+                <Label htmlFor="rr-exp">Research Experience (Optional)</Label>
+                <Textarea
+                  id="rr-exp"
+                  rows={2}
+                  value={researchExperience}
+                  onChange={(e) => setResearchExperience(e.target.value)}
+                  placeholder="Summarize years of active inquiry, supervised projects, or editorial roles..."
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="rr-interests">Research Interests (Optional)</Label>
+                <Input
+                  id="rr-interests"
+                  value={researchInterests}
+                  onChange={(e) => setResearchInterests(e.target.value)}
+                  placeholder="Comma-separated domains and research themes"
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="rr-bio">Professional Biography (Optional)</Label>
+                <Textarea
+                  id="rr-bio"
+                  rows={3}
+                  value={bio}
+                  onChange={(e) => setBio(e.target.value)}
+                  placeholder="Optional concise academic and research biography..."
+                />
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <Label htmlFor="rr-cv">CV URL (Optional)</Label>
+                  <Input
+                    id="rr-cv"
+                    type="url"
+                    value={cvUrl}
+                    onChange={(e) => setCvUrl(e.target.value)}
+                    placeholder="https://..."
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="rr-portfolio">Portfolio URL (Optional)</Label>
+                  <Input
+                    id="rr-portfolio"
+                    type="url"
+                    value={portfolioUrl}
+                    onChange={(e) => setPortfolioUrl(e.target.value)}
+                    placeholder="https://..."
+                  />
+                </div>
+              </div>
+
+              <div>
+                <Label htmlFor="rr-pubs">
+                  Selected Publications / Manuscripts (Optional)
+                </Label>
+                <Textarea
+                  id="rr-pubs"
+                  rows={2}
+                  value={publicationsSummary}
+                  onChange={(e) => setPublicationsSummary(e.target.value)}
+                  placeholder="List published works, DOIs, or preprints..."
+                />
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <Label htmlFor="rr-orcid">ORCID URL (Optional)</Label>
+                  <Input
+                    id="rr-orcid"
+                    type="url"
+                    value={orcidUrl}
+                    onChange={(e) => setOrcidUrl(e.target.value)}
+                    placeholder="https://orcid.org/..."
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="rr-scholar">Google Scholar URL (Optional)</Label>
+                  <Input
+                    id="rr-scholar"
+                    type="url"
+                    value={googleScholarUrl}
+                    onChange={(e) => setGoogleScholarUrl(e.target.value)}
+                    placeholder="https://scholar.google.com/..."
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="rr-rg">ResearchGate URL (Optional)</Label>
+                  <Input
+                    id="rr-rg"
+                    type="url"
+                    value={researchGateUrl}
+                    onChange={(e) => setResearchGateUrl(e.target.value)}
+                    placeholder="https://www.researchgate.net/..."
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="rr-zenodo">Zenodo URL (Optional)</Label>
+                  <Input
+                    id="rr-zenodo"
+                    type="url"
+                    value={zenodoUrl}
+                    onChange={(e) => setZenodoUrl(e.target.value)}
+                    placeholder="https://zenodo.org/..."
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="rr-acad">Academia.edu URL (Optional)</Label>
+                  <Input
+                    id="rr-acad"
+                    type="url"
+                    value={academiaUrl}
+                    onChange={(e) => setAcademiaUrl(e.target.value)}
+                    placeholder="https://independent.academia.edu/..."
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="rr-gh">GitHub URL (Optional)</Label>
+                  <Input
+                    id="rr-gh"
+                    type="url"
+                    value={githubUrl}
+                    onChange={(e) => setGithubUrl(e.target.value)}
+                    placeholder="https://github.com/..."
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <Label htmlFor="rr-li">LinkedIn URL (Optional)</Label>
+                  <Input
+                    id="rr-li"
+                    type="url"
+                    value={linkedinUrl}
+                    onChange={(e) => setLinkedinUrl(e.target.value)}
+                    placeholder="https://www.linkedin.com/in/..."
+                  />
+                </div>
+              </div>
+
+              <label className="flex items-start gap-3 pt-1 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={publicResearcherConsent}
+                  onChange={(e) => setPublicResearcherConsent(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 accent-[#0B1F4B]"
+                />
+                <span className="text-xs leading-relaxed text-[#334155]">
+                  I consent to display my verified scholarly profile on the
+                  public Eerevna Labs Researchers directory once verified.
+                </span>
+              </label>
+            </div>
+          )}
         </div>
 
         {error && (
@@ -589,12 +589,12 @@ export function ResearcherRegistrationForm({
           </p>
         )}
 
-        <Button type="submit" disabled={submitting}>
+        <Button type="submit" disabled={submitting} size="lg">
           {submitting
             ? 'Submitting Registration...'
             : profile.researcherVerificationStatus === 'Verified'
-              ? 'Update Researcher Credentials & Re-Submit'
-              : 'Submit Researcher Registration for Verification'}
+              ? 'Update Researcher Details'
+              : 'Complete Researcher Registration'}
         </Button>
       </form>
     </div>

@@ -12,7 +12,7 @@ import { useStaffAuth } from '../../context/StaffAuthContext.tsx';
 import { AppLink, useRouter } from '../../context/RouterContext.tsx';
 import { Button, Skeleton } from '../ui/Primitives.tsx';
 import { ThemeToggle } from '../ui/ThemeToggle.tsx';
-import { GoogleIcon } from '../ui/GoogleIcon.tsx';
+import { AuthCard } from '../auth/AuthCard.tsx';
 import { ErrorBoundary } from '../ui/ErrorBoundary.tsx';
 import type { UserRole } from '../../types/research.ts';
 import { cn } from '../../lib/utils.ts';
@@ -130,29 +130,13 @@ export function PortalShell({
               {portalName}
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
-              Sign in with your verified Google account to access the{' '}
+              Sign in with Google or email to access the{' '}
               {portalName.toLowerCase()}.
             </p>
-            {authError && (
-              <p
-                role="alert"
-                className="mt-4 border border-[#7F1D1D] bg-[#450A0A] p-3 text-xs text-[#FECACA]"
-              >
-                {authError}
-              </p>
-            )}
-            <div className="mt-6 flex flex-col gap-3">
-              <Button
-                variant="ivory"
-                size="lg"
-                className="w-full gap-2.5 font-semibold shadow-lg shadow-[#C9A24B]/15"
-                onClick={() => {
-                  void signIn();
-                }}
-              >
-                <GoogleIcon className="h-4 w-4 shrink-0" />
-                Sign In with Google
-              </Button>
+            <div className="mt-6 rounded-2xl bg-[#FAF9F5] p-5 text-[#0A1633] dark:bg-[#08183A] dark:text-[#FAF9F5]">
+              <AuthCard compact />
+            </div>
+            <div className="mt-4">
               <Button
                 variant="outlineDark"
                 className="w-full"

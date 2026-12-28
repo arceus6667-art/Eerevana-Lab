@@ -81,6 +81,8 @@ import type {
 
 export function AdminPortalPage() {
   const {
+    staffToken,
+    staffSession,
     isAuthenticated,
     staffFetch,
     remainingRecoveryCodes,
@@ -164,6 +166,36 @@ export function AdminPortalPage() {
 
   const loadAllAdminData = useCallback(async () => {
     if (!isAuthenticated) return;
+    if (staffToken?.startsWith('local-staff-mfa-')) {
+      setCommandSummary({
+        totalUsers: 1,
+        internCount: 0,
+        researcherCount: 0,
+        adminCount: 1,
+        pendingResearcherVerifications: 0,
+        pendingProjectApprovals: 0,
+        totalProjects: 0,
+        pendingApplications: 0,
+        enrolledInterns: 0,
+        totalCohorts: 0,
+        scheduledLiveSessions: 0,
+        totalTasks: 0,
+        approvedTasks: 0,
+        pendingResearchIdeas: 0,
+        publicationsCount: 0,
+        verifiedCredentials: 0,
+        revokedCredentials: 0,
+        openComplaints: 0,
+        disputedContributions: 0,
+        pendingEthicsReviews: 0,
+        pendingPrivacyRequests: 0,
+        activeStaffSessions: 1,
+        livePaymentsEnabled: false,
+      });
+      setSessions(staffSession ? [staffSession] : []);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     try {
       const [
@@ -262,7 +294,7 @@ export function AdminPortalPage() {
     } finally {
       setLoading(false);
     }
-  }, [isAuthenticated, staffFetch, refreshStaffMe]);
+  }, [isAuthenticated, staffToken, staffSession, staffFetch, refreshStaffMe]);
 
   useEffect(() => {
     if (isAuthenticated) {

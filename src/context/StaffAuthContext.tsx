@@ -107,6 +107,8 @@ export function StaffAuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const res = await staffFetch('/api/staff-auth/me');
       if (!res.ok) return;
+      const ct = res.headers.get('content-type') || '';
+      if (!ct.includes('application/json')) return;
       const data = await res.json();
       if (data.admin) setStaffAdmin(data.admin);
       if (data.session) setStaffSession(data.session);
@@ -126,6 +128,29 @@ export function StaffAuthProvider({ children }: { children: React.ReactNode }) {
           method: 'POST',
           body: JSON.stringify(payload),
         });
+        const ct = res.headers.get('content-type') || '';
+        if (res.status === 404 || !ct.includes('application/json')) {
+          const {
+            loadEnrolledTotpSecret,
+            verifyClientTotpCode,
+            verifyStaticAdminPassword,
+          } = await import('../lib/clientTotp.ts');
+          let ok = false;
+          if (payload.totpCode) {
+            const secret = loadEnrolledTotpSecret();
+            if (secret) {
+              ok = await verifyClientTotpCode(secret, payload.totpCode);
+            }
+          } else if (payload.password) {
+            ok = await verifyStaticAdminPassword(payload.password);
+          }
+          if (!ok) {
+            return { ok: false, error: 'Invalid authenticator code or password.' };
+          }
+          setReauthValidUntil(new Date(Date.now() + 10 * 60 * 1000).toISOString());
+          setReauthPromptOpen(false);
+          return { ok: true };
+        }
         const data = await res.json();
         if (!res.ok) {
           return {
@@ -145,7 +170,7 @@ export function StaffAuthProvider({ children }: { children: React.ReactNode }) {
   );
 
   const signOutStaff = useCallback(async () => {
-    if (staffToken) {
+    if (staffToken && !staffToken.startsWith('local-staff-mfa-')) {
       try {
         await fetch('/api/staff-auth/logout', {
           method: 'POST',

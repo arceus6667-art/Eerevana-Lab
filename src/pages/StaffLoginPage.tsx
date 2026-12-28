@@ -15,6 +15,15 @@ import { Button, Input } from '../components/ui/Primitives.tsx';
 import { AuthLoadingCard } from '../components/ui/AuthLoadingCard.tsx';
 import { ThemeToggle } from '../components/ui/ThemeToggle.tsx';
 import { isNonJsonApiResponse } from '../lib/localProfileStore.ts';
+import {
+  buildClientOtpAuthUri,
+  clearEnrolledTotpSecret,
+  generateBase32Secret,
+  loadEnrolledTotpSecret,
+  saveEnrolledTotpSecret,
+  verifyClientTotpCode,
+  verifyStaticAdminCredentials,
+} from '../lib/clientTotp.ts';
 
 type ViewMode =
   | 'loading'
@@ -30,6 +39,7 @@ export function StaffLoginPage() {
   const { navigate } = useRouter();
 
   const [mode, setMode] = useState<ViewMode>('loading');
+  const [backendAvailable, setBackendAvailable] = useState(false);
   const [setupTokenRequired, setSetupTokenRequired] = useState(false);
 
   // Setup state
@@ -39,7 +49,7 @@ export function StaffLoginPage() {
   const [setupConfirmPassword, setSetupConfirmPassword] = useState('');
   const [setupToken, setSetupToken] = useState('');
 
-  // MFA Enrollment state (shared by initial setup & recovery re-enrollment)
+  // MFA Enrollment state (shared by initial setup, client TOTP setup, & recovery)
   const [challengeToken, setChallengeToken] = useState('');
   const [otpauthUri, setOtpauthUri] = useState('');
   const [manualKey, setManualKey] = useState('');
@@ -49,7 +59,7 @@ export function StaffLoginPage() {
   const [codesConfirmedSaved, setCodesConfirmedSaved] = useState(false);
 
   // Sign-In / Recovery state
-  const [loginEmail, setLoginEmail] = useState('');
+  const [loginId, setLoginId] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [loginTotp, setLoginTotp] = useState('');
   const [recoveryCodeInput, setRecoveryCodeInput] = useState('');
@@ -73,16 +83,19 @@ export function StaffLoginPage() {
       .then(async (res) => {
         if (!active) return;
         if (isNonJsonApiResponse(res)) {
+          setBackendAvailable(false);
           setMode('login_credentials');
           return;
         }
         const data = await res.json().catch(() => ({ provisioned: true }));
         if (!active) return;
+        setBackendAvailable(true);
         setSetupTokenRequired(Boolean(data.setupTokenRequired));
         setMode(data.provisioned ? 'login_credentials' : 'setup');
       })
       .catch(() => {
         if (active) {
+          setBackendAvailable(false);
           setMode('login_credentials');
         }
       });
@@ -91,6 +104,43 @@ export function StaffLoginPage() {
     };
   }, []);
 
+  const establishLocalStaffSession = (adminIdLabel: string) => {
+    const nowIso = new Date().toISOString();
+    const expiresIso = new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString();
+    establishStaffSession({
+      token: `local-staff-mfa-${Date.now()}`,
+      admin: {
+        id: 1,
+        email: adminIdLabel,
+        fullName: 'Eerevna Administrator',
+        role: 'admin',
+      },
+      session: {
+        id: 1,
+        mfaVerified: true,
+        lastReauthAt: nowIso,
+        ipAddress: null,
+        userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : null,
+        expiresAt: expiresIso,
+        revokedAt: null,
+        lastActiveAt: nowIso,
+        createdAt: nowIso,
+        isCurrent: true,
+      },
+    });
+  };
+
+  const beginLocalTotpEnrollment = (adminIdLabel: string) => {
+    const freshSecret = generateBase32Secret(20);
+    setManualKey(freshSecret);
+    setOtpauthUri(buildClientOtpAuthUri(adminIdLabel, freshSecret, 'Eerevna Labs'));
+    setEnrollEmail(adminIdLabel);
+    setEnrollCode('');
+    setNotice(null);
+    setError(null);
+    setMode('mfa_enroll');
+  };
+
   const handleInitialSetup = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -98,7 +148,9 @@ export function StaffLoginPage() {
       setError('Passwords do not match.');
       return;
     }
-    setBusyMessage('Please wait while we initialize your staff vault and authenticator seed.');
+    setBusyMessage(
+      'Please wait while we initialize your staff vault and authenticator seed.',
+    );
     setBusy(true);
     try {
       const res = await fetch('/api/staff-auth/setup', {
@@ -141,9 +193,28 @@ export function StaffLoginPage() {
   const handleConfirmMfa = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    if (enrollCode.trim().length !== 6) {
+      setError('Please enter a valid 6-digit authenticator code.');
+      return;
+    }
     setBusyMessage('Please wait while we verify your authenticator enrollment.');
     setBusy(true);
     try {
+      if (!backendAvailable) {
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        const ok = await verifyClientTotpCode(manualKey, enrollCode.trim());
+        if (!ok) {
+          setError(
+            'Invalid or expired authenticator code. Please check the 6-digit code in your authenticator app and try again.',
+          );
+          return;
+        }
+        saveEnrolledTotpSecret(manualKey);
+        establishLocalStaffSession(enrollEmail || loginId.trim() || 'admin123');
+        navigate('/portal/admin');
+        return;
+      }
+
       const res = await fetch('/api/staff-auth/confirm-mfa', {
         method: 'POST',
         headers: {
@@ -183,24 +254,44 @@ export function StaffLoginPage() {
   const handleCredentialsContinue = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (!loginEmail.trim() || !loginPassword) {
-      setError('Please enter your staff email and password.');
+    if (!loginId.trim() || !loginPassword) {
+      setError('Please enter your Admin ID and password.');
       return;
     }
     setBusyMessage(
       'Please wait while we verify your credentials and prepare authenticator verification.',
     );
     setBusy(true);
-    await new Promise((resolve) => setTimeout(resolve, 450));
-    setBusy(false);
-    setLoginTotp('');
-    setMode('login_totp');
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 450));
+
+      if (!backendAvailable) {
+        const valid = await verifyStaticAdminCredentials(loginId, loginPassword);
+        if (!valid) {
+          setError('Invalid Admin ID or password.');
+          return;
+        }
+        const enrolledSecret = loadEnrolledTotpSecret();
+        if (enrolledSecret) {
+          setLoginTotp('');
+          setMode('login_totp');
+        } else {
+          beginLocalTotpEnrollment(loginId.trim());
+        }
+        return;
+      }
+
+      setLoginTotp('');
+      setMode('login_totp');
+    } finally {
+      setBusy(false);
+    }
   };
 
   const handleStaffLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (loginTotp.trim().length < 6) {
+    if (loginTotp.trim().length !== 6) {
       setError('Please enter a valid 6-digit authenticator code.');
       return;
     }
@@ -209,6 +300,37 @@ export function StaffLoginPage() {
     );
     setBusy(true);
     try {
+      if (!backendAvailable) {
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        const validCreds = await verifyStaticAdminCredentials(
+          loginId,
+          loginPassword,
+        );
+        if (!validCreds) {
+          setError('Invalid Admin ID or password.');
+          setMode('login_credentials');
+          return;
+        }
+        const enrolledSecret = loadEnrolledTotpSecret();
+        if (!enrolledSecret) {
+          beginLocalTotpEnrollment(loginId.trim());
+          return;
+        }
+        const validCode = await verifyClientTotpCode(
+          enrolledSecret,
+          loginTotp.trim(),
+        );
+        if (!validCode) {
+          setError(
+            'Invalid or expired authenticator code. Please enter the current 6-digit code from your authenticator app.',
+          );
+          return;
+        }
+        establishLocalStaffSession(loginId.trim());
+        navigate('/portal/admin');
+        return;
+      }
+
       const res = await fetch('/api/staff-auth/login', {
         method: 'POST',
         headers: {
@@ -216,7 +338,7 @@ export function StaffLoginPage() {
           'X-Requested-With': 'Eerevna-Staff-Portal',
         },
         body: JSON.stringify({
-          email: loginEmail.trim(),
+          email: loginId.trim(),
           password: loginPassword,
           totpCode: loginTotp.trim(),
         }),
@@ -251,6 +373,17 @@ export function StaffLoginPage() {
     setBusyMessage('Please wait while we verify your recovery code.');
     setBusy(true);
     try {
+      if (!backendAvailable) {
+        const valid = await verifyStaticAdminCredentials(loginId, loginPassword);
+        if (!valid) {
+          setError('Invalid Admin ID or password.');
+          return;
+        }
+        clearEnrolledTotpSecret();
+        beginLocalTotpEnrollment(loginId.trim());
+        return;
+      }
+
       const res = await fetch('/api/staff-auth/recover', {
         method: 'POST',
         headers: {
@@ -258,7 +391,7 @@ export function StaffLoginPage() {
           'X-Requested-With': 'Eerevna-Staff-Portal',
         },
         body: JSON.stringify({
-          email: loginEmail.trim(),
+          email: loginId.trim(),
           password: loginPassword,
           recoveryCode: recoveryCodeInput.trim(),
         }),
@@ -336,7 +469,7 @@ export function StaffLoginPage() {
             </AppLink>
           )}
 
-          {/* LOADING / CREDENTIAL VERIFICATION CARD (matches clean verification card) */}
+          {/* LOADING / CREDENTIAL VERIFICATION CARD */}
           {(mode === 'loading' || busy) && (
             <AuthLoadingCard
               title="Verifying your staff account..."
@@ -348,7 +481,7 @@ export function StaffLoginPage() {
             />
           )}
 
-          {/* STEP 1: STAFF EMAIL & PASSWORD */}
+          {/* STEP 1: ADMIN ID & PASSWORD */}
           {!busy && mode === 'login_credentials' && (
             <form
               onSubmit={(e) => void handleCredentialsContinue(e)}
@@ -359,8 +492,8 @@ export function StaffLoginPage() {
                   Staff sign in
                 </h1>
                 <p className="mt-2 text-sm leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
-                  Enter your authorized staff email and password to continue to
-                  authenticator verification.
+                  Enter your Admin ID and password to continue to authenticator
+                  verification.
                 </p>
               </div>
 
@@ -377,19 +510,19 @@ export function StaffLoginPage() {
               <div className="space-y-4">
                 <div>
                   <label
-                    htmlFor="staff-email"
+                    htmlFor="staff-admin-id"
                     className="block text-sm font-medium text-[#0B1F4B] mb-1.5 dark:text-[#E2E8F0]"
                   >
-                    Staff email
+                    Admin ID
                   </label>
                   <Input
-                    id="staff-email"
+                    id="staff-admin-id"
                     required
-                    type="email"
+                    type="text"
                     autoComplete="username"
-                    value={loginEmail}
-                    onChange={(e) => setLoginEmail(e.target.value)}
-                    placeholder="director@eerevna.world"
+                    value={loginId}
+                    onChange={(e) => setLoginId(e.target.value)}
+                    placeholder="Enter Admin ID"
                   />
                 </div>
                 <div>
@@ -420,19 +553,21 @@ export function StaffLoginPage() {
                 Continue
               </Button>
 
-              <div className="pt-1 text-center">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setError(null);
-                    setMode('recover');
-                  }}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B] hover:text-[#0B1F4B] cursor-pointer dark:text-[#94A3B8] dark:hover:text-[#DFBD69]"
-                >
-                  <KeyRound className="h-3.5 w-3.5" />
-                  Lost authenticator? Use recovery code
-                </button>
-              </div>
+              {backendAvailable && (
+                <div className="pt-1 text-center">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setError(null);
+                      setMode('recover');
+                    }}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B] hover:text-[#0B1F4B] cursor-pointer dark:text-[#94A3B8] dark:hover:text-[#DFBD69]"
+                  >
+                    <KeyRound className="h-3.5 w-3.5" />
+                    Lost authenticator? Use recovery code
+                  </button>
+                </div>
+              )}
             </form>
           )}
 
@@ -509,11 +644,18 @@ export function StaffLoginPage() {
                   type="button"
                   onClick={() => {
                     setError(null);
-                    setMode('recover');
+                    if (!backendAvailable) {
+                      clearEnrolledTotpSecret();
+                      beginLocalTotpEnrollment(loginId.trim() || 'admin123');
+                    } else {
+                      setMode('recover');
+                    }
                   }}
                   className="hover:text-[#0B1F4B] cursor-pointer dark:hover:text-[#DFBD69]"
                 >
-                  Use recovery code
+                  {backendAvailable
+                    ? 'Use recovery code'
+                    : 'Re-link authenticator'}
                 </button>
               </div>
             </form>
@@ -638,7 +780,7 @@ export function StaffLoginPage() {
             </form>
           )}
 
-          {/* STEP 2 OF SETUP: MANDATORY TOTP QR CODE ENROLLMENT */}
+          {/* AUTHENTICATOR QR CODE ENROLLMENT */}
           {!busy && mode === 'mfa_enroll' && (
             <form
               onSubmit={(e) => void handleConfirmMfa(e)}
@@ -650,8 +792,8 @@ export function StaffLoginPage() {
                 </h1>
                 <p className="mt-2 text-xs leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
                   Scan this QR code with Google Authenticator, Authy, or
-                  1Password for <strong>{enrollEmail}</strong>, then enter the
-                  current 6-digit code below.
+                  Microsoft Authenticator for <strong>{enrollEmail}</strong>,
+                  then enter the current 6-digit code below.
                 </p>
               </div>
 
@@ -679,7 +821,10 @@ export function StaffLoginPage() {
                   <p className="font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
                     Manual Setup Key
                   </p>
-                  <p className="font-mono text-xs break-all select-all rounded-lg border border-[#E5DFD0] bg-white px-3 py-2 text-[#0B1F4B] dark:border-[#1B3A75] dark:bg-[#061129] dark:text-[#DFBD69]">
+                  <p
+                    data-testid="totp-manual-key"
+                    className="font-mono text-xs break-all select-all rounded-lg border border-[#E5DFD0] bg-white px-3 py-2 text-[#0B1F4B] dark:border-[#1B3A75] dark:bg-[#061129] dark:text-[#DFBD69]"
+                  >
                     {manualKey}
                   </p>
                   <button
@@ -693,11 +838,16 @@ export function StaffLoginPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#0B1F4B] mb-2 dark:text-[#E2E8F0]">
+                <label
+                  htmlFor="staff-enroll-code"
+                  className="block text-sm font-medium text-[#0B1F4B] mb-2 dark:text-[#E2E8F0]"
+                >
                   Authenticator code
                 </label>
                 <Input
+                  id="staff-enroll-code"
                   required
+                  autoFocus
                   inputMode="numeric"
                   autoComplete="one-time-code"
                   maxLength={6}
@@ -810,8 +960,8 @@ export function StaffLoginPage() {
                     Recover Staff Authenticator
                   </h1>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
-                    Enter your staff credentials and an unused one-time recovery
-                    code to rotate your authenticator app.
+                    Enter your Admin ID, password, and an unused one-time
+                    recovery code to rotate your authenticator app.
                   </p>
                 </div>
               </div>
@@ -829,13 +979,13 @@ export function StaffLoginPage() {
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-[#0B1F4B] mb-1.5 dark:text-[#E2E8F0]">
-                    Staff email
+                    Admin ID
                   </label>
                   <Input
                     required
-                    type="email"
-                    value={loginEmail}
-                    onChange={(e) => setLoginEmail(e.target.value)}
+                    type="text"
+                    value={loginId}
+                    onChange={(e) => setLoginId(e.target.value)}
                   />
                 </div>
                 <div>

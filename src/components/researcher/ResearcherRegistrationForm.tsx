@@ -178,9 +178,11 @@ export function ResearcherRegistrationForm({
             ? 'Pending Review'
             : 'Not Required',
         });
-        setSubmittedNotice(
-          'Researcher registration saved locally (Pending Review). Your profile is ready in this browser while the backend database is being connected.',
-        );
+        if (!embeddedInPortal) {
+          navigate('/portal/researcher');
+          return;
+        }
+        setSubmittedNotice('Researcher profile updated.');
         return;
       }
 
@@ -191,8 +193,12 @@ export function ResearcherRegistrationForm({
         );
       }
       await refreshProfile();
+      if (!embeddedInPortal) {
+        navigate('/portal/researcher');
+        return;
+      }
       setSubmittedNotice(
-        `Registration submitted (${data.registrationStatus}). You can add or update optional details like biography, research experience, and links anytime later from your portal.`,
+        `Profile updated (${data.registrationStatus || 'Saved'}).`,
       );
     } catch (err) {
       if (err instanceof SyntaxError || err instanceof TypeError) {
@@ -204,9 +210,11 @@ export function ResearcherRegistrationForm({
             ? 'Pending Review'
             : 'Not Required',
         });
-        setSubmittedNotice(
-          'Researcher registration saved locally (Pending Review). Backend database connection is not yet configured on this host.',
-        );
+        if (!embeddedInPortal) {
+          navigate('/portal/researcher');
+          return;
+        }
+        setSubmittedNotice('Researcher profile saved.');
         return;
       }
       setError(
@@ -248,15 +256,6 @@ export function ResearcherRegistrationForm({
                 {' · '}Affiliation:{' '}
                 {profile.affiliationVerificationStatus || 'Not Required'}
               </span>
-              {!embeddedInPortal &&
-                (profile.role === 'researcher' || profile.role === 'admin') && (
-                  <Button
-                    size="sm"
-                    onClick={() => navigate('/portal/researcher')}
-                  >
-                    Open Researcher Portal
-                  </Button>
-                )}
             </div>
             {profile.verificationNotes && (
               <p className="leading-relaxed">

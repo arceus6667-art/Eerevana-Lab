@@ -647,9 +647,6 @@ export function AuthAndApplyPage({
 
   const [submitting, setSubmitting] = useState(false);
   const [showInternOptional, setShowInternOptional] = useState(false);
-  const [submittedState, setSubmittedState] = useState<
-    null | 'Draft' | 'Submitted'
-  >(null);
   const [formError, setFormError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -719,7 +716,7 @@ export function AuthAndApplyPage({
         if (profile?.uid) {
           saveLocalInternApplication(profile.uid, payload);
         }
-        setSubmittedState(saveAsDraft ? 'Draft' : 'Submitted');
+        navigate('/portal/intern');
         return;
       }
 
@@ -727,13 +724,13 @@ export function AuthAndApplyPage({
       if (!res.ok) {
         throw new Error(data.error || 'Could not save application.');
       }
-      setSubmittedState(saveAsDraft ? 'Draft' : 'Submitted');
+      navigate('/portal/intern');
     } catch (err) {
       if (err instanceof SyntaxError || err instanceof TypeError) {
         if (profile?.uid) {
           saveLocalInternApplication(profile.uid, payload);
         }
-        setSubmittedState(saveAsDraft ? 'Draft' : 'Submitted');
+        navigate('/portal/intern');
         return;
       }
       setFormError(
@@ -748,6 +745,38 @@ export function AuthAndApplyPage({
     e.preventDefault();
     await submitApplication(false);
   };
+
+  // Auto-redirect already-registered users straight into their authorized portal
+  useEffect(() => {
+    if (authLoading || verifying || !profile) return;
+    if (profile.role === 'admin') {
+      navigate('/portal/admin');
+      return;
+    }
+    if (
+      profile.role === 'researcher' &&
+      profile.researcherVerificationStatus &&
+      profile.researcherVerificationStatus !== 'Not Applied'
+    ) {
+      navigate('/portal/researcher');
+      return;
+    }
+    if (profile.role === 'intern' && mode === 'auth' && !preselectedProjectId) {
+      let active = true;
+      authFetch('/api/applications/mine')
+        .then(async (res) => {
+          if (!active || !res.ok || isNonJsonApiResponse(res)) return;
+          const d = await res.json().catch(() => ({}));
+          if (active && Array.isArray(d.applications) && d.applications.length > 0) {
+            navigate('/portal/intern');
+          }
+        })
+        .catch(() => {});
+      return () => {
+        active = false;
+      };
+    }
+  }, [authLoading, verifying, profile, mode, preselectedProjectId, navigate]);
 
   // Verification / Session Loading view (matches clean executive verification card)
   if (authLoading || verifying) {
@@ -872,51 +901,54 @@ export function AuthAndApplyPage({
     );
   }
 
-  // Authenticated view: Strict single-portal strip + single locked registration track (no cross-portal switching)
-  const authorizedPortal =
-    profile.role === 'admin'
-      ? { label: 'Admin Portal', path: '/portal/admin' }
-      : profile.role === 'researcher'
-        ? { label: 'Researcher Portal', path: '/portal/researcher' }
-        : { label: 'Intern Portal', path: '/portal/intern' };
-
+  // Authenticated view: Complete registration and automatically enter portal (no manual top portal jump button)
   const isRoleLocked = Boolean(profile.roleLockedAt || profile.role === 'admin');
+
+  if (
+    profile.role === 'admin' ||
+    (profile.role === 'researcher' &&
+      profile.researcherVerificationStatus &&
+      profile.researcherVerificationStatus !== 'Not Applied')
+  ) {
+    return (
+      <PublicLayout>
+        <section className="mx-auto flex min-h-[calc(100dvh-10rem)] w-full max-w-[1280px] flex-col items-center justify-center px-4 py-10 sm:px-6 sm:py-14">
+          <AuthLoadingCard
+            title="Entering your Eerevna portal..."
+            subtitle="Please wait while we open your authorized workspace."
+          />
+        </section>
+      </PublicLayout>
+    );
+  }
 
   return (
     <PublicLayout>
       <section className="mx-auto max-w-[960px] px-4 py-8 sm:px-6 sm:py-12">
-        {/* Compact Signed-In Account Strip — ONLY the single authorized portal */}
+        {/* Compact Signed-In Account Bar — Sign Out only; submitting form jumps directly into portal */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E5DFD0] bg-white p-4 sm:p-5 dark:border-[#1B3A75] dark:bg-[#0B1F4B]">
           <div className="min-w-0">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9A7426] dark:text-[#DFBD69]">
-              Signed In · {authorizedPortal.label}
+              Complete Registration ·{' '}
+              {profile.role === 'researcher' ? 'Researcher' : 'Intern / Student'}
             </p>
             <h1 className="truncate font-editorial text-xl font-semibold text-[#0B1F4B] dark:text-[#FAF9F5]">
               {profile.fullName}
             </h1>
             <p className="truncate font-mono text-xs text-[#475569] dark:text-[#94A3B8]">
-              {profile.email} · Permanent Role: {profile.role}
+              {profile.email}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              size="sm"
-              variant="primary"
-              onClick={() => navigate(authorizedPortal.path)}
-            >
-              {authorizedPortal.label}
-            </Button>
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => {
-                void signOutUser();
-              }}
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              Sign Out
-            </Button>
-          </div>
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => {
+              void signOutUser();
+            }}
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            Sign Out
+          </Button>
         </div>
 
         {mode !== 'staff' && (
@@ -929,22 +961,7 @@ export function AuthAndApplyPage({
             )}
 
             <div className="rounded-2xl border border-[#E5DFD0] bg-white p-5 sm:p-7 dark:border-[#1B3A75] dark:bg-[#0B1F4B]">
-              {profile.role === 'admin' ? (
-                <div className="space-y-4">
-                  <p className="font-mono text-xs text-[#9A7426] dark:text-[#DFBD69]">
-                    Administrator Account
-                  </p>
-                  <h2 className="font-editorial text-2xl font-semibold text-[#0B1F4B] dark:text-[#FAF9F5]">
-                    Authorized Administrator Access
-                  </h2>
-                  <p className="text-sm text-[#475569] dark:text-[#CBD5E1]">
-                    Proceed to the Administrator Portal to manage platform governance.
-                  </p>
-                  <Button onClick={() => navigate('/portal/admin')}>
-                    Open Admin Portal
-                  </Button>
-                </div>
-              ) : profile.role === 'researcher' ? (
+              {profile.role === 'researcher' ? (
                 <div>
                   <p className="font-mono text-xs text-[#9A7426] dark:text-[#DFBD69]">
                     Core Researcher Details
@@ -963,35 +980,7 @@ export function AuthAndApplyPage({
                     Research Internship Registration
                   </h2>
 
-                  {submittedState ? (
-                    <div className="mt-6 space-y-4 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] p-6">
-                      <div className="flex items-center gap-2 text-[#15803D]">
-                        <CheckCircle2 className="h-5 w-5" />
-                        <h3 className="font-editorial text-xl font-medium">
-                          {submittedState === 'Draft'
-                            ? 'Application Saved as Draft'
-                            : 'Application Submitted for Review'}
-                        </h3>
-                      </div>
-                      <p className="text-sm text-[#334155]">
-                        You can add or update optional details like biography,
-                        research experience, and links anytime from your Intern
-                        Portal.
-                      </p>
-                      <div className="flex flex-wrap gap-3">
-                        <Button onClick={() => navigate('/portal/intern')}>
-                          Open Intern Portal
-                        </Button>
-                        <Button
-                          variant="outline"
-                          onClick={() => setSubmittedState(null)}
-                        >
-                          Start Another Application
-                        </Button>
-                      </div>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleFormSubmit} className="mt-4 space-y-5">
+                  <form onSubmit={handleFormSubmit} className="mt-4 space-y-5">
                       <p className="text-xs leading-relaxed text-[#475569]">
                         Only core details are required. Research experience,
                         interests, biography, and links are optional and can be
@@ -1318,7 +1307,6 @@ export function AuthAndApplyPage({
                         </Button>
                       </div>
                     </form>
-                  )}
                 </>
               )}
             </div>
